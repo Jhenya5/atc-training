@@ -100,6 +100,11 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .ibtn:hover{color:var(--accent);border-color:var(--accent)}
 .eyebrow a{color:inherit;text-decoration:none}
 .eyebrow a:hover{color:var(--accent);text-decoration:underline}
+.metar{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:8px 14px;border:1px solid var(--strip-edge);border-left:6px solid var(--strip-edge);background:var(--strip);border-radius:4px;font:500 13px/1.4 var(--mono)}
+.metar b{font-weight:500;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.metar #metar{flex:1 1 320px;min-width:0;overflow-wrap:anywhere}
+.metar .age{font-size:11px;color:var(--muted)}
+.metar a{color:inherit}
 </style>
 </head>
 <body>
@@ -129,6 +134,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
     <div><b>RWY</b>08L/26R · 08R/26L</div>
     <div><b>CTR</b>SFC–5000 ft</div>
   </div>
+  <div class="metar" aria-live="polite"><b>METAR UZTT</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
   <section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Проверьте допуск</b><span>Этап 2 начинается после получения рейтинга S1. Сообщите инструктору в Discord Central Asian FSS, что готовы начать подготовку на TWR.</span></li><li><b>Изучите теорию</b><span>Вкладка <a href="#materials">«Учебные материалы»</a>: роль TWR, технология работы, рабочая ВПП и параллельные ВПП, разрешения на взлёт и посадку, эшелонирование и турбулентность в следе, классификация ВС, ПВП, метеорология.</span></li><li><b>Изучите местные процедуры</b><span>Вкладка <a href="#local">«Местные процедуры»</a>: зона TWR, ВПП и ILS, уход на второй круг, TORA, LVP, взаимодействие. Затем вкладка <a href="#phraseology">«Фразеология»</a>: радиообмен TWR по АП РУз и вариант VATSIM.</span></li><li><b>Пройдите тест для самопроверки</b><span><a href="test/">Тест S2</a> показывает, что стоит повторить перед экзаменом. Экзамен он не заменяет.</span></li><li><b>Сдайте теоретический экзамен</b><span>Вкладка <a href="#exam">«К экзамену»</a>: чек-лист по 12 темам. Экзамен устный, в Discord; средний балл не ниже 4,0, без оценок «1» и «2».</span></li><li><b>Практика и соло-допуск</b><span>Не менее двух практических сессий с инструктором, всего не менее 4 часов. Затем — соло-допуск на TWR.</span></li><li><b>Проверка и экзамен S2</b><span>После 50 часов на TWR и двух месяцев с первого соло-допуска — проверка на рабочем месте, затем практический экзамен S2: 2 часа, 10 вылетов и 5 прилётов, вы работаете за DEL, GND и TWR.</span></li></ol><p class="note">Без соло-допуска на UZTT_TWR работайте только под контролем инструктора. Если что-то непонятно, спрашивайте инструктора или пишите в Discord. Удачи!</p></section>
   <section class="start" data-l="uz" hidden><h2>Nimadan boshlash kerak</h2><ol><li><b>Ruxsatni tekshiring</b><span>2-bosqich S1 reytingi olingandan keyin boshlanadi. Central Asian FSS Discord ida instruktorga TWR bo‘yicha tayyorgarlikni boshlashga tayyorligingizni yozing.</span></li><li><b>Nazariyani o‘rganing</b><span><a href="#materials">«O‘quv materiallari»</a> bo‘limi: TWR roli, ish texnologiyasi, ishchi UQY va parallel UQYlar, uchish va qo‘nishga ruxsatlar, eshelonlash va iz turbulentligi, HK tasnifi, VFR, meteorologiya.</span></li><li><b>Mahalliy tartiblarni o‘rganing</b><span><a href="#local">«Mahalliy tartiblar»</a> bo‘limi: TWR zonasi, UQY va ILS, ikkinchi aylanaga ketish, TORA, LVP, o‘zaro hamkorlik. Keyin <a href="#phraseology">«Frazeologiya»</a> bo‘limi: AP RUz bo‘yicha TWR radioalmashinuvi va VATSIM varianti.</span></li><li><b>O‘zini tekshirish testidan o‘ting</b><span><a href="test/">S2 testi</a> imtihondan oldin nimani takrorlash kerakligini ko‘rsatadi. U imtihon o‘rnini bosmaydi.</span></li><li><b>Nazariy imtihonni topshiring</b><span><a href="#exam">«Imtihonga tayyorgarlik»</a> bo‘limi: 12 mavzu bo‘yicha chek-list. Imtihon og‘zaki, Discord da; o‘rtacha ball kamida 4,0, «1» va «2» baholarsiz.</span></li><li><b>Amaliyot va solo-ruxsat</b><span>Instruktor bilan kamida ikkita amaliy sessiya, jami kamida 4 soat. Keyin TWR da solo-ruxsat.</span></li><li><b>Tekshiruv va S2 imtihoni</b><span>TWR da 50 soat va birinchi solo-ruxsatdan ikki oy o‘tgach — ish joyida tekshiruv, keyin S2 amaliy imtihoni: 2 soat, 10 ta uchib ketish va 5 ta kelish, siz DEL, GND va TWR o‘rniga ishlaysiz.</span></li></ol><p class="note">Solo-ruxsatsiz UZTT_TWR da faqat instruktor nazorati ostida ishlang. Tushunarsiz narsa bo‘lsa, instruktordan so‘rang yoki Discord ga yozing. Omad!</p></section>
   <section class="start" data-l="en" hidden><h2>Where to start</h2><ol><li><b>Check your eligibility</b><span>Stage 2 starts once you hold the S1 rating. Tell the instructor on the Central Asian FSS Discord that you are ready to start TWR training.</span></li><li><b>Study the theory</b><span>The <a href="#materials">"Training materials"</a> tab: the TWR role, working method, runway in use and parallel runways, take-off and landing clearances, separation and wake turbulence, aircraft classification, VFR, meteorology.</span></li><li><b>Study the local procedures</b><span>The <a href="#local">"Local procedures"</a> tab: the TWR zone, runways and ILS, missed approaches, TORA, LVP, coordination. Then the <a href="#phraseology">"Phraseology"</a> tab: TWR radio exchanges under AP RUz and the VATSIM variant.</span></li><li><b>Take the self-check test</b><span>The <a href="test/">S2 test</a> shows what to revise before the exam. It does not replace the exam.</span></li><li><b>Pass the theory exam</b><span>The <a href="#exam">"Exam preparation"</a> tab: a checklist for the 12 topics. The exam is oral, on Discord; an average of at least 4.0 with no marks of "1" or "2".</span></li><li><b>Practice and solo endorsement</b><span>At least two practical sessions with an instructor, at least 4 hours in total. Then a solo endorsement on TWR.</span></li><li><b>Check-out and the S2 exam</b><span>After 50 hours on TWR and two months since the first solo endorsement — an on-the-job check, then the S2 practical exam: 2 hours, 10 departures and 5 arrivals, with you covering DEL, GND and TWR.</span></li></ol><p class="note">Without a solo endorsement, work UZTT_TWR only under an instructor's supervision. If anything is unclear, ask the instructor or write on Discord. Good luck!</p></section>
@@ -3167,6 +3173,20 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   render();
 })();
 </script>
+<script>
+(function(){
+  var el=document.getElementById('metar'),age=document.getElementById('metar-age'),last='';
+  function lang(){return document.documentElement.lang||'ru'}
+  var W={ru:['мин назад','ч назад','нет связи с сервером METAR — '],uz:['daq oldin','soat oldin','METAR serveriga ulanib bo‘lmadi — '],en:['min ago','h ago','could not reach the METAR server — ']};
+  function ago(m){var x=/\b(\d{2})(\d{2})(\d{2})Z\b/.exec(m);if(!x)return '';var n=new Date(),t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),+x[1],+x[2],+x[3]);if(t>n.getTime()+36e5)t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()-1,+x[1],+x[2],+x[3]);var mi=Math.max(0,Math.round((n-t)/6e4)),w=W[lang()]||W.ru;return mi<120?mi+' '+w[0]:Math.round(mi/60)+' '+w[1]}
+  function show(){if(last){el.textContent=last;age.textContent=ago(last)}}
+  function fail(){if(last)return;var w=W[lang()]||W.ru;el.textContent=w[2];var a=document.createElement('a');a.href='https://metar.vatsim.net/UZTT';a.target='_blank';a.rel='noopener';a.textContent='metar.vatsim.net/UZTT';el.appendChild(a)}
+  function load(){fetch('https://metar.vatsim.net/UZTT',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){t=t.trim();if(!/^UZTT /.test(t))throw 0;last=t;show()}).catch(fail)}
+  load();setInterval(load,5*60*1000);setInterval(show,60*1000);
+  new MutationObserver(function(){if(last)show();else{el.textContent='';fail()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
 
 </body>
 </html>
