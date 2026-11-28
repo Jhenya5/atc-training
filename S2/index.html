@@ -107,7 +107,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .metar .age{font-size:11px;color:var(--muted)}
 .metar a{color:inherit}
 .eyebrow [aria-current]{color:inherit;font-weight:700;text-decoration:none}
-.prose p.where a.xref{text-decoration:underline;text-underline-offset:2px}
+.prose a.xref{text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -206,7 +206,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>Прилетающий борт:</strong></p>
 <ol>
 <li>APP передаёт борт на конечном этапе захода. Экипаж сообщает захват курса и номер ВПП.</li>
-<li>TWR разрешает посадку, когда уверен, что ВПП будет свободна (раздел 6). Если посадку разрешить нельзя, даёт указание продолжать заход или уходить на второй круг.</li>
+<li>TWR разрешает посадку, когда уверен, что ВПП будет свободна (раздел <a class="xref" href="#materials" data-x="tmat:6">6</a>). Если посадку разрешить нельзя, даёт указание продолжать заход или уходить на второй круг.</li>
 <li>После посадки TWR указывает РД для освобождения и передаёт борт на GND после освобождения ВПП.</li>
 </ol>
 <p><strong>С GND</strong> TWR согласует пересечения ВПП, вылеты не от торца и очередь на предварительном старте. <strong>С APP</strong> — уходы на второй круг, смену конфигурации ВПП, интервалы между заходами, нестандартные вылеты и полёты по ПВП с выходом из зоны TWR.</p>
@@ -241,7 +241,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>Параллельные ВПП с расстоянием между осями менее 760 м для целей эшелонирования по турбулентности в следе считаются одной ВПП. В Ташкенте оси 08L/26R и 08R/26L расположены близко (см. местные процедуры TWR), поэтому независимые параллельные заходы не выполняются.</p>
+<p>Параллельные ВПП с расстоянием между осями менее 760 м для целей эшелонирования по турбулентности в следе считаются одной ВПП. В Ташкенте оси 08L/26R и 08R/26L расположены близко (см. <a class="xref" href="#local" data-x="tloc">местные процедуры TWR</a>), поэтому независимые параллельные заходы не выполняются.</p>
 <h2 id="tmat_ru-5">5. Разрешения на взлёт и посадку</h2>
 <p><strong>Разрешение на взлёт</strong> (АП РУз, п. 138): ветер у поверхности, номер ВПП, изменения погоды и оперативной информации, не вошедшие в ATIS, изменения условий выхода, если они отличаются от выданного разрешения. Слово «взлёт» звучит только в разрешении на взлёт и его отмене (п. 71).</p>
 <p><strong>Разрешение на посадку</strong> (п. 154): ветер у земли, изменения погоды, не вошедшие в ATIS, разрешение, номер ВПП.</p>
@@ -251,7 +251,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>посадку — если к моменту пролёта порога предыдущее садящееся ВС освободит ВПП, а взлетающее пролетит конец ВПП или начнёт разворот.</li>
 </ul>
 <p><strong>Занятие исполнительного и ожидание</strong> (line up and wait) сокращает время между взлётами. Не держите борт на ВПП долго и не выводите его на ВПП, если другой борт уже на короткой прямой на эту ВПП.</p>
-<p><strong>Взлёт не от торца</strong> (п. 140): диспетчер сообщает располагаемую длину разбега (TORA) от места начала разбега. Значения для Ташкента — в местных процедурах.</p>
+<p><strong>Взлёт не от торца</strong> (п. 140): диспетчер сообщает располагаемую длину разбега (TORA) от места начала разбега. Значения для Ташкента — в <a class="xref" href="#local" data-x="tloc">местных процедурах</a>.</p>
 <p><strong>Условные разрешения</strong> (ICAO Doc 4444, 12.2.7). Пример: «за садящимся A320 на короткой прямой занимайте исполнительный за ним». Правила:</p>
 <ul>
 <li>условие стоит в начале фразы, действие — после него;</li>
@@ -260,7 +260,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>условные разрешения не выдаются на взлёт и на посадку — только на движение (занятие исполнительного, пересечение);</li>
 <li>экипаж повторяет условное разрешение целиком, включая условие.</li>
 </ul>
-<p>В АП РУз фразеологии условных разрешений нет; используется вариант VATSIM по ICAO (см. «Фразеология TWR»).</p>
+<p>В АП РУз фразеологии условных разрешений нет; используется вариант VATSIM по ICAO (см. <a class="xref" href="#phraseology" data-x="tphr">«Фразеология TWR»</a>).</p>
 <p><strong>Отмена и прекращение взлёта</strong> (п. 146–147): до начала разбега — «взлёт запрещаю», после начала разбега — «прекратите взлёт», в обоих случаях дважды и с причиной. Прекращение взлёта на большой скорости опасно: диспетчер даёт его только при серьёзной угрозе.</p>
 <p><strong>Уход на второй круг</strong> (§33): при занятой ВПП, погоде ниже минимума до пролёта ДПРМ, птицах, недостаточном интервале. Диспетчер даёт указание и причину. По умолчанию борт выполняет опубликованную схему ухода; иначе TWR даёт другое указание (п. 164). TWR сразу информирует APP и передаёт борт на его частоту. Учитывайте взлетающие борта: уходящий на второй круг и взлетающий не должны оказаться на одной траектории.</p>
 <h2 id="tmat_ru-6">6. Эшелонирование в зоне взлёта и посадки</h2>
@@ -380,19 +380,19 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>При применении минимума по турбулентности можно дать предупреждение: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
 <h2 id="tmat_ru-7">7. Классификация ВС</h2>
 <ul>
-<li><strong>По турбулентности в следе</strong> — J, H, M, L (раздел 6). Категория указана в плане полёта после типа: A320/M.</li>
+<li><strong>По турбулентности в следе</strong> — J, H, M, L (раздел <a class="xref" href="#materials" data-x="tmat:6">6</a>). Категория указана в плане полёта после типа: A320/M.</li>
 <li><strong>По категории захода</strong> (скорость у порога Vat): A — менее 91 узла, B — 91–120, C — 121–140, D — 141–165, E — 166–210. От категории зависят минимумы и ограничения на картах захода. А320 и B737 — категория C, широкофюзеляжные — обычно D.</li>
 <li><strong>По типу двигателей</strong> — реактивные (J), турбовинтовые (T), поршневые (P); вертолёты отдельно. От типа зависят скорость набора и интервалы между вылетами.</li>
 <li><strong>Обозначение типа</strong> — по ICAO Doc 8643: A320, B738, B77W, AT72.</li>
 </ul>
 <h2 id="tmat_ru-8">8. Полёты по ПВП в зоне TWR</h2>
 <p><strong>Метеоусловия для ПВП</strong> (ICAO Annex 2, 4.2 и табл. 3-1). В диспетчерской зоне аэродрома взлёт и посадка по ПВП без особого разрешения возможны, если нижняя граница облаков не ниже 1500 футов (450 м) и видимость у земли не менее 5 км. Ниже 10 000 футов (3050 м) в классах B–E: видимость 5 км, удаление от облаков 1500 м по горизонтали и 300 м (1000 футов) по вертикали. Хуже — только специальный ПВП по разрешению диспетчера.</p>
-<p><strong>Эшелонирование и информация</strong> зависят от класса пространства (Учебные материалы Этапа 1, раздел 6). В классе C ППП эшелонируется от ПВП, ПВП получает информацию о других ПВП; в классе D — только информация о движении между ППП и ПВП. Класс зоны Ташкента — по AIP, ENR 1.4 и AD 2.17.</p>
+<p><strong>Эшелонирование и информация</strong> зависят от класса пространства (<a class="xref" href="../S1/#x=mat">Учебные материалы Этапа 1</a>, раздел <a class="xref" href="../S1/#x=mat:6">6</a>). В классе C ППП эшелонируется от ПВП, ПВП получает информацию о других ПВП; в классе D — только информация о движении между ППП и ПВП. Класс зоны Ташкента — по AIP, ENR 1.4 и AD 2.17.</p>
 <p><strong>Круг над аэродромом.</strong> Отрезки: взлёт (upwind) до первого разворота, боковой между первым и вторым (crosswind), участок с обратным посадочному курсом между вторым и третьим (downwind), участок между третьим и четвёртым (base), посадочная прямая после четвёртого (final). Стандартный круг — левый; правый — если так опубликовано или указано диспетчером. ПВП-борту TWR даёт указание о входе в круг, очерёдность («вы второй за A320») и информацию о движении.</p>
 <p><strong>Информация о движении</strong> (АП РУз, §15): где находится другое ВС (по часовому циферблату или относительно ориентира), расстояние, направление движения, высота и тип.</p>
-<p>Все ПВП-полёты в Ташкенте согласуйте с инструктором и APP: вокруг аэродрома есть запретные зоны (местные процедуры TWR).</p>
+<p>Все ПВП-полёты в Ташкенте согласуйте с инструктором и APP: вокруг аэродрома есть запретные зоны (<a class="xref" href="#local" data-x="tloc">местные процедуры TWR</a>).</p>
 <h2 id="tmat_ru-9">9. Авиационная метеорология для TWR</h2>
-<p><strong>METAR и TAF.</strong> Расшифровка — в Учебных материалах Этапа 1, раздел 8. Для TWR добавляются:</p>
+<p><strong>METAR и TAF.</strong> Расшифровка — в <a class="xref" href="../S1/#x=mat">Учебных материалах Этапа 1</a>, раздел <a class="xref" href="../S1/#x=mat:8">8</a>. Для TWR добавляются:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -539,7 +539,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>Qo‘nayotgan bort:</strong></p>
 <ol>
 <li>APP bortni yaqinlashishning yakuniy bosqichida topshiradi. Ekipaj kursni ushlaganini va UQY raqamini ma’lum qiladi.</li>
-<li>UQY bo‘sh bo‘lishiga ishonch hosil qilganda TWR qo‘nishga ruxsat beradi (6-bo‘lim). Ruxsat berib bo‘lmasa, yaqinlashishni davom ettirish yoki ikkinchi aylanaga ketish ko‘rsatmasini beradi.</li>
+<li>UQY bo‘sh bo‘lishiga ishonch hosil qilganda TWR qo‘nishga ruxsat beradi (<a class="xref" href="#materials" data-x="tmat:6">6</a>-bo‘lim). Ruxsat berib bo‘lmasa, yaqinlashishni davom ettirish yoki ikkinchi aylanaga ketish ko‘rsatmasini beradi.</li>
 <li>Qo‘ngandan keyin TWR bo‘shatish uchun RYni ko‘rsatadi va UQY bo‘shatilgach bortni GND ga topshiradi.</li>
 </ol>
 <p><strong>GND bilan</strong> TWR UQYni kesib o‘tishni, torets dan emas uchishni va dastlabki startdagi navbatni kelishadi. <strong>APP bilan</strong> — ikkinchi aylanaga ketishlar, UQY konfiguratsiyasini o‘zgartirish, yaqinlashishlar orasidagi intervallar, nostandart uchishlar va TWR zonasidan chiquvchi VFR parvozlari.</p>
@@ -574,7 +574,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>O‘qlari orasidagi masofa 760 m dan kam bo‘lgan parallel UQYlar iz turbulentligi bo‘yicha eshelonlash maqsadida bitta UQY hisoblanadi. Toshkentda 08L/26R va 08R/26L o‘qlari yaqin joylashgan (TWR mahalliy tartiblariga qarang), shuning uchun mustaqil parallel yaqinlashishlar bajarilmaydi.</p>
+<p>O‘qlari orasidagi masofa 760 m dan kam bo‘lgan parallel UQYlar iz turbulentligi bo‘yicha eshelonlash maqsadida bitta UQY hisoblanadi. Toshkentda 08L/26R va 08R/26L o‘qlari yaqin joylashgan (<a class="xref" href="#local" data-x="tloc">TWR mahalliy tartiblariga</a> qarang), shuning uchun mustaqil parallel yaqinlashishlar bajarilmaydi.</p>
 <h2 id="tmat_uz-5">5. Uchish va qo‘nishga ruxsatlar</h2>
 <p><strong>Uchishga ruxsat</strong> (AP RUz, 138-band): yer yuzasidagi shamol, UQY raqami, ATIS ga kirmagan ob-havo va operativ axborot o‘zgarishlari, chiqish shartlari berilgan ruxsatdan farq qilsa — ularning o‘zgarishi. «Взлёт» so‘zi faqat uchishga ruxsatda va uni bekor qilishda aytiladi (71-band).</p>
 <p><strong>Qo‘nishga ruxsat</strong> (154-band): yer yonidagi shamol, ATIS ga kirmagan ob-havo o‘zgarishlari, ruxsat, UQY raqami.</p>
@@ -584,7 +584,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>qo‘nish — bo‘sag‘adan o‘tish paytiga kelib oldingi qo‘nayotgan havo kemasi UQYni bo‘shatsa, uchayotgani esa UQY oxiridan o‘tsa yoki burilishni boshlasa.</li>
 </ul>
 <p><strong>Ijro startiga chiqish va kutish</strong> (line up and wait) uchishlar orasidagi vaqtni qisqartiradi. Bortni UQYda uzoq ushlab turmang va boshqa bort shu UQYga qisqa to‘g‘ri chiziqda bo‘lsa, uni UQYga chiqarmang.</p>
-<p><strong>Torets dan emas uchish</strong> (140-band): dispetcher yugurishni boshlash joyidan mavjud yugurish uzunligini (TORA) aytadi. Toshkent uchun qiymatlar — mahalliy tartiblarda.</p>
+<p><strong>Torets dan emas uchish</strong> (140-band): dispetcher yugurishni boshlash joyidan mavjud yugurish uzunligini (TORA) aytadi. Toshkent uchun qiymatlar — <a class="xref" href="#local" data-x="tloc">mahalliy tartiblarda</a>.</p>
 <p><strong>Shartli ruxsatlar</strong> (ICAO Doc 4444, 12.2.7). Misol: «qisqa to‘g‘ri chiziqda qo‘nayotgan A320 dan keyin ijro startiga chiqing». Qoidalar:</p>
 <ul>
 <li>shart iboraning boshida, harakat — undan keyin;</li>
@@ -593,7 +593,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>shartli ruxsatlar uchish va qo‘nishga berilmaydi — faqat harakatga (ijro startiga chiqish, kesib o‘tish);</li>
 <li>ekipaj shartli ruxsatni shart bilan birga to‘liq takrorlaydi.</li>
 </ul>
-<p>AP RUz da shartli ruxsatlar frazeologiyasi yo‘q; ICAO bo‘yicha VATSIM varianti ishlatiladi («TWR frazeologiyasi»ga qarang).</p>
+<p>AP RUz da shartli ruxsatlar frazeologiyasi yo‘q; ICAO bo‘yicha VATSIM varianti ishlatiladi (<a class="xref" href="#phraseology" data-x="tphr">«TWR frazeologiyasi»</a>ga qarang).</p>
 <p><strong>Uchishni bekor qilish va to‘xtatish</strong> (146–147-bandlar): yugurish boshlanishidan oldin — «взлёт запрещаю», yugurish boshlangandan keyin — «прекратите взлёт», ikkala holatda ham ikki marta va sababi bilan. Katta tezlikda uchishni to‘xtatish xavfli: dispetcher buni faqat jiddiy xavf bo‘lganda beradi.</p>
 <p><strong>Ikkinchi aylanaga ketish</strong> (§33): UQY band bo‘lganda, DPRM dan o‘tishdan oldin ob-havo minimumdan past bo‘lganda, qushlar bo‘lganda, interval yetarli bo‘lmaganda. Dispetcher ko‘rsatma va sababni beradi. Odatda bort e’lon qilingan ketish sxemasini bajaradi; aks holda TWR boshqa ko‘rsatma beradi (164-band). TWR darhol APP ga xabar beradi va bortni uning chastotasiga topshiradi. Uchayotgan bortlarni hisobga oling: ikkinchi aylanaga ketayotgan va uchayotgan bort bitta traektoriyada bo‘lib qolmasligi kerak.</p>
 <h2 id="tmat_uz-6">6. Uchish va qo‘nish zonasida eshelonlash</h2>
@@ -713,19 +713,19 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>Turbulentlik minimumini qo‘llaganda ogohlantirish berish mumkin: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
 <h2 id="tmat_uz-7">7. Havo kemalarining tasnifi</h2>
 <ul>
-<li><strong>Iz turbulentligi bo‘yicha</strong> — J, H, M, L (6-bo‘lim). Toifa parvoz rejasida turdan keyin ko‘rsatiladi: A320/M.</li>
+<li><strong>Iz turbulentligi bo‘yicha</strong> — J, H, M, L (<a class="xref" href="#materials" data-x="tmat:6">6</a>-bo‘lim). Toifa parvoz rejasida turdan keyin ko‘rsatiladi: A320/M.</li>
 <li><strong>Yaqinlashish toifasi bo‘yicha</strong> (bo‘sag‘adagi tezlik Vat): A — 91 tugundan kam, B — 91–120, C — 121–140, D — 141–165, E — 166–210. Yaqinlashish xaritalaridagi minimumlar va cheklovlar toifaga bog‘liq. A320 va B737 — C toifasi, keng fyuzelyajlilar — odatda D.</li>
 <li><strong>Dvigatellar turi bo‘yicha</strong> — reaktiv (J), turbovintli (T), porshenli (P); vertolyotlar alohida. Ko‘tarilish tezligi va uchishlar orasidagi intervallar turga bog‘liq.</li>
 <li><strong>Tur belgisi</strong> — ICAO Doc 8643 bo‘yicha: A320, B738, B77W, AT72.</li>
 </ul>
 <h2 id="tmat_uz-8">8. TWR zonasidagi VFR parvozlari</h2>
 <p><strong>VFR uchun meteosharoitlar</strong> (ICAO Annex 2, 4.2 va 3-1-jadval). Aerodromning dispetcherlik zonasida maxsus ruxsatsiz VFR bo‘yicha uchish va qo‘nish bulutlarning pastki chegarasi 1500 futdan (450 m) past bo‘lmaganda va yerdagi ko‘rinish kamida 5 km bo‘lganda mumkin. B–E sinflarida 10 000 futdan (3050 m) pastda: ko‘rinish 5 km, bulutlardan gorizontal bo‘yicha 1500 m va vertikal bo‘yicha 300 m (1000 fut). Yomonroq sharoitda — faqat dispetcher ruxsati bilan maxsus VFR.</p>
-<p><strong>Eshelonlash va axborot</strong> havo bo‘shlig‘i sinfiga bog‘liq (1-bosqich o‘quv materiallari, 6-bo‘lim). C sinfida IFR VFR dan eshelonlanadi, VFR boshqa VFR lar haqida axborot oladi; D sinfida — IFR va VFR o‘rtasidagi harakat haqida faqat axborot. Toshkent zonasining sinfi — AIP, ENR 1.4 va AD 2.17 bo‘yicha.</p>
+<p><strong>Eshelonlash va axborot</strong> havo bo‘shlig‘i sinfiga bog‘liq (<a class="xref" href="../S1/#x=mat">1-bosqich o‘quv materiallari</a>, <a class="xref" href="../S1/#x=mat:6">6</a>-bo‘lim). C sinfida IFR VFR dan eshelonlanadi, VFR boshqa VFR lar haqida axborot oladi; D sinfida — IFR va VFR o‘rtasidagi harakat haqida faqat axborot. Toshkent zonasining sinfi — AIP, ENR 1.4 va AD 2.17 bo‘yicha.</p>
 <p><strong>Aerodrom ustidagi aylana.</strong> Qismlar: birinchi burilishgacha uchish (upwind), birinchi va ikkinchi burilish orasida yon (crosswind), ikkinchi va uchinchi burilish orasida qo‘nish kursiga teskari qism (downwind), uchinchi va to‘rtinchi burilish orasidagi qism (base), to‘rtinchi burilishdan keyin qo‘nish to‘g‘ri chizig‘i (final). Standart aylana — chap; o‘ng — agar shunday e’lon qilingan yoki dispetcher ko‘rsatgan bo‘lsa. VFR bortiga TWR aylanaga kirish ko‘rsatmasini, navbatni («siz A320 dan keyin ikkinchisiz») va harakat haqida axborotni beradi.</p>
 <p><strong>Harakat haqida axborot</strong> (AP RUz, §15): boshqa havo kemasi qayerda (soat siferblati bo‘yicha yoki mo‘ljalga nisbatan), masofa, harakat yo‘nalishi, balandlik va turi.</p>
-<p>Toshkentdagi barcha VFR parvozlarini instruktor va APP bilan kelishing: aerodrom atrofida taqiqlangan zonalar bor (TWR mahalliy tartiblari).</p>
+<p>Toshkentdagi barcha VFR parvozlarini instruktor va APP bilan kelishing: aerodrom atrofida taqiqlangan zonalar bor (<a class="xref" href="#local" data-x="tloc">TWR mahalliy tartiblari</a>).</p>
 <h2 id="tmat_uz-9">9. TWR uchun aviatsiya meteorologiyasi</h2>
-<p><strong>METAR va TAF.</strong> O‘qish — 1-bosqich o‘quv materiallarida, 8-bo‘lim. TWR uchun qo‘shimcha:</p>
+<p><strong>METAR va TAF.</strong> O‘qish — <a class="xref" href="../S1/#x=mat">1-bosqich o‘quv materiallarida</a>, <a class="xref" href="../S1/#x=mat:8">8</a>-bo‘lim. TWR uchun qo‘shimcha:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -873,7 +873,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>Arriving aircraft:</strong></p>
 <ol>
 <li>APP hands the aircraft over on the final approach. The crew reports established on the localizer and the runway.</li>
-<li>TWR clears it to land when sure the runway will be free (section 6). If landing cannot be cleared, it instructs the aircraft to continue the approach or to go around.</li>
+<li>TWR clears it to land when sure the runway will be free (section <a class="xref" href="#materials" data-x="tmat:6">6</a>). If landing cannot be cleared, it instructs the aircraft to continue the approach or to go around.</li>
 <li>After landing TWR gives the taxiway to vacate by and hands the aircraft over to GND once the runway is vacated.</li>
 </ol>
 <p><strong>With GND</strong> TWR coordinates runway crossings, intersection departures and the queue at the holding point. <strong>With APP</strong> — go-arounds, runway configuration changes, spacing between approaches, non-standard departures and VFR flights leaving the TWR zone.</p>
@@ -908,7 +908,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>Parallel runways less than 760 m apart count as one runway for wake turbulence separation. In Tashkent the 08L/26R and 08R/26L centrelines are close together (see the TWR local procedures), so independent parallel approaches are not flown.</p>
+<p>Parallel runways less than 760 m apart count as one runway for wake turbulence separation. In Tashkent the 08L/26R and 08R/26L centrelines are close together (see the <a class="xref" href="#local" data-x="tloc">TWR local procedures</a>), so independent parallel approaches are not flown.</p>
 <h2 id="tmat_en-5">5. Take-off and landing clearances</h2>
 <p><strong>Take-off clearance</strong> (AP RUz, item 138): surface wind, runway, changes in weather and operational information not in the ATIS, changes to the departure conditions if they differ from the clearance issued. The word «take-off» is used only in the take-off clearance and its cancellation (item 71).</p>
 <p><strong>Landing clearance</strong> (item 154): surface wind, weather changes not in the ATIS, the clearance, the runway.</p>
@@ -918,7 +918,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>landing — if by the time the aircraft crosses the threshold the preceding arrival will have vacated the runway, and the departure will have crossed the end of the runway or started a turn.</li>
 </ul>
 <p><strong>Line up and wait</strong> shortens the time between departures. Do not keep an aircraft on the runway for long, and do not line it up if another aircraft is already on short final to that runway.</p>
-<p><strong>Intersection departure</strong> (item 140): the controller gives the take-off run available (TORA) from the start of the take-off roll. Tashkent values are in the local procedures.</p>
+<p><strong>Intersection departure</strong> (item 140): the controller gives the take-off run available (TORA) from the start of the take-off roll. Tashkent values are in the <a class="xref" href="#local" data-x="tloc">local procedures</a>.</p>
 <p><strong>Conditional clearances</strong> (ICAO Doc 4444, 12.2.7). Example: «behind landing A320 on short final, line up behind». Rules:</p>
 <ul>
 <li>the condition comes at the start of the phrase, the action after it;</li>
@@ -927,7 +927,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>conditional clearances are never issued for take-off or landing — only for movement (line-up, crossing);</li>
 <li>the crew reads the conditional clearance back in full, including the condition.</li>
 </ul>
-<p>AP RUz has no conditional clearance phraseology; the VATSIM variant based on ICAO is used (see «TWR phraseology»).</p>
+<p>AP RUz has no conditional clearance phraseology; the VATSIM variant based on ICAO is used (see <a class="xref" href="#phraseology" data-x="tphr">«TWR phraseology»</a>).</p>
 <p><strong>Cancelling and stopping a take-off</strong> (items 146–147): before the take-off roll — «cancel take-off», after it has started — «stop take-off immediately», in both cases twice and with the reason. Stopping a take-off at high speed is dangerous: the controller does it only for a serious threat.</p>
 <p><strong>Go-around</strong> (§33): runway occupied, weather below minima before the outer marker, birds, insufficient spacing. The controller gives the instruction and the reason. By default the aircraft flies the published missed approach; otherwise TWR gives a different instruction (item 164). TWR informs APP straight away and hands the aircraft over to its frequency. Watch departing aircraft: the aircraft going around and the departing one must not end up on the same track.</p>
 <h2 id="tmat_en-6">6. Separation in the take-off and landing area</h2>
@@ -1047,19 +1047,19 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>When a wake turbulence minimum applies, a warning may be given: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
 <h2 id="tmat_en-7">7. Aircraft classification</h2>
 <ul>
-<li><strong>By wake turbulence</strong> — J, H, M, L (section 6). The category follows the type in the flight plan: A320/M.</li>
+<li><strong>By wake turbulence</strong> — J, H, M, L (section <a class="xref" href="#materials" data-x="tmat:6">6</a>). The category follows the type in the flight plan: A320/M.</li>
 <li><strong>By approach category</strong> (threshold speed Vat): A — below 91 kt, B — 91–120, C — 121–140, D — 141–165, E — 166–210. Minima and restrictions on approach charts depend on the category. A320 and B737 are category C, wide-bodies usually D.</li>
 <li><strong>By engine type</strong> — jet (J), turboprop (T), piston (P); helicopters separately. Climb rate and spacing between departures depend on the type.</li>
 <li><strong>Type designator</strong> — per ICAO Doc 8643: A320, B738, B77W, AT72.</li>
 </ul>
 <h2 id="tmat_en-8">8. VFR flights in the TWR zone</h2>
 <p><strong>Weather for VFR</strong> (ICAO Annex 2, 4.2 and table 3-1). In an aerodrome control zone, VFR take-offs and landings without special clearance are possible when the cloud base is not below 1500 ft (450 m) and the ground visibility is at least 5 km. Below 10 000 ft (3050 m) in classes B–E: visibility 5 km, 1500 m horizontally and 300 m (1000 ft) vertically clear of cloud. Below that — only special VFR with the controller's clearance.</p>
-<p><strong>Separation and information</strong> depend on the airspace class (Stage 1 training materials, section 6). In class C IFR is separated from VFR, and VFR receives traffic information on other VFR; in class D there is only traffic information between IFR and VFR. The class of the Tashkent zone is in the AIP, ENR 1.4 and AD 2.17.</p>
+<p><strong>Separation and information</strong> depend on the airspace class (<a class="xref" href="../S1/#x=mat">Stage 1 training materials</a>, section <a class="xref" href="../S1/#x=mat:6">6</a>). In class C IFR is separated from VFR, and VFR receives traffic information on other VFR; in class D there is only traffic information between IFR and VFR. The class of the Tashkent zone is in the AIP, ENR 1.4 and AD 2.17.</p>
 <p><strong>The aerodrome traffic circuit.</strong> Legs: upwind up to the first turn, crosswind between the first and second turns, downwind between the second and third, base between the third and fourth, final after the fourth. The standard circuit is left-hand; right-hand if published or instructed by the controller. TWR gives a VFR aircraft the joining instruction, its sequence («number 2, following an A320») and traffic information.</p>
 <p><strong>Traffic information</strong> (AP RUz, §15): where the other aircraft is (by the clock or relative to a landmark), distance, direction of movement, altitude and type.</p>
-<p>Coordinate all VFR flights in Tashkent with the instructor and APP: there are prohibited areas around the aerodrome (TWR local procedures).</p>
+<p>Coordinate all VFR flights in Tashkent with the instructor and APP: there are prohibited areas around the aerodrome (<a class="xref" href="#local" data-x="tloc">TWR local procedures</a>).</p>
 <h2 id="tmat_en-9">9. Aviation meteorology for TWR</h2>
-<p><strong>METAR and TAF.</strong> Decoding is in the Stage 1 training materials, section 8. For TWR, also:</p>
+<p><strong>METAR and TAF.</strong> Decoding is in the <a class="xref" href="../S1/#x=mat">Stage 1 training materials</a>, section <a class="xref" href="../S1/#x=mat:8">8</a>. For TWR, also:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1151,7 +1151,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>Translated from the Russian text. If they differ, the Russian text prevails.</p></article></section>
 <section class="pane" data-doc="tloc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#tloc_ru-1">1. Позиция и зона</a></li><li><a href="#tloc_ru-2">2. ВПП для TWR</a></li><li><a href="#tloc_ru-3">3. Вылет</a></li><li><a href="#tloc_ru-4">4. Прилёт</a></li><li><a href="#tloc_ru-5">5. Ограниченная видимость (LVP)</a></li><li><a href="#tloc_ru-6">6. Взаимодействие</a></li><li><a href="#tloc_ru-7">7. Запретные зоны и ПВП</a></li><li><a href="#tloc_ru-8">Источники</a></li></ol></nav>
-<article class="prose"><p>Документ описывает работу на UZTT_TWR. Данные взяты из карт Jeppesen UZTT (цикл 23-2026), пакета секторов UZB (AIRAC 2611) и АП РУз AR-ANS-016. ВПП, частоты и стоянки — в местных процедурах Этапа 1.</p>
+<article class="prose"><p>Документ описывает работу на UZTT_TWR. Данные взяты из карт Jeppesen UZTT (цикл 23-2026), пакета секторов UZB (AIRAC 2611) и АП РУз AR-ANS-016. ВПП, частоты и стоянки — в <a class="xref" href="../S1/#x=loc">местных процедурах Этапа 1</a>.</p>
 <h2 id="tloc_ru-1">1. Позиция и зона</h2>
 <div class="tw"><table>
 <thead>
@@ -1286,7 +1286,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>APP передаёт борт на конечном этапе захода; экипаж сообщает захват курсового и ВПП (п. 153).</li>
 <li>TWR разрешает посадку или сообщает очерёдность; на прямой можно сообщить, по какой РД освобождать (п. 1541).</li>
 <li>Экипажи освобождают ВПП как можно быстрее, по первой доступной РД, кроме условий LVP (Jeppesen 10-1P2, 2.2.1).</li>
-<li>После освобождения ВПП TWR передаёт борт на Ташкент-Руление 121.7. Если GND нет, TWR сам даёт руление на стоянку (маршруты A01–A08 — в местных процедурах Этапа 1).</li>
+<li>После освобождения ВПП TWR передаёт борт на Ташкент-Руление 121.7. Если GND нет, TWR сам даёт руление на стоянку (маршруты A01–A08 — в <a class="xref" href="../S1/#x=loc">местных процедурах Этапа 1</a>).</li>
 </ol>
 <h2 id="tloc_ru-5">5. Ограниченная видимость (LVP)</h2>
 <ul>
@@ -1330,7 +1330,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ul></article></section>
 <section class="pane" data-doc="tloc" data-lang="uz" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Mundarija</p><ol><li><a href="#tloc_uz-1">1. Pozitsiya va zona</a></li><li><a href="#tloc_uz-2">2. TWR uchun UQY</a></li><li><a href="#tloc_uz-3">3. Uchib ketish</a></li><li><a href="#tloc_uz-4">4. Qo‘nish</a></li><li><a href="#tloc_uz-5">5. Cheklangan ko‘rinish (LVP)</a></li><li><a href="#tloc_uz-6">6. O‘zaro hamkorlik</a></li><li><a href="#tloc_uz-7">7. Taqiqlangan zonalar va VFR</a></li><li><a href="#tloc_uz-8">Manbalar</a></li></ol></nav>
-<article class="prose"><p>Hujjat UZTT_TWR dagi ishni tavsiflaydi. Ma’lumotlar Jeppesen UZTT xaritalaridan (23-2026 sikli), UZB sektorlar paketidan (AIRAC 2611) va AP RUz AR-ANS-016 dan olingan. UQY, chastotalar va turar joylar — 1-bosqich mahalliy tartiblarida.</p>
+<article class="prose"><p>Hujjat UZTT_TWR dagi ishni tavsiflaydi. Ma’lumotlar Jeppesen UZTT xaritalaridan (23-2026 sikli), UZB sektorlar paketidan (AIRAC 2611) va AP RUz AR-ANS-016 dan olingan. UQY, chastotalar va turar joylar — <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblarida</a>.</p>
 <h2 id="tloc_uz-1">1. Pozitsiya va zona</h2>
 <div class="tw"><table>
 <thead>
@@ -1465,7 +1465,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>APP bortni yaqinlashishning yakuniy bosqichida topshiradi; ekipaj kurs signalini ushlaganini va UQYni ma’lum qiladi (153-band).</li>
 <li>TWR qo‘nishga ruxsat beradi yoki navbatni aytadi; to‘g‘ri chiziqda qaysi RY orqali bo‘shatishni aytish mumkin (1541-band).</li>
 <li>Ekipajlar UQYni imkon qadar tezroq, birinchi mavjud RY orqali bo‘shatadi, LVP sharoitlari bundan mustasno (Jeppesen 10-1P2, 2.2.1).</li>
-<li>UQY bo‘shatilgach TWR bortni Toshkent-Rulejka 121.7 ga topshiradi. GND bo‘lmasa, TWR o‘zi turar joyga rulejka beradi (A01–A08 marshrutlari — 1-bosqich mahalliy tartiblarida).</li>
+<li>UQY bo‘shatilgach TWR bortni Toshkent-Rulejka 121.7 ga topshiradi. GND bo‘lmasa, TWR o‘zi turar joyga rulejka beradi (A01–A08 marshrutlari — <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblarida</a>).</li>
 </ol>
 <h2 id="tloc_uz-5">5. Cheklangan ko‘rinish (LVP)</h2>
 <ul>
@@ -1497,7 +1497,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Top-down.</strong> DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini 1-bosqich mahalliy tartiblari bo‘yicha bajaradi: uchib ketishga ruxsatlar, 2040–2077 kodlari, itarib chiqarish, ishga tushirish, rulejka.</p>
+<p><strong>Top-down.</strong> DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblari</a> bo‘yicha bajaradi: uchib ketishga ruxsatlar, 2040–2077 kodlari, itarib chiqarish, ishga tushirish, rulejka.</p>
 <h2 id="tloc_uz-7">7. Taqiqlangan zonalar va VFR</h2>
 <p>Aerodrom atrofida UZ(P)-101…106 taqiqlangan zonalari joylashgan (Jeppesen 10-1R, 13-2 xaritalari). UZTT CTR dagi VFR parvozlarini va aylana yo‘nalishini instruktor belgilaydi: mavjud xaritalarda e’lon qilingan VFR sxemasi yo‘q.</p>
 <h2 id="tloc_uz-8">Manbalar</h2>
@@ -1510,7 +1510,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>Tarjima ruscha matn asosida tayyorlangan. Ziddiyat bo‘lsa, ruscha matn ustun turadi.</p></article></section>
 <section class="pane" data-doc="tloc" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#tloc_en-1">1. Position and zone</a></li><li><a href="#tloc_en-2">2. Runways for TWR</a></li><li><a href="#tloc_en-3">3. Departure</a></li><li><a href="#tloc_en-4">4. Arrival</a></li><li><a href="#tloc_en-5">5. Low visibility (LVP)</a></li><li><a href="#tloc_en-6">6. Coordination</a></li><li><a href="#tloc_en-7">7. Prohibited areas and VFR</a></li><li><a href="#tloc_en-8">Sources</a></li></ol></nav>
-<article class="prose"><p>This document describes work on UZTT_TWR. The data come from the Jeppesen UZTT charts (cycle 23-2026), the UZB sector package (AIRAC 2611) and AP RUz AR-ANS-016. Runways, frequencies and stands are in the Stage 1 local procedures.</p>
+<article class="prose"><p>This document describes work on UZTT_TWR. The data come from the Jeppesen UZTT charts (cycle 23-2026), the UZB sector package (AIRAC 2611) and AP RUz AR-ANS-016. Runways, frequencies and stands are in the <a class="xref" href="../S1/#x=loc">Stage 1 local procedures</a>.</p>
 <h2 id="tloc_en-1">1. Position and zone</h2>
 <div class="tw"><table>
 <thead>
@@ -1645,7 +1645,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>APP hands the aircraft over on the final approach; the crew reports established on the localizer and the runway (item 153).</li>
 <li>TWR clears it to land or gives its sequence; on final it may say which taxiway to vacate by (item 1541).</li>
 <li>Crews vacate the runway as quickly as possible by the first available taxiway, except under LVP (Jeppesen 10-1P2, 2.2.1).</li>
-<li>Once the runway is vacated TWR hands the aircraft over to Tashkent Ground 121.7. If GND is offline, TWR gives the taxi to the stand itself (routes A01–A08 are in the Stage 1 local procedures).</li>
+<li>Once the runway is vacated TWR hands the aircraft over to Tashkent Ground 121.7. If GND is offline, TWR gives the taxi to the stand itself (routes A01–A08 are in the <a class="xref" href="../S1/#x=loc">Stage 1 local procedures</a>).</li>
 </ol>
 <h2 id="tloc_en-5">5. Low visibility (LVP)</h2>
 <ul>
@@ -1677,7 +1677,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Top-down.</strong> If DEL and GND are offline, TWR performs their functions per the Stage 1 local procedures: departure clearances, squawks 2040–2077, pushback, start-up, taxi.</p>
+<p><strong>Top-down.</strong> If DEL and GND are offline, TWR performs their functions per the <a class="xref" href="../S1/#x=loc">Stage 1 local procedures</a>: departure clearances, squawks 2040–2077, pushback, start-up, taxi.</p>
 <h2 id="tloc_en-7">7. Prohibited areas and VFR</h2>
 <p>Prohibited areas UZ(P)-101…106 lie around the aerodrome (Jeppesen charts 10-1R, 13-2). The instructor sets VFR flights in the UZTT CTR and the circuit direction: the available charts have no published VFR procedure.</p>
 <h2 id="tloc_en-8">Sources</h2>
@@ -2055,12 +2055,12 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>Дать условное разрешение можно, только если экипаж видит тот борт, к которому относится условие. На взлёт и посадку условных разрешений не бывает. Правила — в Учебных материалах TWR, раздел 5.</p>
+<p>Дать условное разрешение можно, только если экипаж видит тот борт, к которому относится условие. На взлёт и посадку условных разрешений не бывает. Правила — в <a class="xref" href="#materials" data-x="tmat">Учебных материалах TWR</a>, раздел <a class="xref" href="#materials" data-x="tmat:5">5</a>.</p>
 <h2 id="tphr_ru-6">Источники</h2>
 <ul>
 <li>АП РУз «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00, в силе с 20.04.2023: п. 137–164, 167–168, 271–272</li>
 <li>ICAO Doc 4444 PANS-ATM, гл. 12 — вариант VATSIM</li>
-<li>Местные процедуры Ташкента (TWR): частоты, РД, TORA</li>
+<li><a class="xref" href="#local" data-x="tloc">Местные процедуры Ташкента</a> (TWR): частоты, РД, TORA</li>
 </ul>
 <p>Борта, ветер, видимость и РД в примерах — учебные.</p></article></section>
 <section class="pane" data-doc="tphr" data-lang="uz" hidden>
@@ -2431,12 +2431,12 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>Shartli ruxsatni faqat ekipaj shart tegishli bo‘lgan bortni ko‘rib turgan bo‘lsagina berish mumkin. Uchish va qo‘nishga shartli ruxsatlar bo‘lmaydi. Qoidalar — TWR o‘quv materiallari, 5-bo‘lim.</p>
+<p>Shartli ruxsatni faqat ekipaj shart tegishli bo‘lgan bortni ko‘rib turgan bo‘lsagina berish mumkin. Uchish va qo‘nishga shartli ruxsatlar bo‘lmaydi. Qoidalar — <a class="xref" href="#materials" data-x="tmat">TWR o‘quv materiallari</a>, <a class="xref" href="#materials" data-x="tmat:5">5</a>-bo‘lim.</p>
 <h2 id="tphr_uz-6">Manbalar</h2>
 <ul>
 <li>AP RUz «Fuqaro aviatsiyasida radiotelefon aloqasi», AR-ANS-016, 01/00-tahrir, 20.04.2023 dan amalda: 137–164, 167–168, 271–272-bandlar</li>
 <li>ICAO Doc 4444 PANS-ATM, 12-bob — VATSIM varianti</li>
-<li>Toshkentning mahalliy tartiblari (TWR): chastotalar, RY, TORA</li>
+<li><a class="xref" href="#local" data-x="tloc">Toshkentning mahalliy tartiblari</a> (TWR): chastotalar, RY, TORA</li>
 </ul>
 <p>Misollardagi bortlar, shamol, ko‘rinish va RY — o‘quv maqsadida.</p>
 <p>Tarjima ruscha matn asosida tayyorlangan. Ziddiyat bo‘lsa, ruscha matn ustun turadi.</p></article></section>
@@ -2808,12 +2808,12 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p>A conditional clearance may be given only if the crew can see the aircraft the condition refers to. There are no conditional take-off or landing clearances. The rules are in the TWR training materials, section 5.</p>
+<p>A conditional clearance may be given only if the crew can see the aircraft the condition refers to. There are no conditional take-off or landing clearances. The rules are in the <a class="xref" href="#materials" data-x="tmat">TWR training materials</a>, section <a class="xref" href="#materials" data-x="tmat:5">5</a>.</p>
 <h2 id="tphr_en-6">Sources</h2>
 <ul>
 <li>AP RUz «Radiotelephony communications in civil aviation», AR-ANS-016, edition 01/00, in force from 20.04.2023: items 137–164, 167–168, 271–272</li>
 <li>ICAO Doc 4444 PANS-ATM, chapter 12 — VATSIM variant</li>
-<li>Tashkent local procedures (TWR): frequencies, taxiways, TORA</li>
+<li><a class="xref" href="#local" data-x="tloc">Tashkent local procedures</a> (TWR): frequencies, taxiways, TORA</li>
 </ul>
 <p>Aircraft, wind, visibility and taxiways in the examples are for training.</p>
 <p>Translated from the Russian text. If they differ, the Russian text prevails.</p></article></section>

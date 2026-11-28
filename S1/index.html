@@ -107,7 +107,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .metar .age{font-size:11px;color:var(--muted)}
 .metar a{color:inherit}
 .eyebrow [aria-current]{color:inherit;font-weight:700;text-decoration:none}
-.prose p.where a.xref{text-decoration:underline;text-underline-offset:2px}
+.prose a.xref{text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -150,7 +150,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   </div>
 <section class="pane" data-doc="mat" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#mat_ru-1">1. Подключение к VATSIM</a></li><li><a href="#mat_ru-2">2. Документы VATSIM и реальной авиации</a></li><li><a href="#mat_ru-3">3. Диспетчерские позиции и границы ответственности</a></li><li><a href="#mat_ru-4">4. Технология работы DEL и GND</a></li><li><a href="#mat_ru-5">5. Чтение AIP и аэродромных схем</a></li><li><a href="#mat_ru-6">6. Воздушное пространство и основы эшелонирования</a></li><li><a href="#mat_ru-7">7. План полёта и разрешение на вылет</a></li><li><a href="#mat_ru-8">8. METAR, TAF и рабочая ВПП</a></li><li><a href="#mat_ru-9">9. Фразеология, метки и листы</a></li><li><a href="#mat_ru-10">10. Конфликтные ситуации</a></li><li><a href="#mat_ru-11">Источники</a></li></ol></nav>
-<article class="prose"><p>Материалы охватывают все темы входного теста и знания, которые нужны до вводного тренажёра (Типовая программа, пп. 2.3 и 2.5). Местные процедуры Ташкента даны во второй вкладке.</p>
+<article class="prose"><p>Материалы охватывают все темы входного теста и знания, которые нужны до вводного тренажёра (Типовая программа, пп. 2.3 и 2.5). Местные процедуры Ташкента даны <a class="xref" href="#local" data-x="loc">во второй вкладке</a>.</p>
 <h2 id="mat_ru-1">1. Подключение к VATSIM</h2>
 <p>Диспетчер подключается к сети через диспетчерский клиент (в РПИ Ташкент — EuroScope) и голосовой клиент и указывает четыре параметра. До получения S1 кандидат подключается только наблюдателем.</p>
 <div class="tw"><table>
@@ -227,7 +227,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>Текстовая версия ATIS всегда на английском языке.</li>
 <li>Новичку следует сначала понаблюдать за работой и изучить местные процедуры.</li>
 </ul>
-<p>Позывные и частоты Ташкента даны во вкладке «Местные процедуры». С 02.10.2025 аэродром имеет код UZTT (прежний UTTT), а РПИ — UZTR.</p>
+<p>Позывные и частоты Ташкента даны во <a class="xref" href="#local" data-x="loc">вкладке «Местные процедуры»</a>. С 02.10.2025 аэродром имеет код UZTT (прежний UTTT), а РПИ — UZTR.</p>
 <h2 id="mat_ru-2">2. Документы VATSIM и реальной авиации</h2>
 <p>В сети действуют документы трёх уровней. При противоречии применяется документ более высокого уровня.</p>
 <div class="tw"><table>
@@ -737,7 +737,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>Как определяется рабочая ВПП.</strong> Самолёты взлетают и садятся против ветра. Выбирается направление с встречной составляющей; при слабом ветре может оставаться предпочтительная ВПП по местным правилам. Учитываются также наличие ILS, состояние ВПП и NOTAM. Рабочую ВПП определяет вышка (вместе с подходом), а если их нет — старшая позиция в сети. DEL и GND при работе в одиночку выбирают её сами.</p>
 <p><strong>Пример.</strong> В Ташкенте ВПП 08/26 (магнитные курсы 076° и 256°). При ветре 290° 10 узлов встречная составляющая есть у направления 26, поэтому рабочие ВПП — 26L и 26R. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
 <h2 id="mat_ru-9">9. Фразеология, метки и листы</h2>
-<p>Радиообмен ведётся на русском и английском языках, диспетчер отвечает на языке пилота. В примерах SID, набор и РД условные; действующие значения даны в местных процедурах и AIP.</p>
+<p>Радиообмен ведётся на русском и английском языках, диспетчер отвечает на языке пилота. В примерах SID, набор и РД условные; действующие значения даны в <a class="xref" href="#local" data-x="loc">местных процедурах</a> и AIP.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -929,7 +929,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>ATIS ning matnli versiyasi doimo ingliz tilida bo‘ladi.</li>
 <li>Yangi boshlovchi avval ishni kuzatishi va mahalliy tartiblarni o‘rganishi kerak.</li>
 </ul>
-<p>Toshkentning chaqiruv belgilari va chastotalari «Mahalliy tartiblar» bo‘limida berilgan. 02.10.2025 dan aerodrom kodi UZTT (avvalgi UTTT), RPI — UZTR.</p>
+<p>Toshkentning chaqiruv belgilari va chastotalari <a class="xref" href="#local" data-x="loc">«Mahalliy tartiblar» bo‘limida</a> berilgan. 02.10.2025 dan aerodrom kodi UZTT (avvalgi UTTT), RPI — UZTR.</p>
 <h2 id="mat_uz-2">2. VATSIM va real aviatsiya hujjatlari</h2>
 <p>Tarmoqda uch darajadagi hujjatlar amal qiladi. Ziddiyat bo‘lganda yuqori darajadagi hujjat qo‘llaniladi.</p>
 <div class="tw"><table>
@@ -1439,7 +1439,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>Ishchi UQY qanday aniqlanadi.</strong> Samolyotlar shamolga qarshi uchadi va qo‘nadi. Qarshi tashkil etuvchiga ega yo‘nalish tanlanadi; kuchsiz shamolda mahalliy qoidalar bo‘yicha afzal UQY qolishi mumkin. ILS mavjudligi, UQY holati va NOTAM ham hisobga olinadi. Ishchi UQYni minora (yaqinlashish bilan birga) belgilaydi, ular bo‘lmasa — tarmoqdagi katta pozitsiya. DEL va GND yolg‘iz ishlaganda uni o‘zlari tanlaydi.</p>
 <p><strong>Misol.</strong> Toshkentda UQY 08/26 (magnit kurslari 076° va 256°). 290° 10 uzel shamolda qarshi tashkil etuvchi 26 yo‘nalishida bor, shuning uchun ishchi UQYlar — 26L va 26R. Esda tuting: METAR dagi shamol haqiqiy, UQY kurslari esa magnit.</p>
 <h2 id="mat_uz-9">9. Frazeologiya, metkalar va varaqlar</h2>
-<p>Radioalmashuv rus va ingliz tillarida olib boriladi, dispetcher uchuvchining tilida javob beradi. Misollarda SID, balandlik olish va RY shartli; amaldagi qiymatlar mahalliy tartiblar va AIP da berilgan.</p>
+<p>Radioalmashuv rus va ingliz tillarida olib boriladi, dispetcher uchuvchining tilida javob beradi. Misollarda SID, balandlik olish va RY shartli; amaldagi qiymatlar <a class="xref" href="#local" data-x="loc">mahalliy tartiblar</a> va AIP da berilgan.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1555,7 +1555,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p>Tarjima ruscha matn asosida tayyorlangan. Ziddiyat bo‘lsa, ruscha matn ustun turadi.</p></article></section>
 <section class="pane" data-doc="mat" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#mat_en-1">1. Connecting to VATSIM</a></li><li><a href="#mat_en-2">2. VATSIM and real-world aviation documents</a></li><li><a href="#mat_en-3">3. Controller positions and areas of responsibility</a></li><li><a href="#mat_en-4">4. DEL and GND working methods</a></li><li><a href="#mat_en-5">5. Reading the AIP and aerodrome charts</a></li><li><a href="#mat_en-6">6. Airspace and separation basics</a></li><li><a href="#mat_en-7">7. Flight plan and departure clearance</a></li><li><a href="#mat_en-8">8. METAR, TAF and the runway in use</a></li><li><a href="#mat_en-9">9. Phraseology, tags and lists</a></li><li><a href="#mat_en-10">10. Conflict situations</a></li><li><a href="#mat_en-11">Sources</a></li></ol></nav>
-<article class="prose"><p>These materials cover every topic of the entrance test and the knowledge you need before the introductory simulator session (Standard Programme, items 2.3 and 2.5). Tashkent local procedures are in the second tab.</p>
+<article class="prose"><p>These materials cover every topic of the entrance test and the knowledge you need before the introductory simulator session (Standard Programme, items 2.3 and 2.5). Tashkent <a class="xref" href="#local" data-x="loc">local procedures</a> are in the second tab.</p>
 <h2 id="mat_en-1">1. Connecting to VATSIM</h2>
 <p>A controller connects to the network with a controller client (in the Tashkent FIR this is EuroScope) and a voice client, and sets four parameters. Until S1 is granted, a candidate connects only as an observer.</p>
 <div class="tw"><table>
@@ -1632,7 +1632,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>The text ATIS is always in English.</li>
 <li>A newcomer should first observe and study the local procedures.</li>
 </ul>
-<p>Tashkent callsigns and frequencies are on the "Local procedures" tab. Since 02.10.2025 the aerodrome code is UZTT (formerly UTTT), and the FIR is UZTR.</p>
+<p>Tashkent callsigns and frequencies are on the <a class="xref" href="#local" data-x="loc">"Local procedures" tab</a>. Since 02.10.2025 the aerodrome code is UZTT (formerly UTTT), and the FIR is UZTR.</p>
 <h2 id="mat_en-2">2. VATSIM and real-world aviation documents</h2>
 <p>Three levels of documents apply on the network. If they conflict, the higher-level document applies.</p>
 <div class="tw"><table>
@@ -2142,7 +2142,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p><strong>How the runway in use is chosen.</strong> Aircraft take off and land into the wind. The direction with a headwind component is chosen; in light wind a preferred runway set by local rules may stay in use. ILS availability, runway condition and NOTAMs also count. The runway in use is set by the tower (together with approach), or, if they are offline, by the senior position online. DEL and GND working alone choose it themselves.</p>
 <p><strong>Example.</strong> Tashkent has runways 08/26 (magnetic headings 076° and 256°). With wind 290° at 10 knots, direction 26 has the headwind component, so the runways in use are 26L and 26R. Remember: the METAR wind is true, runway headings are magnetic.</p>
 <h2 id="mat_en-9">9. Phraseology, tags and lists</h2>
-<p>Radiotelephony is in Russian and English; the controller answers in the pilot's language. In the examples the SID, climb and taxiways are illustrative; the current values are in the local procedures and the AIP.</p>
+<p>Radiotelephony is in Russian and English; the controller answers in the pilot's language. In the examples the SID, climb and taxiways are illustrative; the current values are in the <a class="xref" href="#local" data-x="loc">local procedures</a> and the AIP.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2387,7 +2387,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="loc_ru-3">3. Работа DEL</h2>
 <ol>
 <li>Пилот выходит на связь с Ташкент-Деливери не ранее чем за 15 минут до запуска, сообщает стоянку и букву ATIS.</li>
-<li>DEL проверяет план полёта (Учебные материалы, раздел 7) и выбирает SID: по рабочей ВПП и первой точке маршрута. Серии схем приведены в таблице ниже.</li>
+<li>DEL проверяет план полёта (<a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, раздел <a class="xref" href="#materials" data-x="mat:7">7</a>) и выбирает SID: по рабочей ВПП и первой точке маршрута. Серии схем приведены в таблице ниже.</li>
 <li>DEL назначает код ответчика из диапазона <strong>2040–2077</strong>, по порядку и без повторений с другими бортами. В кодах нет цифр 8 и 9, поэтому после 2047 следует 2050, после 2057 — 2060, после 2067 — 2070; всего в диапазоне 32 кода.</li>
 <li>DEL выдаёт разрешение: пункт назначения, SID, ВПП, начальный набор, код. Начальный набор задаёт схема SID: 8000 футов, для TISIB 2E и TISIB 2F — FL150. Иной набор назначает диспетчер.</li>
 <li>После верного повторения DEL ставит отметку о разрешении в метке и передаёт борт на Ташкент-Руление 121,7.</li>
@@ -2696,7 +2696,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="loc_uz-3">3. DEL ishi</h2>
 <ol>
 <li>Uchuvchi Toshkent-Delivery bilan ishga tushirishdan 15 daqiqadan oldin bo‘lmagan vaqtda bog‘lanadi, turar joyini va ATIS harfini aytadi.</li>
-<li>DEL parvoz rejasini tekshiradi (O‘quv materiallari, 7-bo‘lim) va SID ni tanlaydi: ishchi UQY va marshrutning birinchi nuqtasi bo‘yicha. Sxemalar seriyalari quyidagi jadvalda berilgan.</li>
+<li>DEL parvoz rejasini tekshiradi (<a class="xref" href="#materials" data-x="mat">O‘quv materiallari</a>, <a class="xref" href="#materials" data-x="mat:7">7</a>-bo‘lim) va SID ni tanlaydi: ishchi UQY va marshrutning birinchi nuqtasi bo‘yicha. Sxemalar seriyalari quyidagi jadvalda berilgan.</li>
 <li>DEL javob qaytargich kodini <strong>2040–2077</strong> oralig‘idan, tartib bilan va boshqa bortlar bilan takrorlanmagan holda tayinlaydi. Kodlarda 8 va 9 raqamlari yo‘q, shuning uchun 2047 dan keyin 2050, 2057 dan keyin 2060, 2067 dan keyin 2070 keladi; oraliqda jami 32 ta kod.</li>
 <li>DEL ruxsat beradi: manzil punkti, SID, UQY, dastlabki balandlik olish, kod. Dastlabki balandlik olishni SID sxemasi belgilaydi: 8000 fut, TISIB 2E va TISIB 2F uchun — FL150. Boshqa balandlikni dispetcher tayinlaydi.</li>
 <li>To‘g‘ri takrorlangandan keyin DEL metkada ruxsat belgisini qo‘yadi va bortni Toshkent-Ruleniye 121,7 ga topshiradi.</li>
@@ -3006,7 +3006,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="loc_en-3">3. DEL work</h2>
 <ol>
 <li>The pilot calls Tashkent Delivery no earlier than 15 minutes before start-up and reports the stand and the ATIS letter.</li>
-<li>DEL checks the flight plan (Training materials, section 7) and chooses the SID by the runway in use and the first route point. The procedure series are in the table below.</li>
+<li>DEL checks the flight plan (<a class="xref" href="#materials" data-x="mat">Training materials</a>, section <a class="xref" href="#materials" data-x="mat:7">7</a>) and chooses the SID by the runway in use and the first route point. The procedure series are in the table below.</li>
 <li>DEL assigns a transponder code from the range <strong>2040–2077</strong>, in order and not duplicating other aircraft. Codes never contain 8 or 9, so 2047 is followed by 2050, 2057 by 2060, 2067 by 2070; the range holds 32 codes in total.</li>
 <li>DEL issues the clearance: destination, SID, runway, initial climb, code. The initial climb is set by the SID: 8000 feet, and FL150 for TISIB 2E and TISIB 2F. A different climb is assigned by the controller.</li>
 <li>After a correct readback DEL sets the clearance flag in the tag and hands the aircraft over to Tashkent Ground 121.7.</li>
@@ -3247,7 +3247,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Вариант VATSIM.</strong> DEL включает в разрешение номер ВПП и начальный набор: позывной, пункт назначения, SID, ВПП, начальный набор, код ответчика. Так разрешение описано в местных процедурах UZTT (раздел 3) и в учебных материалах (раздел 7).</p>
+<p><strong>Вариант VATSIM.</strong> DEL включает в разрешение номер ВПП и начальный набор: позывной, пункт назначения, SID, ВПП, начальный набор, код ответчика. Так разрешение описано в <a class="xref" href="#local" data-x="loc">местных процедурах UZTT</a> (раздел <a class="xref" href="#local" data-x="loc:3">3</a>) и в <a class="xref" href="#materials" data-x="mat">учебных материалах</a> (раздел <a class="xref" href="#materials" data-x="mat:7">7</a>).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -3488,7 +3488,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="phr_ru-4">Источники</h2>
 <ul>
 <li>АП РУз «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00, утв. директором Агентства «Узавиация», в силе с 20.04.2023: п. 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
-<li>Местные процедуры UZTT (DEL и GND): частоты, SID, коды ответчика, маршруты EAST 01 и A04</li>
+<li><a class="xref" href="#local" data-x="loc">Местные процедуры UZTT</a> (DEL и GND): частоты, SID, коды ответчика, маршруты EAST 01 и A04</li>
 </ul>
 <p>Фразы пилота построены по образцам АП РУз; борта, стоянки и коды — учебные примеры.</p></article></section>
 <section class="pane" data-doc="phr" data-lang="uz" hidden>
@@ -3553,7 +3553,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>VATSIM varianti.</strong> DEL ruxsatga UQY raqami va boshlang‘ich ko‘tarilishni qo‘shadi: chaqiruv belgisi, borish punkti, SID, UQY, boshlang‘ich ko‘tarilish, javob bergich kodi. Ruxsat UZTT mahalliy tartiblarida (3-bo‘lim) va o‘quv materiallarida (7-bo‘lim) shunday tasvirlangan.</p>
+<p><strong>VATSIM varianti.</strong> DEL ruxsatga UQY raqami va boshlang‘ich ko‘tarilishni qo‘shadi: chaqiruv belgisi, borish punkti, SID, UQY, boshlang‘ich ko‘tarilish, javob bergich kodi. Ruxsat <a class="xref" href="#local" data-x="loc">UZTT mahalliy tartiblarida</a> (<a class="xref" href="#local" data-x="loc:3">3</a>-bo‘lim) va <a class="xref" href="#materials" data-x="mat">o‘quv materiallarida</a> (<a class="xref" href="#materials" data-x="mat:7">7</a>-bo‘lim) shunday tasvirlangan.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -3794,7 +3794,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="phr_uz-4">Manbalar</h2>
 <ul>
 <li>AP RUz «Fuqaro aviatsiyasida radiotelefon aloqasi», AR-ANS-016, 01/00 tahriri, «O‘zaviatsiya» agentligi direktori tomonidan tasdiqlangan, 20.04.2023 dan amalda: 41–43, 65, 71, 74–78, 120–136, 142, 151-bandlar, §5, §20</li>
-<li>UZTT mahalliy tartiblari (DEL va GND): chastotalar, SID, javob bergich kodlari, EAST 01 va A04 marshrutlari</li>
+<li><a class="xref" href="#local" data-x="loc">UZTT mahalliy tartiblari</a> (DEL va GND): chastotalar, SID, javob bergich kodlari, EAST 01 va A04 marshrutlari</li>
 </ul>
 <p>Uchuvchi iboralari AP RUz namunalari asosida tuzilgan; bortlar, turar joylar va kodlar — o‘quv misollari.</p></article></section>
 <section class="pane" data-doc="phr" data-lang="en" hidden>
@@ -3859,7 +3859,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 </tbody>
 </table></div>
-<p><strong>VATSIM variant.</strong> DEL includes the runway and the initial climb in the clearance: callsign, destination, SID, runway, initial climb, squawk. This is how the clearance is described in the UZTT local procedures (section 3) and the training materials (section 7).</p>
+<p><strong>VATSIM variant.</strong> DEL includes the runway and the initial climb in the clearance: callsign, destination, SID, runway, initial climb, squawk. This is how the clearance is described in the <a class="xref" href="#local" data-x="loc">UZTT local procedures</a> (section <a class="xref" href="#local" data-x="loc:3">3</a>) and the <a class="xref" href="#materials" data-x="mat">training materials</a> (section <a class="xref" href="#materials" data-x="mat:7">7</a>).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -4100,7 +4100,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <h2 id="phr_en-4">Sources</h2>
 <ul>
 <li>AP RUz «Radiotelephony communication in civil aviation», AR-ANS-016, ed. 01/00, approved by the Director of the Uzaviatsiya Agency, in force since 20.04.2023: items 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
-<li>UZTT local procedures (DEL and GND): frequencies, SIDs, squawk codes, routes EAST 01 and A04</li>
+<li><a class="xref" href="#local" data-x="loc">UZTT local procedures</a> (DEL and GND): frequencies, SIDs, squawk codes, routes EAST 01 and A04</li>
 </ul>
 <p>Pilot phrases follow the AP RUz examples; aircraft, stands and codes are training examples.</p></article></section>
 <section class="pane" data-doc="set" data-lang="ru" hidden>
@@ -4132,7 +4132,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>В начале каждого цикла AIRAC (раз в 28 дней) скачивайте новую версию пакета и распаковывайте её в новую пустую папку: так старые файлы не смешаются с новыми.</p>
 <h2 id="set_ru-3">3. Подключение к сети</h2>
-<p>Нажмите кнопку подключения в левом верхнем углу EuroScope (Connect). В окне подключения заполните поля. Правила позывного, имени и Range задаёт VATSIM Code of Conduct (Учебные материалы, раздел 1). Для UZTT_DEL и UZTT_GND в пакете есть готовые профили входа с Range 20 NM и текстом ATIS.</p>
+<p>Нажмите кнопку подключения в левом верхнем углу EuroScope (Connect). В окне подключения заполните поля. Правила позывного, имени и Range задаёт VATSIM Code of Conduct (<a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, раздел <a class="xref" href="#materials" data-x="mat:1">1</a>). Для UZTT_DEL и UZTT_GND в пакете есть готовые профили входа с Range 20 NM и текстом ATIS.</p>
 <p>Так выглядит окно подключения с готовым профилем входа UZTT_GND. Поля Real name, Certificate (ваш CID) и Password заполните своими данными. Строки INFO line 2–4 — это текст ATIS позиции, профиль заполняет их сам.</p>
 <p class="shot"><a href="../docs/img/euroscope-connect.png" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-connect.png" alt="Окно подключения EuroScope с профилем UZTT_GND" width="929" height="394"></a></p>
 
@@ -4194,7 +4194,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p class="shot"><a href="../docs/img/euroscope-uztt.jpg" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-uztt.jpg" alt="Экран EuroScope с картой аэродрома Ташкент" width="1920" height="1032"></a></p>
 
 <ol>
-<li><strong>CONNECT</strong> — подключение к сети (раздел 3).</li>
+<li><strong>CONNECT</strong> — подключение к сети (раздел <a class="xref" href="#setup" data-x="set:3">3</a>).</li>
 <li><strong>Основная частота.</strong> Пока она не выбрана, показано 199.998. После отметки Prim здесь будет 129.400 или 121.700.</li>
 <li><strong>OTHER SET</strong> — меню настроек: активная ВПП и Voice Communication Setup.</li>
 <li><strong>Departure List</strong> — список вылета, основной рабочий список DEL.</li>
@@ -4213,7 +4213,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>Текстовые сообщения на свою частоту отправляйте клавишей PRIM FREQ — звёздочка <code>*</code> на цифровом блоке клавиатуры. Enter отправляет сообщение в текущее окно чата, и пилоты его не увидят.</p>
 <h2 id="set_ru-5">5. Голосовой клиент Audio for VATSIM</h2>
-<p>EuroScope не передаёт голос: для радиообмена нужен отдельный клиент системы Audio for VATSIM. Подойдёт любой из двух клиентов: Audio for VATSIM (этот раздел) или TrackAudio (раздел 6). Выберите один и не запускайте их одновременно.</p>
+<p>EuroScope не передаёт голос: для радиообмена нужен отдельный клиент системы Audio for VATSIM. Подойдёт любой из двух клиентов: Audio for VATSIM (этот раздел) или TrackAudio (раздел <a class="xref" href="#setup" data-x="set:6">6</a>). Выберите один и не запускайте их одновременно.</p>
 <p>Audio for VATSIM (AFV Standalone) — официальный голосовой клиент VATSIM. Он больше не обновляется, но работает.</p>
 <ol>
 <li>Скачайте установщик со <a href="https://audio.vatsim.net/downloads/standalone" target="_blank" rel="noopener">страницы загрузки AFV</a> и установите его.</li>
@@ -4221,7 +4221,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>В блоке Audio Settings выберите микрофон (Input) и наушники (Output). Ползунок Output Volume задаёт громкость эфира.</li>
 <li>Говорите обычным голосом и двигайте ползунок Mic Volume, пока индикатор не будет доходить в основном до зелёной зоны. Своего голоса вы при этом не услышите, так задумано.</li>
 <li>Нажмите Set New PTT Key or Button и затем нужную клавишу (удобна правая Ctrl).</li>
-<li>Сначала подключитесь в EuroScope и проверьте отметку Prim у своей частоты (раздел 4, п. 2). Затем нажмите Connect в AFV: клиент сам определит позицию и загрузит её антенны.</li>
+<li>Сначала подключитесь в EuroScope и проверьте отметку Prim у своей частоты (раздел <a class="xref" href="#setup" data-x="set:4">4</a>, п. 2). Затем нажмите Connect в AFV: клиент сам определит позицию и загрузит её антенны.</li>
 <li>Верхняя строка панели слева — ваша основная частота. Включите на ней RX и TX: кнопки должны загореться зелёным. Чтобы добавить частоту, нажмите +, введите позывной позиции (например, UZTT_TWR) и нажмите Enter.</li>
 </ol>
 <p>Чужую частоту слушайте только с RX. Не включайте на ней TX и XC: при XC всё, что звучит на вашей частоте, ретранслируется на чужую.</p>
@@ -4233,7 +4233,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>Запустите TrackAudio и откройте настройки (Settings). Введите CID и пароль VATSIM.</li>
 <li>Выберите микрофон (Input) и наушники (Output). Скажите что-нибудь: индикатор уровня должен держаться в зелёной зоне. Если нет, добавьте или убавьте усиление микрофона (Gain).</li>
 <li>Назначьте клавишу передачи (PTT): нажмите Set new PTT и затем нужную клавишу. Удобна правая Ctrl: она не мешает печатать в EuroScope. Если к компьютеру подключён джойстик, назначайте PTT правым щелчком по Set new PTT, чтобы он не перехватил кнопку сам.</li>
-<li>Сначала подключитесь в EuroScope (раздел 3), потом нажмите Connect в TrackAudio. Без подключённого EuroScope голосовой клиент не войдёт.</li>
+<li>Сначала подключитесь в EuroScope (раздел <a class="xref" href="#setup" data-x="set:3">3</a>), потом нажмите Connect в TrackAudio. Без подключённого EuroScope голосовой клиент не войдёт.</li>
 <li>Основная частота из EuroScope появится автоматически. Включите на ней RX (приём) и TX (передача). Другие частоты добавляйте по позывному позиции, например UZTT_TWR: так подключаются все её антенны.</li>
 </ol>
 <p>Наблюдатель только слушает: добавьте нужные частоты Ташкента и включите на них только RX. На тренажёре порядок голосовой связи заранее сообщит инструктор.</p>
@@ -4247,9 +4247,9 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  В окне METAR есть погода UZTT.</li>
 <li>☐  Голосовой клиент подключён, в наушниках слышно частоту (если на ней кто-то работает).</li>
 <li>☐  Клавиша PTT срабатывает, уровень микрофона в зелёной зоне.</li>
-<li>☐  Под рукой местные процедуры UZTT и карты аэродрома.</li>
+<li>☐  Под рукой <a class="xref" href="#local" data-x="loc">местные процедуры UZTT</a> и карты аэродрома.</li>
 </ul>
-<p>Перед самой сессией отключитесь от рабочей сети и подключитесь к Sweatbox с настройками из правого столбца таблицы в разделе 3.</p>
+<p>Перед самой сессией отключитесь от рабочей сети и подключитесь к Sweatbox с настройками из правого столбца таблицы в разделе <a class="xref" href="#setup" data-x="set:3">3</a>.</p>
 <h2 id="set_ru-8">8. Частые проблемы</h2>
 <div class="tw"><table>
 <thead>
@@ -4273,7 +4273,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 <tr>
 <td>Нет нужных SID в списке вылета</td>
-<td>Не выбрана активная ВПП (раздел 4, п. 1)</td>
+<td>Не выбрана активная ВПП (раздел <a class="xref" href="#setup" data-x="set:4">4</a>, п. 1)</td>
 </tr>
 <tr>
 <td>Пилоты не видят текстовое сообщение</td>
@@ -4333,7 +4333,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>Har bir AIRAC sikli boshida (28 kunda bir marta) paketning yangi versiyasini yuklab oling va uni yangi bo‘sh papkaga oching: shunda eski fayllar yangilari bilan aralashib ketmaydi.</p>
 <h2 id="set_uz-3">3. Tarmoqqa ulanish</h2>
-<p>EuroScope ning chap yuqori burchagidagi ulanish tugmasini (Connect) bosing. Ulanish oynasida maydonlarni to‘ldiring. Chaqiruv belgisi, ism va Range qoidalarini VATSIM Code of Conduct belgilaydi (O‘quv materiallari, 1-bo‘lim). UZTT_DEL va UZTT_GND uchun paketda Range 20 NM va ATIS matni bilan tayyor kirish profillari bor.</p>
+<p>EuroScope ning chap yuqori burchagidagi ulanish tugmasini (Connect) bosing. Ulanish oynasida maydonlarni to‘ldiring. Chaqiruv belgisi, ism va Range qoidalarini VATSIM Code of Conduct belgilaydi (<a class="xref" href="#materials" data-x="mat">O‘quv materiallari</a>, <a class="xref" href="#materials" data-x="mat:1">1</a>-bo‘lim). UZTT_DEL va UZTT_GND uchun paketda Range 20 NM va ATIS matni bilan tayyor kirish profillari bor.</p>
 <p>UZTT_GND tayyor kirish profili bilan ulanish oynasi shunday ko‘rinadi. Real name, Certificate (CID raqamingiz) va Password maydonlarini o‘z ma’lumotlaringiz bilan to‘ldiring. INFO line 2–4 qatorlari — pozitsiyaning ATIS matni, profil ularni o‘zi to‘ldiradi.</p>
 <p class="shot"><a href="../docs/img/euroscope-connect.png" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-connect.png" alt="UZTT_GND profili bilan EuroScope ulanish oynasi" width="929" height="394"></a></p>
 
@@ -4395,7 +4395,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p class="shot"><a href="../docs/img/euroscope-uztt.jpg" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-uztt.jpg" alt="Toshkent aerodromi xaritasi bilan EuroScope ekrani" width="1920" height="1032"></a></p>
 
 <ol>
-<li><strong>CONNECT</strong> — tarmoqqa ulanish (3-bo‘lim).</li>
+<li><strong>CONNECT</strong> — tarmoqqa ulanish (<a class="xref" href="#setup" data-x="set:3">3</a>-bo‘lim).</li>
 <li><strong>Asosiy chastota.</strong> U tanlanmaguncha 199.998 ko‘rsatiladi. Prim belgisidan keyin bu yerda 129.400 yoki 121.700 bo‘ladi.</li>
 <li><strong>OTHER SET</strong> — sozlamalar menyusi: faol UQY va Voice Communication Setup.</li>
 <li><strong>Departure List</strong> — uchib ketish varag‘i, DEL ning asosiy ish varag‘i.</li>
@@ -4414,7 +4414,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>O‘z chastotangizga matnli xabarlarni PRIM FREQ tugmasi bilan yuboring — klaviaturaning raqamli blokidagi yulduzcha <code>*</code>. Enter xabarni joriy chat oynasiga yuboradi va uchuvchilar uni ko‘rmaydi.</p>
 <h2 id="set_uz-5">5. Audio for VATSIM ovozli klienti</h2>
-<p>EuroScope ovozni uzatmaydi: radioalmashuv uchun Audio for VATSIM tizimining alohida klienti kerak. Ikki klientdan istalgani mos keladi: Audio for VATSIM (shu bo‘lim) yoki TrackAudio (6-bo‘lim). Bittasini tanlang va ularni bir vaqtda ishga tushirmang.</p>
+<p>EuroScope ovozni uzatmaydi: radioalmashuv uchun Audio for VATSIM tizimining alohida klienti kerak. Ikki klientdan istalgani mos keladi: Audio for VATSIM (shu bo‘lim) yoki TrackAudio (<a class="xref" href="#setup" data-x="set:6">6</a>-bo‘lim). Bittasini tanlang va ularni bir vaqtda ishga tushirmang.</p>
 <p>Audio for VATSIM (AFV Standalone) — VATSIM ning rasmiy ovozli klienti. U endi yangilanmaydi, lekin ishlaydi.</p>
 <ol>
 <li>O‘rnatuvchini <a href="https://audio.vatsim.net/downloads/standalone" target="_blank" rel="noopener">AFV yuklab olish sahifasidan</a> yuklab oling va o‘rnating.</li>
@@ -4422,7 +4422,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>Audio Settings blokida mikrofon (Input) va quloqchinlarni (Output) tanlang. Output Volume slayderi efir balandligini belgilaydi.</li>
 <li>Oddiy ovozda gapiring va ko‘rsatkich asosan yashil zonagacha yetguncha Mic Volume slayderini suring. Bunda o‘z ovozingizni eshitmaysiz, shunday bo‘lishi kerak.</li>
 <li>Set New PTT Key or Button ni, so‘ng kerakli tugmani bosing (o‘ng Ctrl qulay).</li>
-<li>Avval EuroScope da ulaning va chastotangizdagi Prim belgisini tekshiring (4-bo‘lim, 2-band). Keyin AFV da Connect ni bosing: klient pozitsiyani o‘zi aniqlaydi va uning antennalarini yuklaydi.</li>
+<li>Avval EuroScope da ulaning va chastotangizdagi Prim belgisini tekshiring (<a class="xref" href="#setup" data-x="set:4">4</a>-bo‘lim, 2-band). Keyin AFV da Connect ni bosing: klient pozitsiyani o‘zi aniqlaydi va uning antennalarini yuklaydi.</li>
 <li>Chapdagi panelning yuqori qatori — asosiy chastotangiz. Unda RX va TX ni yoqing: tugmalar yashil yonishi kerak. Chastota qo‘shish uchun + ni bosing, pozitsiya chaqiruv belgisini kiriting (masalan, UZTT_TWR) va Enter ni bosing.</li>
 </ol>
 <p>Boshqa dispetcher chastotasini faqat RX bilan tinglang. Unda TX va XC ni yoqmang: XC da chastotangizda yangragan hamma narsa boshqa chastotaga retranslyatsiya qilinadi.</p>
@@ -4434,7 +4434,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>TrackAudio ni ishga tushiring va sozlamalarni (Settings) oching. VATSIM CID va parolini kiriting.</li>
 <li>Mikrofon (Input) va quloqchinlarni (Output) tanlang. Biror narsa deng: daraja ko‘rsatkichi yashil zonada turishi kerak. Bo‘lmasa, mikrofon kuchaytirishini (Gain) oshiring yoki kamaytiring.</li>
 <li>Uzatish tugmasini (PTT) belgilang: Set new PTT ni, so‘ng kerakli tugmani bosing. O‘ng Ctrl qulay: u EuroScope da yozishga xalaqit bermaydi. Kompyuterga joystik ulangan bo‘lsa, u tugmani o‘zi egallab olmasligi uchun PTT ni Set new PTT ustida o‘ng tugmani bosib belgilang.</li>
-<li>Avval EuroScope da ulaning (3-bo‘lim), so‘ng TrackAudio da Connect ni bosing. EuroScope ulanmagan bo‘lsa, ovozli klient kirmaydi.</li>
+<li>Avval EuroScope da ulaning (<a class="xref" href="#setup" data-x="set:3">3</a>-bo‘lim), so‘ng TrackAudio da Connect ni bosing. EuroScope ulanmagan bo‘lsa, ovozli klient kirmaydi.</li>
 <li>EuroScope dagi asosiy chastota avtomatik paydo bo‘ladi. Unda RX (qabul) va TX (uzatish) ni yoqing. Boshqa chastotalarni pozitsiya chaqiruv belgisi bo‘yicha qo‘shing, masalan UZTT_TWR: shunda uning barcha antennalari ulanadi.</li>
 </ol>
 <p>Kuzatuvchi faqat tinglaydi: Toshkentning kerakli chastotalarini qo‘shing va ularda faqat RX ni yoqing. Trenajyorda ovozli aloqa tartibini instruktor oldindan xabar qiladi.</p>
@@ -4448,9 +4448,9 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  METAR oynasida UZTT ob-havosi bor.</li>
 <li>☐  Ovozli klient ulangan, quloqchinlarda chastota eshitiladi (unda kimdir ishlayotgan bo‘lsa).</li>
 <li>☐  PTT tugmasi ishlaydi, mikrofon darajasi yashil zonada.</li>
-<li>☐  UZTT mahalliy tartiblari va aerodrom xaritalari qo‘l ostida.</li>
+<li>☐  <a class="xref" href="#local" data-x="loc">UZTT mahalliy tartiblari</a> va aerodrom xaritalari qo‘l ostida.</li>
 </ul>
-<p>Sessiyaning o‘zidan oldin ishchi tarmoqdan uzing va 3-bo‘limdagi jadvalning o‘ng ustunidagi sozlamalar bilan Sweatbox ga ulaning.</p>
+<p>Sessiyaning o‘zidan oldin ishchi tarmoqdan uzing va <a class="xref" href="#setup" data-x="set:3">3</a>-bo‘limdagi jadvalning o‘ng ustunidagi sozlamalar bilan Sweatbox ga ulaning.</p>
 <h2 id="set_uz-8">8. Ko‘p uchraydigan muammolar</h2>
 <div class="tw"><table>
 <thead>
@@ -4474,7 +4474,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 <tr>
 <td>Uchib ketish varag‘ida kerakli SID lar yo‘q</td>
-<td>Faol UQY tanlanmagan (4-bo‘lim, 1-band)</td>
+<td>Faol UQY tanlanmagan (<a class="xref" href="#setup" data-x="set:4">4</a>-bo‘lim, 1-band)</td>
 </tr>
 <tr>
 <td>Uchuvchilar matnli xabarni ko‘rmaydi</td>
@@ -4535,7 +4535,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>At the start of each AIRAC cycle (every 28 days) download the new package version and unpack it into a new empty folder, so old files do not mix with new ones.</p>
 <h2 id="set_en-3">3. Connecting to the network</h2>
-<p>Click the connect button in the top-left corner of EuroScope (Connect). Fill in the fields of the connection window. The rules for callsign, name and Range are set by the VATSIM Code of Conduct (Training materials, section 1). For UZTT_DEL and UZTT_GND the package has ready-made login profiles with Range 20 NM and ATIS text.</p>
+<p>Click the connect button in the top-left corner of EuroScope (Connect). Fill in the fields of the connection window. The rules for callsign, name and Range are set by the VATSIM Code of Conduct (<a class="xref" href="#materials" data-x="mat">Training materials</a>, section <a class="xref" href="#materials" data-x="mat:1">1</a>). For UZTT_DEL and UZTT_GND the package has ready-made login profiles with Range 20 NM and ATIS text.</p>
 <p>This is the connection window with the ready-made UZTT_GND login profile. Fill in Real name, Certificate (your CID) and Password with your own data. INFO lines 2–4 are the position's ATIS text; the profile fills them in.</p>
 <p class="shot"><a href="../docs/img/euroscope-connect.png" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-connect.png" alt="EuroScope connection window with the UZTT_GND profile" width="929" height="394"></a></p>
 
@@ -4597,7 +4597,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <p class="shot"><a href="../docs/img/euroscope-uztt.jpg" target="_blank" rel="noopener" target="_blank" rel="noopener"><img src="../docs/img/euroscope-uztt.jpg" alt="EuroScope screen with the Tashkent aerodrome map" width="1920" height="1032"></a></p>
 
 <ol>
-<li><strong>CONNECT</strong> — connecting to the network (section 3).</li>
+<li><strong>CONNECT</strong> — connecting to the network (section <a class="xref" href="#setup" data-x="set:3">3</a>).</li>
 <li><strong>Primary frequency.</strong> Until it is selected, 199.998 is shown. After you tick Prim it will show 129.400 or 121.700.</li>
 <li><strong>OTHER SET</strong> — settings menu: active runway and Voice Communication Setup.</li>
 <li><strong>Departure List</strong> — the main working list for DEL.</li>
@@ -4616,7 +4616,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ol>
 <p>Send text messages on your frequency with the PRIM FREQ key — the asterisk <code>*</code> on the numeric keypad. Enter sends the message to the current chat window, and pilots will not see it.</p>
 <h2 id="set_en-5">5. Audio for VATSIM voice client</h2>
-<p>EuroScope does not carry voice: radio communication needs a separate client of the Audio for VATSIM system. Either of two clients will do: Audio for VATSIM (this section) or TrackAudio (section 6). Choose one and do not run both at the same time.</p>
+<p>EuroScope does not carry voice: radio communication needs a separate client of the Audio for VATSIM system. Either of two clients will do: Audio for VATSIM (this section) or TrackAudio (section <a class="xref" href="#setup" data-x="set:6">6</a>). Choose one and do not run both at the same time.</p>
 <p>Audio for VATSIM (AFV Standalone) is the official VATSIM voice client. It is no longer updated, but it works.</p>
 <ol>
 <li>Download the installer from the <a href="https://audio.vatsim.net/downloads/standalone" target="_blank" rel="noopener">AFV download page</a> and install it.</li>
@@ -4624,7 +4624,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>In Audio Settings choose the microphone (Input) and headphones (Output). The Output Volume slider sets the frequency volume.</li>
 <li>Speak in a normal voice and move the Mic Volume slider until the indicator reaches mostly the green zone. You will not hear your own voice; that is by design.</li>
 <li>Click Set New PTT Key or Button and then the key you want (right Ctrl is convenient).</li>
-<li>First connect in EuroScope and check the Prim tick on your frequency (section 4, item 2). Then click Connect in AFV: the client detects the position and loads its antennas.</li>
+<li>First connect in EuroScope and check the Prim tick on your frequency (section <a class="xref" href="#setup" data-x="set:4">4</a>, item 2). Then click Connect in AFV: the client detects the position and loads its antennas.</li>
 <li>The top row of the panel on the left is your primary frequency. Turn on RX and TX on it: the buttons should light up green. To add a frequency, click +, enter the position callsign (for example UZTT_TWR) and press Enter.</li>
 </ol>
 <p>Listen to another frequency with RX only. Do not turn on TX or XC on it: with XC, everything heard on your frequency is retransmitted on the other one.</p>
@@ -4636,7 +4636,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>Start TrackAudio and open Settings. Enter your VATSIM CID and password.</li>
 <li>Choose the microphone (Input) and headphones (Output). Say something: the level indicator should stay in the green zone. If not, raise or lower the microphone gain (Gain).</li>
 <li>Assign the transmit key (PTT): click Set new PTT and then the key you want. Right Ctrl is convenient: it does not get in the way of typing in EuroScope. If a joystick is connected, assign PTT with a right-click on Set new PTT so the joystick does not grab the button.</li>
-<li>First connect in EuroScope (section 3), then click Connect in TrackAudio. Without a connected EuroScope the voice client will not log in.</li>
+<li>First connect in EuroScope (section <a class="xref" href="#setup" data-x="set:3">3</a>), then click Connect in TrackAudio. Without a connected EuroScope the voice client will not log in.</li>
 <li>The primary frequency from EuroScope appears automatically. Turn on RX (receive) and TX (transmit) on it. Add other frequencies by position callsign, for example UZTT_TWR: this connects all its antennas.</li>
 </ol>
 <p>An observer only listens: add the Tashkent frequencies you need and turn on only RX on them. For a training session the instructor will tell you the voice arrangements in advance.</p>
@@ -4650,9 +4650,9 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  The METAR window shows UZTT weather.</li>
 <li>☐  The voice client is connected and you can hear the frequency in your headphones (if someone is working on it).</li>
 <li>☐  The PTT key works and the microphone level is in the green zone.</li>
-<li>☐  The UZTT local procedures and aerodrome charts are at hand.</li>
+<li>☐  The <a class="xref" href="#local" data-x="loc">UZTT local procedures</a> and aerodrome charts are at hand.</li>
 </ul>
-<p>Right before the session, disconnect from the live network and connect to Sweatbox with the settings from the right column of the table in section 3.</p>
+<p>Right before the session, disconnect from the live network and connect to Sweatbox with the settings from the right column of the table in section <a class="xref" href="#setup" data-x="set:3">3</a>.</p>
 <h2 id="set_en-8">8. Common problems</h2>
 <div class="tw"><table>
 <thead>
@@ -4676,7 +4676,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </tr>
 <tr>
 <td>The SIDs you need are missing from the departure list</td>
-<td>The active runway is not selected (section 4, item 1)</td>
+<td>The active runway is not selected (section <a class="xref" href="#setup" data-x="set:4">4</a>, item 1)</td>
 </tr>
 <tr>
 <td>Pilots do not see a text message</td>
@@ -4830,7 +4830,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  Объяснить причину вызова кратко и по делу: позывной нарушителя, частота или позиция, что произошло и когда.</li>
 <li>☐  Знать, чего не делать: не спорить в эфире, не вызывать супервайзера по техническим вопросам и вопросам обучения.</li>
 </ul>
-<p>Где читать: Учебные материалы, раздел 10; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p></article></section>
+<p>Где читать: <a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, раздел <a class="xref" href="#materials" data-x="mat:10">10</a>; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p></article></section>
 <section class="pane" data-doc="exam" data-lang="uz" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Mundarija</p><ol><li><a href="#exam_uz-1">1. VATSIM tarmog‘iga ulanish qoidalari</a></li><li><a href="#exam_uz-2">2. Dispetcherlik punktining vazifasi</a></li><li><a href="#exam_uz-3">3. Ish texnologiyasi bo‘yicha havo harakatiga xizmat ko‘rsatish</a></li><li><a href="#exam_uz-4">4. Rus tilida radioalmashuv qoidalari va frazeologiyasi</a></li><li><a href="#exam_uz-5">5. Ingliz tilida radioalmashuv qoidalari va frazeologiyasi</a></li><li><a href="#exam_uz-6">6. AIP xaritalarini o‘qish qoidalari</a></li><li><a href="#exam_uz-7">7. Toshkent aeroportida HHXK xususiyatlari</a></li><li><a href="#exam_uz-8">8. Aviatsiya qonunchiligi, VATSIM va VATRUS hujjatlari</a></li><li><a href="#exam_uz-9">9. Navbatchilikka tayyorgarlik, navbatchilikni qabul qilish va topshirish</a></li><li><a href="#exam_uz-10">10. Ko‘rsatma, tavsiya, axborot va ruxsat</a></li><li><a href="#exam_uz-11">11. IFR va VFR parvoz qoidalari</a></li><li><a href="#exam_uz-12">12. Eshelonlar va parvoz yo‘nalishi qoidasi</a></li><li><a href="#exam_uz-13">13. Uchib ketishga dispetcherlik ruxsati</a></li><li><a href="#exam_uz-14">14. METAR ni o‘qish</a></li><li><a href="#exam_uz-15">15. Nizoli vaziyatlarni hal qilish</a></li></ol></nav>
 <article class="prose"><p>Imtihonning o‘n besh savoli va UZTT_DEL hamda UZTT_GND pozitsiyalarida har biri bo‘yicha nimaga tayyor bo‘lish kerakligi. O‘z so‘zlaringiz bilan tushuntira oladigan va misolda ko‘rsata oladigan bandlarni belgilab boring. Har bir savol oxirida qayerda o‘qish kerakligi ko‘rsatilgan.</p>
@@ -4953,7 +4953,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  Chaqiruv sababini qisqa va aniq tushuntiring: qoidabuzarning chaqiruv belgisi, chastota yoki pozitsiya, nima va qachon sodir bo‘lgani.</li>
 <li>☐  Nima qilmaslik kerakligini biling: efirda bahslashmang, supervayzerni texnik masalalar va o‘qish masalalari bo‘yicha chaqirmang.</li>
 </ul>
-<p>Qayerda o‘qish: O‘quv materiallari, 10-bo‘lim; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p>
+<p>Qayerda o‘qish: <a class="xref" href="#materials" data-x="mat">O‘quv materiallari</a>, <a class="xref" href="#materials" data-x="mat:10">10</a>-bo‘lim; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p>
 <p>Tarjima ruscha matn asosida tayyorlangan. Ziddiyat bo‘lsa, ruscha matn ustun turadi.</p></article></section>
 <section class="pane" data-doc="exam" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#exam_en-1">1. Rules for connecting to the VATSIM network</a></li><li><a href="#exam_en-2">2. Purpose of the control position</a></li><li><a href="#exam_en-3">3. Providing air traffic services according to the operating procedure</a></li><li><a href="#exam_en-4">4. Radiotelephony rules and phraseology in Russian</a></li><li><a href="#exam_en-5">5. Radiotelephony rules and phraseology in English</a></li><li><a href="#exam_en-6">6. Reading AIP charts</a></li><li><a href="#exam_en-7">7. ATS specifics at Tashkent airport</a></li><li><a href="#exam_en-8">8. Aviation law and VATSIM and VATRUS documents</a></li><li><a href="#exam_en-9">9. Preparing for duty, taking over and handing over a position</a></li><li><a href="#exam_en-10">10. Instruction, advice, information and clearance</a></li><li><a href="#exam_en-11">11. IFR and VFR</a></li><li><a href="#exam_en-12">12. Flight levels and the semicircular rule</a></li><li><a href="#exam_en-13">13. Departure clearance</a></li><li><a href="#exam_en-14">14. Decoding METAR</a></li><li><a href="#exam_en-15">15. Resolving conflict situations</a></li></ol></nav>
@@ -5077,7 +5077,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 <li>☐  Explain the reason briefly and to the point: the offender's callsign, frequency or position, what happened and when.</li>
 <li>☐  Know what not to do: do not argue on frequency, do not call a supervisor for technical or training questions.</li>
 </ul>
-<p>Where to read: Training materials, section 10; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p>
+<p>Where to read: <a class="xref" href="#materials" data-x="mat">Training materials</a>, section <a class="xref" href="#materials" data-x="mat:10">10</a>; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p>
 <p>Translated from the Russian text. If they differ, the Russian text prevails.</p></article></section>
 
   <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-uz="Faqat VATSIM virtual tarmog‘i uchun. Real aviatsiyada foydalanilmasin. Materiallar bo‘yicha savollarni Subdivizion instruktoriga bering." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask the subdivision instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
