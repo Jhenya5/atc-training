@@ -4,4 +4,11 @@
 
 Сайт: https://jhenya5.github.io/atc-training/
 
+Уровни подготовки:
+
+- S1 — руление и деливери: https://jhenya5.github.io/atc-training/S1/
+- S2 — Tower: https://jhenya5.github.io/atc-training/S2/
+- S3 — подход (Approach): https://jhenya5.github.io/atc-training/S3/ (в разработке)
+- CTR — контроль (Control): https://jhenya5.github.io/atc-training/CTR/ (в разработке)
+
 Только для виртуальной сети VATSIM. Не использовать в реальной авиации.
