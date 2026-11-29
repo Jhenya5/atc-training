@@ -108,6 +108,27 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .metar a{color:inherit}
 .eyebrow [aria-current]{color:inherit;font-weight:700;text-decoration:none}
 .prose a.xref{text-decoration:underline;text-underline-offset:2px}
+
+.prac .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 6px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.prac .pbtns{display:flex;gap:8px;flex-wrap:wrap}
+.prac .pbar button{font:500 14px var(--sans);padding:7px 12px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.prac .pbar button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.prac .p-count{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.prac .pjump{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+.prac .pjump a{font:500 12px var(--mono);min-width:28px;text-align:center;padding:4px 0;border-radius:4px;text-decoration:none;border:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.prac .th-note{font-weight:400;color:var(--muted);margin-left:6px}
+.prac th.n,.prac td.n{width:44px;font-family:var(--mono);color:var(--muted)}
+.prac td.q{width:44%}
+.prac .ans{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;cursor:pointer;border-radius:6px;padding:6px 8px;margin:-6px -8px;background:var(--code)}
+.prac .ans .ans-t{display:block;filter:blur(6px);user-select:none;transition:filter .15s ease}
+.prac .ans .ans-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 13px var(--sans);color:var(--accent)}
+.prac .ans[aria-expanded="true"]{background:transparent}
+.prac .ans[aria-expanded="true"] .ans-t{filter:none;user-select:text}
+.prac .ans[aria-expanded="true"] .ans-hint{display:none}
+.prac .ans:focus-visible,.prac .pbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.prac .ans .ans-t{transition:none}}
+@media (max-width:640px){.prac table{min-width:0}.prac thead{display:none}.prac tr{display:grid;grid-template-columns:40px 1fr;border-bottom:1px solid var(--rule)}
+ .prac td{border:0}.prac td.n{grid-row:span 2}.prac td.q,.prac td.a{width:auto}.prac td.a{padding-top:0}}
 </style>
 </head>
 <body>
@@ -147,6 +168,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
     <button id="tab-phr" type="button" role="tab" data-doc="phr" aria-selected="false" data-ru="Фразеология" data-uz="Frazeologiya" data-en="Phraseology">Фразеология</button>
     <button id="tab-set" type="button" role="tab" data-doc="set" aria-selected="false" data-ru="Настройка EuroScope" data-uz="EuroScope sozlash" data-en="EuroScope setup">Настройка EuroScope</button>
     <button id="tab-exam" type="button" role="tab" data-doc="exam" aria-selected="false" data-ru="К экзамену" data-uz="Imtihonga tayyorgarlik" data-en="Exam preparation">К экзамену</button>
+    <button id="tab-prac" type="button" role="tab" data-doc="prac" aria-selected="false" data-ru="Зачёт по практике" data-uz="Amaliy sinov" data-en="Practical exam">Зачёт по практике</button>
   </div>
 <section class="pane" data-doc="mat" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#mat_ru-1">1. Подключение к VATSIM</a></li><li><a href="#mat_ru-2">2. Документы VATSIM и реальной авиации</a></li><li><a href="#mat_ru-3">3. Диспетчерские позиции и границы ответственности</a></li><li><a href="#mat_ru-4">4. Технология работы DEL и GND</a></li><li><a href="#mat_ru-5">5. Чтение AIP и аэродромных схем</a></li><li><a href="#mat_ru-6">6. Воздушное пространство и основы эшелонирования</a></li><li><a href="#mat_ru-7">7. План полёта и разрешение на вылет</a></li><li><a href="#mat_ru-8">8. METAR, TAF и рабочая ВПП</a></li><li><a href="#mat_ru-9">9. Фразеология, метки и листы</a></li><li><a href="#mat_ru-10">10. Конфликтные ситуации</a></li><li><a href="#mat_ru-11">Источники</a></li></ol></nav>
@@ -5079,6 +5101,684 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 </ul>
 <p>Where to read: <a class="xref" href="#materials" data-x="mat">Training materials</a>, section <a class="xref" href="#materials" data-x="mat:10">10</a>; <a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a>.</p>
 <p>Translated from the Russian text. If they differ, the Russian text prevails.</p></article></section>
+<section class="pane" data-doc="prac" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#prac_ru-0">Как пользоваться</a></li><li><a href="#prac_ru-1">1. Подключение к сети VATSIM и работа с клиентом</a></li><li><a href="#prac_ru-2">2. Профессиональное поведение и благожелательное отношение к участникам сети</a></li><li><a href="#prac_ru-3">3. Понимание роли диспетчера в общей системе ОВД</a></li><li><a href="#prac_ru-4">4. Опознавание ВС</a></li><li><a href="#prac_ru-5">5. Корректная работа с формуляром сопровождения</a></li><li><a href="#prac_ru-6">6. Координация и взаимодействие с другими органами ОВД</a></li><li><a href="#prac_ru-7">7. Правила радиообмена и стандартная фразеология на русском языке</a></li><li><a href="#prac_ru-8">8. Правила радиообмена и стандартная фразеология на английском языке</a></li><li><a href="#prac_ru-9">9. Правильная расстановка приоритетов в обслуживании ВС</a></li><li><a href="#prac_ru-10">10. Эффективная и упорядоченная очередь ВС, упорядоченный поток</a></li><li><a href="#prac_ru-11">11. Контроль выполнения указаний и информирование ВС об отклонениях</a></li><li><a href="#prac_ru-12">12. Контроль обстановки, выявление конфликтов и указания по их разрешению</a></li><li><a href="#prac_ru-13">13. Контроль метеорологической обстановки и информация о неблагоприятных условиях</a></li><li><a href="#prac_ru-14">14. Установка и настройка диспетчерского клиента</a></li><li><a href="#prac_ru-15">15. Определение рабочего направления ВПП</a></li><li><a href="#prac_ru-16">16. Проверка и редактирование полётных планов</a></li><li><a href="#prac_ru-17">17. Контроль эшелона (высоты) полёта в плане при выдаче разрешения</a></li><li><a href="#prac_ru-18">18. Контроль прослушивания экипажами ATIS при вылете</a></li><li><a href="#prac_ru-19">19. Выдача диспетчерских разрешений на вылет</a></li><li><a href="#prac_ru-20">20. Корректные указания по буксировке и выталкиванию</a></li><li><a href="#prac_ru-21">21. Корректные указания по рулению</a></li><li><a href="#prac_ru-src">Источники</a></li></ol></nav>
+<article class="prose prac">
+<h2 id="prac_ru-0">Как пользоваться</h2>
+<p>Вопросы и задания составлены по 21 критерию бланка практического зачёта S1 (UZTT_DEL и UZTT_GND). Номера ниже совпадают с номерами строк бланка. В правом столбце — что ожидаем услышать или увидеть.</p>
+<ul>
+<li>Сначала смотрите работу на тренажёре. Вопрос задавайте, если критерий не проявился в сессии или студент ошибся.</li>
+<li>На критерий хватает одного-двух вопросов. Задания «Покажите…» выполняются в EuroScope.</li>
+<li>Критерий засчитан, если студент своими словами назвал главное из ключа. Подглядывать в местные процедуры можно, если нужное находится быстро, как в реальной работе.</li>
+<li>Отметку в бланке ставьте по итогу: показал в работе или ответил — критерий проверен. Если ни то, ни другое — критерий повторяют на следующей сессии.</li>
+<li>Студенту: проверьте себя перед зачётом — сначала ответьте сами, потом откройте ответ.</li>
+</ul>
+<p>В примерах — позывной «Узбек 411», стоянка C20, рабочая ВПП 26R, ATIS «Браво». Данные Ташкента — из <a class="xref" href="#local" data-x="loc">местных процедур S1</a>.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Показать все ответы</button><button type="button" class="p-hide">Скрыть все</button></div><span class="p-count" data-t="Открыто: {n} из {m}"></span></div>
+<h2 id="prac_ru-1">1. Подключение к сети VATSIM и работа с клиентом</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">Покажите окно подключения и назовите, что в каждом поле для UZTT_GND.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной UZTT_GND; имя — полное или имя и первая буква фамилии; Facility — Ground; Rating — свой; Range — не более 20 NM; для тренажёра — сервер Sweatbox.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">Зачем нужен радиус видимости и что будет, если поставить 300 NM на GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Радиус определяет, какие борта клиент получает и кто видит диспетчера. Лишний радиус нагружает сеть и нарушает правила: для DEL и GND — не более 20 NM.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">Покажите, где заданы центр видимости, рабочий аэродром и ВПП (окно Runway / Active Airport).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Центр на UZTT; в Active Airport/Runway отмечены UZTT и рабочая ВПП для вылета и посадки. Без этого не подставляются SID.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Настройте голосовой канал и покажите, что частота активна.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В EuroScope у частоты 121,700 стоит Prim; в AFV или TrackAudio нажат Connect, станция в режиме передачи и приёма. Сначала подключают EuroScope, потом голосовой клиент.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">Как получить METAR в клиенте?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В окне Metars добавить UZTT (в профиле пакета оно уже есть) и проверить, что METAR обновляется.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.6</td><td class="q">Что пишут в информации позиции (ATIS / Controller Info)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной в эфире, частоту, предположительное время работы, ссылку на карты или местные процедуры. Строки проверяют до подключения.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-2">2. Профессиональное поведение и благожелательное отношение к участникам сети</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">2.1</td><td class="q">Пилот-новичок не знает фразеологии и путается. Ваши действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Спокойно и медленно повторить, упростить указание, при необходимости продублировать текстом или предложить подсказку в личном сообщении. Без упрёков в эфире.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">2.2</td><td class="q">Пилот грубит в эфире или нарушает правила. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Не спорить в эфире, оставаться вежливым. При нарушении Code of Conduct — вызвать супервайзера командой .wallop с кратким описанием.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">2.3</td><td class="q">Вам нужно уйти с позиции через 10 минут. Как закончить смену?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Предупредить соседние позиции, дообслужить или передать борта вышестоящей позиции (top-down), сообщить пилотам, куда перейти, и только потом отключиться.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">2.4</td><td class="q">Что такое принцип «As real as it gets» и где его граница?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Действовать как в реальной авиации, но помнить, что сеть — хобби: пилот может ошибаться, и цель — чтобы он долетел, а не чтобы его наказать.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-3">3. Понимание роли диспетчера в общей системе ОВД</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">3.1</td><td class="q">За что отвечает DEL и за что — GND? Где граница между GND и TWR?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — проверка плана, разрешение на вылет, код. GND — буксировка, запуск, руление по перрону и РД до места ожидания. ВПП и её пересечение — зона TWR.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">3.2</td><td class="q">В сети только вы на GND. Кто выдаёт разрешение на вылет?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Вы, по принципу top-down: DEL → GND → TWR → APP → UZTR_CTR → RU-CEN_FSS.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">Какие позиции и частоты есть в Ташкенте?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,400; GND 121,700; TWR 120,400; APP 119,400; UZTR_CTR 134,600; ATIS 126,800.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">3.4</td><td class="q">Может ли GND сам изменить начальный набор или дать вылет без SID?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: отклонения от стандарта согласуют с подходом или районом до выдачи разрешения; если выше никого нет — по стандарту или по указанию инструктора.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-4">4. Опознавание ВС</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">4.1</td><td class="q">Как убедиться, что вызвавший борт — это именно та метка на перроне?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Сверить позывной в эфире и в метке, стоянку из доклада с положением метки на карте, тип ВС с планом.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">4.2</td><td class="q">Борт получил код 2041, а в метке другой код. Действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, подтвердите код ответчика» / «confirm squawk», при необходимости повторить код. Понимать, что на стоянке ответчик может быть в режиме Standby.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">4.3</td><td class="q">Два борта с похожими позывными (Узбек 411 и Узбек 441) на частоте. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Предупредить обоих о сходных позывных, внимательно слушать повторение, при необходимости переспросить.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-5">5. Корректная работа с формуляром сопровождения</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UZTT_TWR одновременно с указанием «работайте с Ташкент-Тауэр 120,4».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Диапазон 2040–2077, по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.3</td><td class="q">Покажите, как в метке задать начальный набор (временный эшелон) и чем он отличается от эшелона в плане.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Временная высота (CFL) — 8000 футов или FL150 для TISIB 2E/2F; подписанный эшелон (RFL) — крейсерский из плана. Скорость и курс на S1 обычно не назначаются, но студент знает, где эти поля.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.4</td><td class="q">Как отметить в метке, что разрешение выдано, и сменить статус борта (буксировка, руление)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отметка Clearance received после верного повторения; статусы в списке вылета (PUSH, TAXI) меняют по ходу работы, чтобы следующая позиция видела состояние.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-6">6. Координация и взаимодействие с другими органами ОВД</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">6.1</td><td class="q">Борту нужно пересечь ВПП 08R/26L, чтобы попасть на перрон Ташкент-3. Ваши действия на GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Пересечение ВПП — только по согласованию с Тауэр или с передачей борта на вышку. До согласования — руление до линии ожидания и «ждать».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">6.2</td><td class="q">Пилот просит вылет без SID и набор 6000 футов. Что делает DEL?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отвечает «ждать», согласует с подходом или районом (чат диспетчеров или метка), и только потом выдаёт разрешение.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">6.3</td><td class="q">Когда GND передаёт борт на вышку и когда можно передать без доклада на предварительном?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">На подходе к месту ожидания. Без доклада — при хорошей видимости, без препятствий и конфликтов и после согласования с Тауэр (п. 134¹).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-7">7. Правила радиообмена и стандартная фразеология на русском языке</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">7.1</td><td class="q">Выдайте разрешение Узбек 411 на Шереметьево, ВПП 26R, есть RNAV 1.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, Ташкент-Деливери, разрешено на Шереметьево, выход BAMUT 2C, ВПП 26 правая, набор 8000 футов, код ответчика 2041».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">7.2</td><td class="q">Пилот повторил код неверно. Что вы скажете? А если верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, неверно, код ответчика 2041» (п. 77). Верно — «правильно» и передача на Ташкент-Руление 121,7.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">7.3</td><td class="q">Что экипаж обязан повторить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Маршрут руления, разрешение или запрет на занятие и пересечение ВПП, номер ВПП, давление, частоту, код; разрешение на полёт — дословно (п. 74).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">7.4</td><td class="q">Почему DEL и GND не произносят слово «взлёт»?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Взлёт» — только в разрешении на взлёт и его отмене; в остальных случаях — «вылет» (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-8">8. Правила радиообмена и стандартная фразеология на английском языке</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">8.1</td><td class="q">То же разрешение, что в 7.1, по-английски.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, Tashkent-Delivery, cleared to Sheremetyevo, BAMUT 2C departure, runway 26 Right, climb altitude 8000 ft, squawk 2041».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">8.2</td><td class="q">Дайте буксировку и запуск со стоянки C20 по-английски.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, Tashkent-Ground, cleared push-back to taxiway H, start-up when ready» (ВПП — если не дана в разрешении DEL).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">8.3</td><td class="q">Дайте руление к ВПП 26R по маршруту EAST 01 по-английски.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, taxi to holding point RWY 26 Right via TWY H, main TWY, TWY 6, TWY 5».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">8.4</td><td class="q">Как по-английски «ждать» в ответ на запрос и «ждать» на рулении?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">На запрос — «stand by»; на рулении — «hold position» или «hold short of …».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-9">9. Правильная расстановка приоритетов в обслуживании ВС</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">9.1</td><td class="q">Одновременно: прилетевший борт освободил ВПП и вызывает вас, другой запрашивает буксировку, третий — разрешение. Кому отвечать первым?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Прилетевшему: он движется и не должен стоять у ВПП. Потом буксировка, потом разрешение (борт на стоянке может подождать: «ждать»).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">9.2</td><td class="q">Каким бортам даётся приоритет вне очереди?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Борт в бедствии или срочности, санитарный, поисково-спасательный. В остальном — «первый пришёл — первый обслужен».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">9.3</td><td class="q">У вас пилот просит долгую консультацию в эфире, а частота загружена. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коротко ответить или перевести в личные сообщения; эфир — для указаний.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-10">10. Эффективная и упорядоченная очередь ВС, упорядоченный поток</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">10.1</td><td class="q">Два борта на соседних стоянках C20 и C22 просят буксировку одновременно. Как поступить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Первому — буксировка, второму — «ждать» или буксировка в другую сторону так, чтобы борта не столкнулись хвостами. Очередь на руление — в порядке готовности.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">10.2</td><td class="q">Как использовать два пути к ВПП 26R (РД 5 и РД 4), чтобы не собирать пробку?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Распределить борта по маршрутам EAST 01 (РД 6, 5) и EAST 03 (РД 4); поставить борта в порядке, удобном вышке.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">10.3</td><td class="q">Зачем следить за списком вылета и отмечать статусы?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Видно, кто что получил и кто ждёт; никого не забывают, следующая позиция видит очередь.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-11">11. Контроль выполнения указаний и информирование ВС об отклонениях</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">11.1</td><td class="q">Борт свернул не на ту РД. Ваши действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Остановить: «Узбек 411, ждать» / «Uzbek 411, hold position» (п. 142). Затем дать новое указание целиком, с ВПП и маршрутом от текущего места, с учётом других бортов, например «Узбек 411, предварительный разрешаю, ВПП 26 правая, по магистральной, РД 6, РД 5» / «Uzbek 411, taxi to holding point RWY 26 Right via main TWY, TWY 6, TWY 5». Экипаж повторяет маршрут. Ошибку в эфире не разбирают.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">11.2</td><td class="q">Борт приближается к ВПП и не останавливается у линии ожидания.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Немедленно: «Узбек 411, ждать» / «Uzbek 411, hold position», перед ВПП — «Узбек 411, остановитесь перед ВПП 26 правая» / «Uzbek 411, hold short of RWY 26 Right» (п. 40, 142). Экипаж обязан повторить запрет на занятие ВПП (п. 74). Сразу сообщить Тауэр. В Ташкенте особое внимание — горячие точки HS1–HS3 (РД 1, 2, 2A, маршруты WEST).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">11.3</td><td class="q">Пилот не выполняет указание и не отвечает. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Повторить вызов со своим позывным: «Узбек 411, Ташкент-Руление, как слышите?» / «Uzbek 411, Tashkent-Ground, how do you read?» (п. 40). Проверить, на какой частоте пилот, и написать ему текстом (в том числе запрос Contact me из метки). Остальные борта держать подальше от него.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-12">12. Контроль обстановки, выявление конфликтов и указания по их разрешению</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">12.1</td><td class="q">Вылетающий на РД H и прилетающий по магистральной подходят к одному пересечению. Как развести?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Одному — остановка перед пересечением («рулите по РД H до пересечения с магистральной» или «пропустить» с указанием борта), другому — руление дальше. Указание даётся до того, как борта сошлись.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">12.2</td><td class="q">A380 (размах больше 48 м) рулит к стоянке. На что обратить внимание?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">ВС с размахом более 48,06 м не рулят по РД B между B11 и B17, по магистральной за B11 и B12 и по РД H между B17 и H43; четырёхдвигательные — только по РД 13. Стоянку и маршрут выбирать с учётом этих ограничений.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">12.3</td><td class="q">Как далеко вперёд смотрите при выдаче указания на руление?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">На весь маршрут: кто ещё будет на этих РД, прилёты с ВПП, буксирующиеся борта на пути.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-13">13. Контроль метеорологической обстановки и информация о неблагоприятных условиях</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">13.1</td><td class="q">Прочитайте текущий METAR UZTT.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Ветер, видимость, явления, облачность, температура и точка росы, QNH, тренд — правильно и по порядку.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">13.2</td><td class="q">Какие условия важны для DEL и GND и как сообщить о них экипажу?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Смена направления ветра (смена ВПП), плохая видимость и туман, снег и гололёд на РД, гроза рядом. Сообщать кратко вместе с указанием, например при выдаче руления.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">13.3</td><td class="q">ATIS в сети нет. Что сообщает GND при разрешении на запуск?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Давление и ВПП: «Узбек 411, запуск разрешаю, QNH 1026, ВПП 26 правая» (п. 125).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-14">14. Установка и настройка диспетчерского клиента</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">14.1</td><td class="q">Откуда берётся пакет секторов и как проверить, что он актуален?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Пакет UZB с GNG (files.aero-nav.com/UZB); сверить номер AIRAC в пакете с текущим циклом, обновлять при смене цикла.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">14.2</td><td class="q">Откройте экран для работы на GND и покажите списки вылета и прилёта.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Профиль Tashkent_GMC.asr (наземный радар аэродрома), видны РД и стоянки; список вылета (Departure list) и прилёта открыты и фильтруют UZTT.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">14.3</td><td class="q">Что проверить перед сессией на тренажёре?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отключение от рабочей сети, подключение к Sweatbox; пакет обновлён; голосовой клиент работает; местные процедуры и карты под рукой.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-15">15. Определение рабочего направления ВПП</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">15.1</td><td class="q">Ветер 290° 12 м/с. Какая ВПП рабочая? А при ветре 090° 8 м/с?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">С запада — ВПП 26 (26R основная), с востока — ВПП 08: взлёт и посадка против ветра.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">15.2</td><td class="q">Ветер слабый или штиль. Какую ВПП выбрать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Приоритет — ВПП 08L или 08R. Если в сети есть TWR или APP, ВПП выбирают они, и DEL и GND принимают их решение.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">15.3</td><td class="q">Во время сессии сменилась ВПП. Что делает DEL?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Меняет ВПП в клиенте; бортам, уже получившим разрешение, даёт новое с SID другой серии (2A/2E/2F вместо 2C и наоборот).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-16">16. Проверка и редактирование полётных планов</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">16.1</td><td class="q">Откройте план полёта и назовите, что проверяете.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Тип и категория ВС, оборудование (R — RNAV, W — RVSM), правила полёта (I/V), аэродром назначения, первая точка маршрута (по ней выбирается SID), маршрут, эшелон.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">В плане нет буквы R в поле 10. Какую SID дать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Серию 2H по DVOR/DME, например BAMUT 2H: RNAV-схемы 2A, 2C, 2E, 2F требуют допуска RNAV 1.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">16.3</td><td class="q">Маршрут в плане начинается с точки, которой нет среди точек выхода SID. Ваши действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Предложить пилоту исправленный маршрут через подходящую точку выхода и внести изменение в план (или попросить пилота переподать план); при нестандартном варианте — согласовать с подходом.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">16.4</td><td class="q">Пилот изменил маршрут после получения разрешения. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Проверить новый план, при смене точки выхода выдать новое разрешение с другой SID и получить повторение.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-17">17. Контроль эшелона (высоты) полёта в плане при выдаче разрешения</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">17.1</td><td class="q">Рейс на Восток (путь около 090°) с эшелоном 340 в плане. Верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: на магнитных путях 000–179° — нечётные эшелоны (… 330, 350…), 180–359° — чётные. Предложить FL330 или FL350 и исправить план.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">17.2</td><td class="q">В плане ВС без буквы W в поле 10 и эшелон 350. Что не так?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Без допуска RVSM слой FL290–FL410 недоступен; предложить эшелон ниже FL290 или уточнить оборудование.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">17.3</td><td class="q">Какой начальный набор в разрешении и когда он отличается?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">8000 футов по SID, для TISIB 2E и 2F — FL150. Иной — только по согласованию с подходом, фраза «первоначально набор …».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-18">18. Контроль прослушивания экипажами ATIS при вылете</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">18.1</td><td class="q">Пилот вышел на связь без буквы ATIS. Ваши действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Потребовать прослушать ATIS 126,8 (п. 125) или сообщить текущую букву и QNH вместе с разрешением.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">18.2</td><td class="q">Пилот назвал «Альфа», а действует «Браво». Что сказать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, текущая информация «Браво»» / «Uzbek 411, information Bravo is current». Если по сравнению с прежней информацией менялись ВПП или QNH — назвать их.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">18.3</td><td class="q">На каком языке ATIS Ташкента и на какой частоте?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">126,800, только на английском.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-19">19. Выдача диспетчерских разрешений на вылет</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">19.1</td><td class="q">Назовите элементы разрешения по АП РУз и в варианте VATSIM.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">АП РУз (п. 122): позывной, аэродром назначения, SID, эшелон (если отличается от SID), код. VATSIM: плюс ВПП и начальный набор.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Вариант: ВПП 08L, выход через TISIB, есть RNAV 1. Выдайте разрешение.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Схема TISIB 2E или 2F, набор FL150, код из 2040–2077, ВПП 08 левая.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">19.3</td><td class="q">Пилот просит разрешение за 40 минут до вылета. Что ответить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Запрашивают не раньше чем за 15 минут до запуска; на VATSIM можно выдать сразу, если частота свободна. Главное — студент знает правило.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">19.4</td><td class="q">Даёт ли разрешение на вылет право занять ВПП?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: оно не даёт права на взлёт, занятие или пересечение ВПП (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-20">20. Корректные указания по буксировке и выталкиванию</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">20.1</td><td class="q">Что содержит разрешение на буксировку?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Направление (назад, вперёд), маршрут и место окончания, куда развёрнут хвост; можно с условием запуска (п. 131).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">20.2</td><td class="q">Дайте буксировку с C20 для руления к ВПП 26R.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, буксировку назад разрешаю на РД H, запуск по готовности»; направление хвоста выбрано так, чтобы борт сразу порулил по маршруту EAST.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">20.3</td><td class="q">За бортом на соседней стоянке рулит другой ВС. Можно дать буксировку?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет, «Узбек 411, ждать» — или условное указание после прохода рулящего, если экипаж его видит.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-21">21. Корректные указания по рулению</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">21.1</td><td class="q">Что содержит указание на руление?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Номер ВПП, маршрут по РД, условия, место остановки (п. 132).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">21.2</td><td class="q">Дайте руление со стоянки C20 к ВПП 08L.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Маршрут WEST: например WEST 01 — H, B, РД 1, или WEST 02 — H, магистральная, РД 2. Особое внимание к горячим точкам HS1–HS3.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">21.3</td><td class="q">Борт освободил ВПП 26R по РД 5, стоянка C25. Дайте руление.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Маршрут A04: «Узбек 321, по РД 5, РД 6, магистральной, РД H, стоянка C25».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">21.4</td><td class="q">Четырёхдвигательному ВС нужно перерулить между ВПП. По какой РД и как?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Только по РД 13 на внутренних двигателях; пересечение ВПП — по согласованию с Тауэр.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">21.5</td><td class="q">Как построить указание, если нужна остановка перед другой РД?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, ВПП 26 правая, рулите по РД H до пересечения с магистральной» / «taxi down TWY H, hold short of main TWY»; экипаж повторяет место остановки.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_ru-src">Источники</h2>
+<ul>
+<li>Бланк практического зачёта S1, критерии 1–21</li>
+<li><a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, <a class="xref" href="#local" data-x="loc">местные процедуры</a>, <a class="xref" href="#phraseology" data-x="phr">фразеология</a> и <a class="xref" href="#setup" data-x="set">настройка EuroScope</a> этого курса</li>
+<li>АП РУз «Радиотелефонная связь в гражданской авиации», AR-ANS-016: п. 40, 71, 74–77, 122, 125, 131, 132, 134¹, 142</li>
+<li>Карты Jeppesen UZTT, цикл 23-2026: 10-3A…10-3L, 10-9, 10-9A, 10-9B</li>
+<li>VATSIM Code of Conduct</li>
+</ul>
+<p>Борта, стоянки, коды и погода в заданиях — учебные.</p>
+</article>
+</section>
+<section class="pane" data-doc="prac" data-lang="uz" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Mundarija</p><ol><li><a href="#prac_uz-0">Qanday foydalanish kerak</a></li><li><a href="#prac_uz-1">1. VATSIM tarmog‘iga ulanish va klient bilan ishlash</a></li><li><a href="#prac_uz-2">2. Professional xulq va tarmoq ishtirokchilariga xayrixoh munosabat</a></li><li><a href="#prac_uz-3">3. HHXK umumiy tizimida dispetcher rolini tushunish</a></li><li><a href="#prac_uz-4">4. HK ni aniqlash</a></li><li><a href="#prac_uz-5">5. Kuzatuv formulyari bilan to‘g‘ri ishlash</a></li><li><a href="#prac_uz-6">6. Boshqa HHXK organlari bilan muvofiqlik va hamkorlik</a></li><li><a href="#prac_uz-7">7. Rus tilida radioalmashuv qoidalari va standart frazeologiya</a></li><li><a href="#prac_uz-8">8. Ingliz tilida radioalmashuv qoidalari va standart frazeologiya</a></li><li><a href="#prac_uz-9">9. HK ga xizmat ko‘rsatishda ustuvorliklarni to‘g‘ri belgilash</a></li><li><a href="#prac_uz-10">10. HK ning samarali va tartibli navbati, tartibli oqim</a></li><li><a href="#prac_uz-11">11. Ko‘rsatmalar bajarilishini nazorat qilish va HK ni chetga chiqishlar haqida xabardor qilish</a></li><li><a href="#prac_uz-12">12. Vaziyatni nazorat qilish, nizolarni aniqlash va ularni hal qilish bo‘yicha ko‘rsatmalar</a></li><li><a href="#prac_uz-13">13. Meteorologik vaziyatni nazorat qilish va noqulay sharoitlar haqida ma’lumot</a></li><li><a href="#prac_uz-14">14. Dispetcherlik klientini o‘rnatish va sozlash</a></li><li><a href="#prac_uz-15">15. UQY ning ishchi yo‘nalishini aniqlash</a></li><li><a href="#prac_uz-16">16. Parvoz rejalarini tekshirish va tahrirlash</a></li><li><a href="#prac_uz-17">17. Ruxsat berishda rejadagi parvoz eshelonini (balandligini) nazorat qilish</a></li><li><a href="#prac_uz-18">18. Uchib ketishda ekipajlar ATIS ni tinglashini nazorat qilish</a></li><li><a href="#prac_uz-19">19. Uchib ketishga dispetcherlik ruxsatlarini berish</a></li><li><a href="#prac_uz-20">20. Shatakka olish va itarib chiqarish bo‘yicha to‘g‘ri ko‘rsatmalar</a></li><li><a href="#prac_uz-21">21. Rulejka bo‘yicha to‘g‘ri ko‘rsatmalar</a></li><li><a href="#prac_uz-src">Manbalar</a></li></ol></nav>
+<article class="prose prac">
+<h2 id="prac_uz-0">Qanday foydalanish kerak</h2>
+<p>Savol va topshiriqlar S1 amaliy sinov blankasining 21 mezoni bo‘yicha tuzilgan (UZTT_DEL va UZTT_GND). Quyidagi raqamlar blanka qatorlari raqamlariga mos keladi. O‘ng ustunda — nimani eshitish yoki ko‘rishni kutamiz.</p>
+<ul>
+<li>Avval trenajyordagi ishni kuzating. Mezon sessiyada namoyon bo‘lmagan bo‘lsa yoki talaba xato qilgan bo‘lsa, savol bering.</li>
+<li>Har bir mezonga bir-ikki savol yetarli. «Ko‘rsating…» topshiriqlari EuroScope da bajariladi.</li>
+<li>Talaba kalitdagi asosiy narsani o‘z so‘zlari bilan aytgan bo‘lsa, mezon hisoblanadi. Kerakli ma’lumot real ishdagidek tez topilsa, mahalliy tartiblarga qarash mumkin.</li>
+<li>Blankaga belgini yakun bo‘yicha qo‘ying: ishda ko‘rsatdi yoki javob berdi — mezon tekshirildi. Ikkalasi ham bo‘lmasa, mezon keyingi sessiyada takrorlanadi.</li>
+<li>Talabaga: sinovdan oldin o‘zingizni tekshiring — avval o‘zingiz javob bering, keyin javobni oching.</li>
+</ul>
+<p>Misollarda — «Узбек 411» chaqiruv belgisi, C20 turar joyi, ishchi UQY 26R, ATIS «Браво». Toshkent ma’lumotlari — S1 <a class="xref" href="#local" data-x="loc">mahalliy tartiblaridan</a>.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Barcha javoblarni ko‘rsatish</button><button type="button" class="p-hide">Hammasini yashirish</button></div><span class="p-count" data-t="Ochilgan: {n} / {m}"></span></div>
+<h2 id="prac_uz-1">1. VATSIM tarmog‘iga ulanish va klient bilan ishlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">Ulanish oynasini ko‘rsating va UZTT_GND uchun har bir maydonda nima bo‘lishini ayting.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Chaqiruv belgisi UZTT_GND; ism — to‘liq yoki ism va familiyaning birinchi harfi; Facility — Ground; Rating — o‘zingizniki; Range — 20 NM dan oshmaydi; trenajyor uchun — Sweatbox serveri.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">Ko‘rinish radiusi nima uchun kerak va GND da 300 NM qo‘yilsa nima bo‘ladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Radius klient qaysi bortlarni olishini va dispetcherni kim ko‘rishini belgilaydi. Ortiqcha radius tarmoqni yuklaydi va qoidalarni buzadi: DEL va GND uchun — 20 NM dan oshmaydi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">Ko‘rinish markazi, ishchi aerodrom va UQY qayerda belgilanganini ko‘rsating (Runway / Active Airport oynasi).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Markaz UZTT da; Active Airport/Runway da UZTT va uchib ketish hamda qo‘nish uchun ishchi UQY belgilangan. Busiz SID lar qo‘yilmaydi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Ovoz kanalini sozlang va chastota faolligini ko‘rsating.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">EuroScope da 121,700 chastotasida Prim turibdi; AFV yoki TrackAudio da Connect bosilgan, stansiya uzatish va qabul qilish rejimida. Avval EuroScope, keyin ovoz klienti ulanadi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">Klientda METAR ni qanday olish mumkin?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Metars oynasiga UZTT ni qo‘shish (paket profilida u allaqachon bor) va METAR yangilanayotganini tekshirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">1.6</td><td class="q">Pozitsiya ma’lumotida (ATIS / Controller Info) nima yoziladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Efirdagi chaqiruv belgisi, chastota, taxminiy ish vaqti, xaritalar yoki mahalliy tartiblarga havola. Qatorlar ulanishdan oldin tekshiriladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-2">2. Professional xulq va tarmoq ishtirokchilariga xayrixoh munosabat</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">2.1</td><td class="q">Yangi uchuvchi frazeologiyani bilmaydi va adashadi. Harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Xotirjam va sekin takrorlash, ko‘rsatmani soddalashtirish, kerak bo‘lsa matn bilan takrorlash yoki shaxsiy xabarda maslahat berish. Efirda tanbehsiz.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">2.2</td><td class="q">Uchuvchi efirda qo‘pollik qiladi yoki qoidalarni buzadi. Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Efirda bahslashmaslik, xushmuomala bo‘lib qolish. Code of Conduct buzilganda — .wallop buyrug‘i bilan qisqa tavsif berib supervayzerni chaqirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">2.3</td><td class="q">10 daqiqadan keyin pozitsiyadan ketishingiz kerak. Smenani qanday tugatasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Qo‘shni pozitsiyalarni ogohlantirish, bortlarga xizmatni tugatish yoki ularni yuqori pozitsiyaga topshirish (top-down), uchuvchilarga qayerga o‘tishni aytish va shundan keyingina uzilish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">2.4</td><td class="q">«As real as it gets» tamoyili nima va uning chegarasi qayerda?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Real aviatsiyadagidek harakat qilish, lekin tarmoq — hobbi ekanini yodda tutish: uchuvchi xato qilishi mumkin, maqsad — uni jazolash emas, manzilga yetkazish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-3">3. HHXK umumiy tizimida dispetcher rolini tushunish</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">3.1</td><td class="q">DEL nima uchun, GND nima uchun javob beradi? GND va TWR o‘rtasidagi chegara qayerda?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — rejani tekshirish, uchib ketishga ruxsat, kod. GND — shatakka olish, ishga tushirish, perron va RY bo‘yicha kutish joyigacha rulejka. UQY va uni kesib o‘tish — TWR zonasi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">3.2</td><td class="q">Tarmoqda GND da faqat siz bor. Uchib ketishga ruxsatni kim beradi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Siz, top-down tamoyili bo‘yicha: DEL → GND → TWR → APP → UZTR_CTR → RU-CEN_FSS.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">Toshkentda qanday pozitsiyalar va chastotalar bor?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,400; GND 121,700; TWR 120,400; APP 119,400; UZTR_CTR 134,600; ATIS 126,800.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">3.4</td><td class="q">GND o‘zi boshlang‘ich ko‘tarilishni o‘zgartirishi yoki SID siz uchib ketishga ruxsat berishi mumkinmi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yo‘q: standartdan chetga chiqishlar ruxsat berishdan oldin yaqinlashish yoki hudud dispetcheri bilan kelishiladi; yuqorida hech kim bo‘lmasa — standart bo‘yicha yoki instruktor ko‘rsatmasi bilan.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-4">4. HK ni aniqlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">4.1</td><td class="q">Chaqirgan bort perrondagi aynan shu metka ekaniga qanday ishonch hosil qilasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Efirdagi va metkadagi chaqiruv belgisini, ma’lumotdagi turar joyni xaritadagi metka joylashuvi bilan, HK turini reja bilan solishtirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">4.2</td><td class="q">Bort 2041 kodini oldi, metkada esa boshqa kod. Harakatlar?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, подтвердите код ответчика» / «confirm squawk», kerak bo‘lsa kodni takrorlash. Turar joyda javob qaytargich Standby rejimida bo‘lishi mumkinligini tushunish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">4.3</td><td class="q">Chastotada o‘xshash chaqiruv belgili ikki bort (Узбек 411 va Узбек 441). Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Ikkalasini o‘xshash chaqiruv belgilari haqida ogohlantirish, takrorlashni diqqat bilan tinglash, kerak bo‘lsa qayta so‘rash.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-5">5. Kuzatuv formulyari bilan to‘g‘ri ishlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">5.1</td><td class="q">Metkani o‘z boshqaruvingizga qanday olishni va uni TWR ga topshirishni ko‘rsating.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Chaqiruv belgisi menyusi orqali (Assume) yoki tezkor tugma bilan olish; topshirish — «работайте с Ташкент-Тауэр 120,4» ko‘rsatmasi bilan bir vaqtda UZTT_TWR ga Transfer.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Javob qaytargich kodini tayinlang. Qaysi oraliqdan va 2047 dan keyin qaysi kod keladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">2040–2077 oralig‘i, tartib bilan va takrorlarsiz; 8 va 9 raqamlari yo‘q, shuning uchun 2047 dan keyin — 2050. Metkada kod ASSR maydoni orqali yoki avtomatik tayinlanadi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">5.3</td><td class="q">Metkada boshlang‘ich ko‘tarilishni (vaqtinchalik eshelon) qanday berishni va u rejadagi eshelondan nimasi bilan farq qilishini ko‘rsating.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Vaqtinchalik balandlik (CFL) — 8000 fut yoki TISIB 2E/2F uchun FL150; so‘ralgan eshelon (RFL) — rejadagi kruiz eshelon. S1 da tezlik va kurs odatda tayinlanmaydi, lekin talaba bu maydonlar qayerdaligini biladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">5.4</td><td class="q">Metkada ruxsat berilganini qanday belgilaysiz va bort holatini (shatakka olish, rulejka) qanday o‘zgartirasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">To‘g‘ri takrorlangandan keyin Clearance received belgisi; uchib ketish ro‘yxatidagi holatlar (PUSH, TAXI) ish davomida o‘zgartiriladi, shunda keyingi pozitsiya holatni ko‘radi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-6">6. Boshqa HHXK organlari bilan muvofiqlik va hamkorlik</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">6.1</td><td class="q">Toshkent-3 perroniga borish uchun bort 08R/26L UQY ni kesib o‘tishi kerak. GND dagi harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">UQY ni kesib o‘tish — faqat Tauer bilan kelishib yoki bortni minoraga topshirib. Kelishilgunga qadar — kutish chizig‘igacha rulejka va «ждать».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">6.2</td><td class="q">Uchuvchi SID siz va 6000 fut ko‘tarilish bilan uchib ketishni so‘raydi. DEL nima qiladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Ждать» deb javob beradi, yaqinlashish yoki hudud dispetcheri bilan kelishadi (dispetcherlar chati yoki metka orqali) va shundan keyingina ruxsat beradi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">6.3</td><td class="q">GND bortni minoraga qachon topshiradi va qachon dastlabki start joyiga yetganlik haqida ma’lumotsiz topshirish mumkin?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Kutish joyiga yaqinlashganda. Ma’lumotsiz — yaxshi ko‘rinishda, to‘siqlar va nizolar bo‘lmaganda hamda Tauer bilan kelishilgandan keyin (134¹-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-7">7. Rus tilida radioalmashuv qoidalari va standart frazeologiya</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">7.1</td><td class="q">Узбек 411 ga Sheremetyevoga ruxsat bering, UQY 26R, RNAV 1 bor.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, Ташкент-Деливери, разрешено на Шереметьево, выход BAMUT 2C, ВПП 26 правая, набор 8000 футов, код ответчика 2041».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">7.2</td><td class="q">Uchuvchi kodni noto‘g‘ri takrorladi. Nima deysiz? To‘g‘ri bo‘lsa-chi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, неверно, код ответчика 2041» (77-band). To‘g‘ri bo‘lsa — «правильно» va Toshkent-Ruleniye 121,7 ga topshirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">7.3</td><td class="q">Ekipaj nimani takrorlashi shart?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Rulejka marshrutini, UQY ni egallash va kesib o‘tishga ruxsat yoki taqiqni, UQY raqamini, bosimni, chastotani, kodni; parvozga ruxsat — so‘zma-so‘z (74-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">7.4</td><td class="q">Nima uchun DEL va GND «взлёт» so‘zini aytmaydi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Взлёт» — faqat uchishga ruxsatda va uni bekor qilishda; boshqa hollarda — «вылет» (71-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-8">8. Ingliz tilida radioalmashuv qoidalari va standart frazeologiya</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">8.1</td><td class="q">7.1 dagi ruxsatning o‘zi ingliz tilida.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, Tashkent-Delivery, cleared to Sheremetyevo, BAMUT 2C departure, runway 26 Right, climb altitude 8000 ft, squawk 2041».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">8.2</td><td class="q">C20 turar joyidan shatakka olish va ishga tushirishni ingliz tilida bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, Tashkent-Ground, cleared push-back to taxiway H, start-up when ready» (UQY — agar DEL ruxsatida berilmagan bo‘lsa).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">8.3</td><td class="q">EAST 01 marshruti bo‘yicha 26R UQY ga rulejkani ingliz tilida bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Uzbek 411, taxi to holding point RWY 26 Right via TWY H, main TWY, TWY 6, TWY 5».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">8.4</td><td class="q">So‘rovga javoban «ждать» va rulejkadagi «ждать» ingliz tilida qanday bo‘ladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">So‘rovga — «stand by»; rulejkada — «hold position» yoki «hold short of …».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-9">9. HK ga xizmat ko‘rsatishda ustuvorliklarni to‘g‘ri belgilash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">9.1</td><td class="q">Bir vaqtda: qo‘ngan bort UQY ni bo‘shatdi va sizni chaqiryapti, ikkinchisi shatakka olishni, uchinchisi ruxsatni so‘rayapti. Birinchi kimga javob berasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Qo‘ngan bortga: u harakatlanmoqda va UQY yonida turib qolmasligi kerak. Keyin shatakka olish, keyin ruxsat (turar joydagi bort kutishi mumkin: «ждать»).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">9.2</td><td class="q">Qaysi bortlarga navbatdan tashqari ustuvorlik beriladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Halokat yoki favqulodda holatdagi bort, sanitariya, qidiruv-qutqaruv bortlari. Qolganida — «birinchi kelgan — birinchi xizmat oladi».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">9.3</td><td class="q">Chastota band, uchuvchi esa efirda uzoq maslahat so‘rayapti. Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Qisqa javob berish yoki shaxsiy xabarlarga o‘tkazish; efir — ko‘rsatmalar uchun.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-10">10. HK ning samarali va tartibli navbati, tartibli oqim</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">10.1</td><td class="q">Qo‘shni C20 va C22 turar joylaridagi ikki bort bir vaqtda shatakka olishni so‘rayapti. Qanday yo‘l tutasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Birinchisiga — shatakka olish, ikkinchisiga — «ждать» yoki bortlar dumlari bilan to‘qnashmasligi uchun boshqa tomonga shatakka olish. Rulejka navbati — tayyorlik tartibida.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">10.2</td><td class="q">Tiqilinch yig‘masdan 26R UQY ga ikki yo‘ldan (5 RY va 4 RY) qanday foydalanish mumkin?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Bortlarni EAST 01 (6, 5 RY) va EAST 03 (4 RY) marshrutlariga taqsimlash; bortlarni minoraga qulay tartibda joylashtirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">10.3</td><td class="q">Uchib ketish ro‘yxatini kuzatish va holatlarni belgilash nima uchun kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Kim nima olgani va kim kutayotgani ko‘rinadi; hech kim unutilmaydi, keyingi pozitsiya navbatni ko‘radi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-11">11. Ko‘rsatmalar bajarilishini nazorat qilish va HK ni chetga chiqishlar haqida xabardor qilish</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">11.1</td><td class="q">Bort noto‘g‘ri RY ga burildi. Harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">To‘xtatish: «Узбек 411, ждать» / «Uzbek 411, hold position» (142-band). Keyin boshqa bortlarni hisobga olib, joriy joydan UQY va marshrut bilan yangi ko‘rsatmani to‘liq berish, masalan «Узбек 411, предварительный разрешаю, ВПП 26 правая, по магистральной, РД 6, РД 5» / «Uzbek 411, taxi to holding point RWY 26 Right via main TWY, TWY 6, TWY 5». Ekipaj marshrutni takrorlaydi. Xato efirda muhokama qilinmaydi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">11.2</td><td class="q">Bort UQY ga yaqinlashmoqda va kutish chizig‘ida to‘xtamayapti.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Darhol: «Узбек 411, ждать» / «Uzbek 411, hold position», UQY oldida — «Узбек 411, остановитесь перед ВПП 26 правая» / «Uzbek 411, hold short of RWY 26 Right» (40, 142-bandlar). Ekipaj UQY ni egallash taqiqini takrorlashi shart (74-band). Darhol Tauerga xabar berish. Toshkentda alohida e’tibor — HS1–HS3 issiq nuqtalari (1, 2, 2A RY, WEST marshrutlari).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">11.3</td><td class="q">Uchuvchi ko‘rsatmani bajarmayapti va javob bermayapti. Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">O‘z chaqiruv belgisi bilan chaqiruvni takrorlash: «Узбек 411, Ташкент-Руление, как слышите?» / «Uzbek 411, Tashkent-Ground, how do you read?» (40-band). Uchuvchi qaysi chastotada ekanini tekshirish va unga matn bilan yozish (shu jumladan metkadan Contact me so‘rovi). Qolgan bortlarni undan uzoqroq tutish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-12">12. Vaziyatni nazorat qilish, nizolarni aniqlash va ularni hal qilish bo‘yicha ko‘rsatmalar</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">12.1</td><td class="q">H RY dagi uchib ketuvchi va magistral RY bo‘yicha kelayotgan bort bitta kesishmaga yaqinlashmoqda. Qanday ajratasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Biriga — kesishma oldida to‘xtash («рулите по РД H до пересечения с магистральной» yoki bortni ko‘rsatib «пропустить»), ikkinchisiga — rulejkani davom ettirish. Ko‘rsatma bortlar yaqinlashib qolishidan oldin beriladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">12.2</td><td class="q">A380 (qanot yoyilmasi 48 m dan katta) turar joyga rulejka qilmoqda. Nimaga e’tibor berish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Qanot yoyilmasi 48,06 m dan katta HK B RY da B11 va B17 oralig‘ida, magistral RY da B11 va B12 dan keyin va H RY da B17 va H43 oralig‘ida rulejka qilmaydi; to‘rt dvigatellilar — faqat 13 RY bo‘yicha. Turar joy va marshrutni shu cheklovlarni hisobga olib tanlash.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">12.3</td><td class="q">Rulejka ko‘rsatmasini berishda qanchalik oldinga qaraysiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Butun marshrutga: shu RY larda yana kim bo‘ladi, UQY dan kelayotganlar, yo‘ldagi shatakka olinayotgan bortlar.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-13">13. Meteorologik vaziyatni nazorat qilish va noqulay sharoitlar haqida ma’lumot</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">13.1</td><td class="q">UZTT ning joriy METAR ini o‘qing.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Shamol, ko‘rinish, hodisalar, bulutlilik, harorat va shudring nuqtasi, QNH, trend — to‘g‘ri va tartib bilan.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">13.2</td><td class="q">DEL va GND uchun qanday sharoitlar muhim va ular haqida ekipajga qanday xabar beriladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Shamol yo‘nalishining o‘zgarishi (UQY almashishi), yomon ko‘rinish va tuman, RY da qor va muz, yaqindagi momaqaldiroq. Ko‘rsatma bilan birga qisqa xabar berish, masalan rulejka berilayotganda.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">13.3</td><td class="q">Tarmoqda ATIS yo‘q. GND ishga tushirishga ruxsat berishda nimani xabar qiladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Bosim va UQY: «Узбек 411, запуск разрешаю, QNH 1026, ВПП 26 правая» (125-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-14">14. Dispetcherlik klientini o‘rnatish va sozlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">14.1</td><td class="q">Sektorlar paketi qayerdan olinadi va uning dolzarbligini qanday tekshirasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">GNG dagi UZB paketi (files.aero-nav.com/UZB); paketdagi AIRAC raqamini joriy sikl bilan solishtirish, sikl almashganda yangilash.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">14.2</td><td class="q">GND da ishlash uchun ekranni oching va uchib ketish hamda kelish ro‘yxatlarini ko‘rsating.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Tashkent_GMC.asr profili (aerodromning yer radari), RY va turar joylar ko‘rinadi; uchib ketish (Departure list) va kelish ro‘yxatlari ochiq va UZTT bo‘yicha filtrlanadi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">14.3</td><td class="q">Trenajyordagi sessiyadan oldin nimani tekshirish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Ishchi tarmoqdan uzilish, Sweatbox ga ulanish; paket yangilangan; ovoz klienti ishlaydi; mahalliy tartiblar va xaritalar qo‘l ostida.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-15">15. UQY ning ishchi yo‘nalishini aniqlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">15.1</td><td class="q">Shamol 290° 12 m/s. Qaysi UQY ishchi? Shamol 090° 8 m/s bo‘lsa-chi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">G‘arbdan — 26 UQY (26R asosiy), sharqdan — 08 UQY: uchish va qo‘nish shamolga qarshi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">15.2</td><td class="q">Shamol kuchsiz yoki shtil. Qaysi UQY ni tanlash kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Ustuvorlik — 08L yoki 08R UQY. Tarmoqda TWR yoki APP bo‘lsa, UQY ni ular tanlaydi, DEL va GND ularning qarorini qabul qiladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">15.3</td><td class="q">Sessiya davomida UQY almashdi. DEL nima qiladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Klientda UQY ni o‘zgartiradi; ruxsat olib bo‘lgan bortlarga boshqa seriyadagi SID bilan yangi ruxsat beradi (2C o‘rniga 2A/2E/2F va aksincha).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-16">16. Parvoz rejalarini tekshirish va tahrirlash</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">16.1</td><td class="q">Parvoz rejasini oching va nimani tekshirishingizni ayting.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">HK turi va toifasi, jihozlar (R — RNAV, W — RVSM), parvoz qoidalari (I/V), borish aerodromi, marshrutning birinchi nuqtasi (SID shu bo‘yicha tanlanadi), marshrut, eshelon.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">Rejaning 10-maydonida R harfi yo‘q. Qaysi SID ni berasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DVOR/DME bo‘yicha 2H seriyasi, masalan BAMUT 2H: 2A, 2C, 2E, 2F RNAV sxemalari RNAV 1 ruxsatini talab qiladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">16.3</td><td class="q">Rejadagi marshrut SID chiqish nuqtalari orasida yo‘q nuqtadan boshlanadi. Harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Uchuvchiga mos chiqish nuqtasi orqali tuzatilgan marshrutni taklif qilish va rejaga o‘zgartirish kiritish (yoki uchuvchidan rejani qayta topshirishni so‘rash); nostandart variantda — yaqinlashish dispetcheri bilan kelishish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">16.4</td><td class="q">Uchuvchi ruxsat olgandan keyin marshrutni o‘zgartirdi. Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yangi rejani tekshirish, chiqish nuqtasi o‘zgargan bo‘lsa boshqa SID bilan yangi ruxsat berish va takrorlashni olish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-17">17. Ruxsat berishda rejadagi parvoz eshelonini (balandligini) nazorat qilish</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">17.1</td><td class="q">Sharqqa reys (yo‘l taxminan 090°), rejada 340-eshelon. To‘g‘rimi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yo‘q: 000–179° magnit yo‘llarida — toq eshelonlar (… 330, 350 …), 180–359° da — juft eshelonlar. FL330 yoki FL350 ni taklif qilish va rejani tuzatish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">17.2</td><td class="q">Rejada 10-maydonida W harfi bo‘lmagan HK va 350-eshelon. Nima noto‘g‘ri?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">RVSM ruxsatisiz FL290–FL410 qatlami mavjud emas; FL290 dan pastroq eshelonni taklif qilish yoki jihozlarni aniqlashtirish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">17.3</td><td class="q">Ruxsatda qanday boshlang‘ich ko‘tarilish beriladi va u qachon farq qiladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">SID bo‘yicha 8000 fut, TISIB 2E va 2F uchun — FL150. Boshqasi — faqat yaqinlashish dispetcheri bilan kelishib, «первоначально набор …» iborasi bilan.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-18">18. Uchib ketishda ekipajlar ATIS ni tinglashini nazorat qilish</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">18.1</td><td class="q">Uchuvchi ATIS harfisiz aloqaga chiqdi. Harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">ATIS 126,8 ni tinglashni talab qilish (125-band) yoki ruxsat bilan birga joriy harf va QNH ni xabar qilish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">18.2</td><td class="q">Uchuvchi «Альфа» dedi, amalda esa «Браво». Nima deysiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, текущая информация «Браво»» / «Uzbek 411, information Bravo is current». Oldingi ma’lumotga nisbatan UQY yoki QNH o‘zgargan bo‘lsa — ularni aytish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">18.3</td><td class="q">Toshkent ATIS i qaysi tilda va qaysi chastotada?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">126,800, faqat ingliz tilida.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-19">19. Uchib ketishga dispetcherlik ruxsatlarini berish</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">19.1</td><td class="q">AP RUz bo‘yicha va VATSIM variantida ruxsat elementlarini ayting.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">AP RUz (122-band): chaqiruv belgisi, borish aerodromi, SID, eshelon (agar SID dan farq qilsa), kod. VATSIM: qo‘shimcha ravishda UQY va boshlang‘ich ko‘tarilish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Variant: UQY 08L, TISIB orqali chiqish, RNAV 1 bor. Ruxsat bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">TISIB 2E yoki 2F sxemasi, FL150 ko‘tarilish, 2040–2077 dan kod, ВПП 08 левая.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">19.3</td><td class="q">Uchuvchi uchib ketishdan 40 daqiqa oldin ruxsat so‘rayapti. Nima deb javob berasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Ruxsat ishga tushirishdan 15 daqiqadan oldin so‘ralmaydi; VATSIM da chastota bo‘sh bo‘lsa, darhol berish mumkin. Asosiysi — talaba qoidani biladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">19.4</td><td class="q">Uchib ketishga ruxsat UQY ni egallash huquqini beradimi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yo‘q: u uchish, UQY ni egallash yoki kesib o‘tish huquqini bermaydi (71-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-20">20. Shatakka olish va itarib chiqarish bo‘yicha to‘g‘ri ko‘rsatmalar</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">20.1</td><td class="q">Shatakka olishga ruxsat nimani o‘z ichiga oladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yo‘nalish (orqaga, oldinga), marshrut va tugash joyi, dum qaysi tomonga burilishi; ishga tushirish sharti bilan berish mumkin (131-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">20.2</td><td class="q">26R UQY ga rulejka uchun C20 dan shatakka olishni bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, буксировку назад разрешаю на РД H, запуск по готовности»; dum yo‘nalishi bort darhol EAST marshruti bo‘yicha rulejka qila oladigan qilib tanlangan.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">20.3</td><td class="q">Qo‘shni turar joydagi bort orqasida boshqa HK rulejka qilmoqda. Shatakka olishni berish mumkinmi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yo‘q, «Узбек 411, ждать» — yoki ekipaj rulejka qilayotgan HK ni ko‘rsa, u o‘tgandan keyin shartli ko‘rsatma.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-21">21. Rulejka bo‘yicha to‘g‘ri ko‘rsatmalar</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
+<tbody>
+<tr><td class="n">21.1</td><td class="q">Rulejka ko‘rsatmasi nimani o‘z ichiga oladi?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">UQY raqami, RY bo‘yicha marshrut, shartlar, to‘xtash joyi (132-band).</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">21.2</td><td class="q">C20 turar joyidan 08L UQY ga rulejka bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">WEST marshruti: masalan WEST 01 — H, B, 1 RY, yoki WEST 02 — H, magistral, 2 RY. HS1–HS3 issiq nuqtalariga alohida e’tibor.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">21.3</td><td class="q">Bort 26R UQY ni 5 RY orqali bo‘shatdi, turar joy C25. Rulejka bering.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">A04 marshruti: «Узбек 321, по РД 5, РД 6, магистральной, РД H, стоянка C25».</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">21.4</td><td class="q">To‘rt dvigatelli HK UQY lar orasida qayta rulejka qilishi kerak. Qaysi RY bo‘yicha va qanday?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Faqat 13 RY bo‘yicha, ichki dvigatellarda; UQY ni kesib o‘tish — Tauer bilan kelishib.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">21.5</td><td class="q">Boshqa RY oldida to‘xtash kerak bo‘lsa, ko‘rsatmani qanday tuzasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, ВПП 26 правая, рулите по РД H до пересечения с магистральной» / «taxi down TWY H, hold short of main TWY»; ekipaj to‘xtash joyini takrorlaydi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_uz-src">Manbalar</h2>
+<ul>
+<li>S1 amaliy sinov blankasi, 1–21 mezonlar</li>
+<li>Ushbu kursning <a class="xref" href="#materials" data-x="mat">o‘quv materiallari</a>, <a class="xref" href="#local" data-x="loc">mahalliy tartiblari</a>, <a class="xref" href="#phraseology" data-x="phr">frazeologiyasi</a> va <a class="xref" href="#setup" data-x="set">EuroScope sozlamalari</a></li>
+<li>AP RUz «Fuqaro aviatsiyasida radiotelefon aloqasi», AR-ANS-016: 40, 71, 74–77, 122, 125, 131, 132, 134¹, 142-bandlar</li>
+<li>Jeppesen UZTT xaritalari, 23-2026 sikli: 10-3A…10-3L, 10-9, 10-9A, 10-9B</li>
+<li>VATSIM Code of Conduct</li>
+</ul>
+<p>Topshiriqlardagi bortlar, turar joylar, kodlar va ob-havo — o‘quv maqsadida.</p>
+</article>
+</section>
+<section class="pane" data-doc="prac" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#prac_en-0">How to use</a></li><li><a href="#prac_en-1">1. Connecting to the VATSIM network and using the client</a></li><li><a href="#prac_en-2">2. Professional conduct and a friendly attitude to network members</a></li><li><a href="#prac_en-3">3. Understanding the controller's role in the ATS system</a></li><li><a href="#prac_en-4">4. Aircraft identification</a></li><li><a href="#prac_en-5">5. Correct use of the flight strip and tag</a></li><li><a href="#prac_en-6">6. Coordination and cooperation with other ATS units</a></li><li><a href="#prac_en-7">7. Radiotelephony rules and standard phraseology in Russian</a></li><li><a href="#prac_en-8">8. Radiotelephony rules and standard phraseology in English</a></li><li><a href="#prac_en-9">9. Correct priorities in serving aircraft</a></li><li><a href="#prac_en-10">10. Efficient and orderly sequencing, orderly flow</a></li><li><a href="#prac_en-11">11. Monitoring compliance with instructions and informing aircraft of deviations</a></li><li><a href="#prac_en-12">12. Monitoring the traffic situation, detecting conflicts and resolving them</a></li><li><a href="#prac_en-13">13. Monitoring the weather and informing about adverse conditions</a></li><li><a href="#prac_en-14">14. Installing and setting up the controller client</a></li><li><a href="#prac_en-15">15. Determining the runway in use</a></li><li><a href="#prac_en-16">16. Checking and editing flight plans</a></li><li><a href="#prac_en-17">17. Checking the flight level (altitude) in the plan when issuing a clearance</a></li><li><a href="#prac_en-18">18. Checking that crews have listened to the ATIS before departure</a></li><li><a href="#prac_en-19">19. Issuing departure clearances</a></li><li><a href="#prac_en-20">20. Correct pushback and push-out instructions</a></li><li><a href="#prac_en-21">21. Correct taxi instructions</a></li><li><a href="#prac_en-src">Sources</a></li></ol></nav>
+<article class="prose prac">
+<h2 id="prac_en-0">How to use</h2>
+<p>The questions and tasks follow the 21 criteria of the S1 practical exam form (UZTT_DEL and UZTT_GND). The numbers below match the rows of the form. The right column shows what we expect to hear or see.</p>
+<ul>
+<li>Watch the simulator session first. Ask a question if the criterion did not come up in the session or the student made a mistake.</li>
+<li>One or two questions per criterion are enough. "Show…" tasks are done in EuroScope.</li>
+<li>The criterion is passed if the student states the main point of the key in their own words. Looking things up in the local procedures is fine if the student finds them quickly, as in real work.</li>
+<li>Mark the form on the overall result: shown in the session or answered — the criterion is checked. If neither, the criterion is repeated in the next session.</li>
+<li>For students: check yourself before the exam — answer first, then reveal the answer.</li>
+</ul>
+<p>Examples use the callsign "Uzbek 411", stand C20, runway in use 26R, ATIS "Bravo". Tashkent data come from the S1 <a class="xref" href="#local" data-x="loc">local procedures</a>. Russian phraseology is quoted in Russian.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Show all answers</button><button type="button" class="p-hide">Hide all</button></div><span class="p-count" data-t="Revealed: {n} of {m}"></span></div>
+<h2 id="prac_en-1">1. Connecting to the VATSIM network and using the client</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">Show the connect window and say what goes in each field for UZTT_GND.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Callsign UZTT_GND; name — full name or first name and initial of the surname; Facility — Ground; Rating — your own; Range — 20 NM at most; for the simulator — the Sweatbox server.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">What is the visibility range for, and what happens if you set 300 NM on GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The range determines which aircraft the client receives and who sees the controller. Excess range loads the network and breaks the rules: for DEL and GND — 20 NM at most.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">Show where the visibility centre, the active aerodrome and the runway are set (Runway / Active Airport window).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Centre on UZTT; in Active Airport/Runway, UZTT and the runway in use for departure and arrival are ticked. Without this, SIDs are not assigned.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Set up the voice channel and show that the frequency is active.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">In EuroScope, 121.700 is marked Prim; in AFV or TrackAudio, Connect is pressed and the station is in transmit and receive mode. Connect EuroScope first, then the voice client.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">How do you get the METAR in the client?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Add UZTT in the Metars window (it is already there in the package profile) and check that the METAR updates.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.6</td><td class="q">What goes in the position information (ATIS / Controller Info)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The radio callsign, the frequency, the expected end of the session, a link to charts or local procedures. Check the lines before connecting.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-2">2. Professional conduct and a friendly attitude to network members</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">2.1</td><td class="q">A new pilot does not know the phraseology and gets confused. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Repeat calmly and slowly, simplify the instruction, if needed repeat it by text or offer help in a private message. No reproaches on frequency.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">2.2</td><td class="q">A pilot is rude on frequency or breaks the rules. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Do not argue on frequency, stay polite. For a Code of Conduct violation — call a supervisor with the .wallop command and a short description.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">2.3</td><td class="q">You need to leave the position in 10 minutes. How do you end the session?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Warn the adjacent positions, finish with the aircraft or hand them over to the position above (top-down), tell pilots where to go, and only then disconnect.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">2.4</td><td class="q">What is the "As real as it gets" principle and where is its limit?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Act as in real aviation, but remember that the network is a hobby: pilots make mistakes, and the goal is to get them to their destination, not to punish them.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-3">3. Understanding the controller's role in the ATS system</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">3.1</td><td class="q">What is DEL responsible for, and what is GND responsible for? Where is the boundary between GND and TWR?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — flight plan check, departure clearance, squawk. GND — pushback, start-up, taxi on the apron and taxiways up to the holding point. The runway and runway crossings are TWR's area.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">3.2</td><td class="q">You are the only controller online, on GND. Who issues the departure clearance?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">You, under top-down: DEL → GND → TWR → APP → UZTR_CTR → RU-CEN_FSS.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">What positions and frequencies are there in Tashkent?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129.400; GND 121.700; TWR 120.400; APP 119.400; UZTR_CTR 134.600; ATIS 126.800.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">3.4</td><td class="q">May GND change the initial climb or clear a departure without a SID on its own?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No: deviations from the standard are coordinated with approach or area control before the clearance is issued; if nobody is online above — use the standard or follow the instructor.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-4">4. Aircraft identification</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">4.1</td><td class="q">How do you make sure the calling aircraft is that exact tag on the apron?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Compare the callsign on frequency and in the tag, the stand in the pilot's call with the tag's position on the map, and the aircraft type with the flight plan.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">4.2</td><td class="q">The aircraft was given squawk 2041, but the tag shows a different code. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, подтвердите код ответчика» / "Uzbek 411, confirm squawk", repeat the code if needed. Understand that on the stand the transponder may be in Standby.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">4.3</td><td class="q">Two aircraft with similar callsigns (Uzbek 411 and Uzbek 441) are on frequency. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Warn both about similar callsigns, listen carefully to readbacks, ask again if needed.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-5">5. Correct use of the flight strip and tag</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">5.1</td><td class="q">Show how to assume a tag and hand it over to TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Assume through the callsign menu or a hotkey; hand over — Transfer to UZTT_TWR together with the instruction «работайте с Ташкент-Тауэр 120,4» / "contact Tashkent Tower 120.4".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Assign a squawk. From which range, and which code comes after 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Range 2040–2077, in order and without duplicates; there are no digits 8 and 9, so after 2047 comes 2050. The code is assigned in the tag through the ASSR field or automatically.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">5.3</td><td class="q">Show how to set the initial climb (temporary level) in the tag and how it differs from the level in the flight plan.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The temporary altitude (CFL) is 8000 ft, or FL150 for TISIB 2E/2F; the requested level (RFL) is the cruise level from the plan. Speed and heading are not usually assigned at S1, but the student knows where these fields are.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">5.4</td><td class="q">How do you mark in the tag that the clearance has been issued, and change the aircraft's status (pushback, taxi)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Mark Clearance received after a correct readback; statuses in the departure list (PUSH, TAXI) are changed as work goes on, so the next position sees the state.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-6">6. Coordination and cooperation with other ATS units</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">6.1</td><td class="q">An aircraft has to cross runway 08R/26L to reach the Tashkent-3 apron. What do you do on GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Runway crossings only by coordination with the Tower or by handing the aircraft over to the Tower. Until coordinated — taxi to the holding point and «ждать» / "hold position".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">6.2</td><td class="q">A pilot asks to depart without a SID and climb to 6000 ft. What does DEL do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Answers «ждать» / "stand by", coordinates with approach or area control (controller chat or tag), and only then issues the clearance.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">6.3</td><td class="q">When does GND hand an aircraft over to the Tower, and when may it hand over without the pilot reporting at the holding point?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">When approaching the holding point. Without the report — in good visibility, with no obstacles or conflicts, and after coordination with the Tower (para 134¹).</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-7">7. Radiotelephony rules and standard phraseology in Russian</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">7.1</td><td class="q">Issue a clearance to Uzbek 411 to Sheremetyevo, runway 26R, RNAV 1 approved.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, Ташкент-Деливери, разрешено на Шереметьево, выход BAMUT 2C, ВПП 26 правая, набор 8000 футов, код ответчика 2041».</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">7.2</td><td class="q">The pilot read back the squawk incorrectly. What do you say? And if it was correct?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, неверно, код ответчика 2041» (para 77). If correct — «правильно» and hand over to Tashkent Ground 121.7.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">7.3</td><td class="q">What must the crew read back?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The taxi route, clearances or prohibitions to enter or cross a runway, the runway number, the pressure setting, the frequency, the squawk; the flight clearance — word for word (para 74).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">7.4</td><td class="q">Why do DEL and GND not say the word «взлёт» (take off)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Взлёт» is used only in the take-off clearance and its cancellation; otherwise — «вылет» (departure) (para 71).</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-8">8. Radiotelephony rules and standard phraseology in English</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">8.1</td><td class="q">The same clearance as in 7.1, in English.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">"Uzbek 411, Tashkent-Delivery, cleared to Sheremetyevo, BAMUT 2C departure, runway 26 Right, climb altitude 8000 ft, squawk 2041".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">8.2</td><td class="q">Give pushback and start-up from stand C20 in English.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">"Uzbek 411, Tashkent-Ground, cleared push-back to taxiway H, start-up when ready" (runway — if not given in the DEL clearance).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">8.3</td><td class="q">Give taxi to runway 26R via route EAST 01 in English.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">"Uzbek 411, taxi to holding point RWY 26 Right via TWY H, main TWY, TWY 6, TWY 5".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">8.4</td><td class="q">How do you say «ждать» in English in reply to a request, and «ждать» while taxiing?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">To a request — "stand by"; while taxiing — "hold position" or "hold short of …".</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-9">9. Correct priorities in serving aircraft</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">9.1</td><td class="q">At the same time: an arrival has vacated the runway and calls you, another aircraft requests pushback, a third requests clearance. Whom do you answer first?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The arrival: it is moving and must not stop near the runway. Then the pushback, then the clearance (an aircraft on the stand can wait: «ждать» / "stand by").</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">9.2</td><td class="q">Which aircraft get priority out of turn?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">An aircraft in distress or urgency, medical flights, search and rescue. Otherwise — "first come, first served".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">9.3</td><td class="q">A pilot asks for a long consultation on frequency while the frequency is busy. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Answer briefly or move to private messages; the frequency is for instructions.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-10">10. Efficient and orderly sequencing, orderly flow</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">10.1</td><td class="q">Two aircraft on adjacent stands C20 and C22 request pushback at the same time. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Pushback to the first, «ждать» / "stand by" to the second, or a pushback in the other direction so their tails do not meet. The taxi sequence follows the order of readiness.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">10.2</td><td class="q">How do you use the two routes to runway 26R (TWY 5 and TWY 4) to avoid a queue?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Split aircraft between routes EAST 01 (TWY 6, 5) and EAST 03 (TWY 4); line them up in the order that suits the Tower.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">10.3</td><td class="q">Why keep an eye on the departure list and mark statuses?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">You see who has got what and who is waiting; nobody is forgotten, and the next position sees the sequence.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-11">11. Monitoring compliance with instructions and informing aircraft of deviations</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">11.1</td><td class="q">An aircraft has turned onto the wrong taxiway. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Stop it: «Узбек 411, ждать» / "Uzbek 411, hold position" (para 142). Then give a full new instruction, with the runway and the route from the current position, taking other aircraft into account, for example «Узбек 411, предварительный разрешаю, ВПП 26 правая, по магистральной, РД 6, РД 5» / "Uzbek 411, taxi to holding point RWY 26 Right via main TWY, TWY 6, TWY 5". The crew reads back the route. The mistake is not discussed on frequency.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">11.2</td><td class="q">An aircraft is approaching the runway and does not stop at the holding line.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Immediately: «Узбек 411, ждать» / "Uzbek 411, hold position"; before the runway — «Узбек 411, остановитесь перед ВПП 26 правая» / "Uzbek 411, hold short of RWY 26 Right" (paras 40, 142). The crew must read back the instruction to hold short (para 74). Inform the Tower at once. In Tashkent, pay special attention to hot spots HS1–HS3 (TWY 1, 2, 2A, WEST routes).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">11.3</td><td class="q">A pilot does not follow an instruction and does not answer. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Repeat the call with your own callsign: «Узбек 411, Ташкент-Руление, как слышите?» / "Uzbek 411, Tashkent-Ground, how do you read?" (para 40). Check which frequency the pilot is on and message them by text (including a Contact me request from the tag). Keep other aircraft away from them.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-12">12. Monitoring the traffic situation, detecting conflicts and resolving them</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">12.1</td><td class="q">A departure on TWY H and an arrival on the main taxiway are approaching the same intersection. How do you separate them?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">One of them stops before the intersection («рулите по РД H до пересечения с магистральной» / "taxi via TWY H, hold short of main TWY", or "give way" to a named aircraft), the other continues. The instruction is given before the aircraft come together.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">12.2</td><td class="q">An A380 (wingspan over 48 m) is taxiing to a stand. What do you watch for?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Aircraft with a wingspan over 48.06 m do not taxi on TWY B between B11 and B17, on the main taxiway beyond B11 and B12, or on TWY H between B17 and H43; four-engine aircraft — only via TWY 13. Choose the stand and route with these restrictions in mind.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">12.3</td><td class="q">How far ahead do you look when issuing a taxi instruction?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Over the whole route: who else will be on those taxiways, arrivals vacating the runway, aircraft being pushed back along the way.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-13">13. Monitoring the weather and informing about adverse conditions</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">13.1</td><td class="q">Read the current UZTT METAR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Wind, visibility, weather, cloud, temperature and dew point, QNH, trend — correctly and in order.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">13.2</td><td class="q">Which conditions matter for DEL and GND, and how do you tell the crew about them?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">A change in wind direction (runway change), poor visibility and fog, snow and ice on taxiways, a thunderstorm nearby. Pass them briefly together with an instruction, for example with the taxi clearance.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">13.3</td><td class="q">There is no ATIS online. What does GND pass with the start-up clearance?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Pressure and runway: «Узбек 411, запуск разрешаю, QNH 1026, ВПП 26 правая» / "Uzbek 411, start-up approved, QNH 1026, runway 26 Right" (para 125).</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-14">14. Installing and setting up the controller client</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">14.1</td><td class="q">Where does the sector package come from, and how do you check it is up to date?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The UZB package from GNG (files.aero-nav.com/UZB); compare the AIRAC number in the package with the current cycle, update when the cycle changes.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">14.2</td><td class="q">Open the GND working display and show the departure and arrival lists.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The Tashkent_GMC.asr profile (aerodrome ground radar), taxiways and stands are visible; the Departure list and the arrival list are open and filtered for UZTT.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">14.3</td><td class="q">What do you check before a simulator session?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Disconnected from the live network, connected to Sweatbox; package updated; voice client working; local procedures and charts at hand.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-15">15. Determining the runway in use</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">15.1</td><td class="q">Wind 290° 12 m/s. Which runway is in use? And with wind 090° 8 m/s?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Westerly — runway 26 (26R is the main one), easterly — runway 08: take-off and landing into the wind.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">15.2</td><td class="q">The wind is light or calm. Which runway do you choose?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Priority — runway 08L or 08R. If TWR or APP is online, they choose the runway and DEL and GND follow their decision.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">15.3</td><td class="q">The runway changed during the session. What does DEL do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Changes the runway in the client; aircraft that already have a clearance get a new one with a SID of another series (2A/2E/2F instead of 2C and vice versa).</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-16">16. Checking and editing flight plans</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">16.1</td><td class="q">Open a flight plan and say what you check.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Aircraft type and category, equipment (R — RNAV, W — RVSM), flight rules (I/V), destination, the first point of the route (it selects the SID), the route, the level.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">There is no R in field 10 of the plan. Which SID do you give?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The 2H series via DVOR/DME, for example BAMUT 2H: the RNAV procedures 2A, 2C, 2E, 2F require RNAV 1 approval.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">16.3</td><td class="q">The route in the plan starts at a point that is not a SID exit point. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Offer the pilot a corrected route via a suitable exit point and amend the plan (or ask the pilot to refile); for a non-standard option — coordinate with approach.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">16.4</td><td class="q">The pilot changed the route after receiving the clearance. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Check the new plan; if the exit point changed, issue a new clearance with another SID and get a readback.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-17">17. Checking the flight level (altitude) in the plan when issuing a clearance</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">17.1</td><td class="q">A flight to the east (track about 090°) with FL340 in the plan. Is it correct?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No: magnetic tracks 000–179° use odd levels (… 330, 350 …), 180–359° use even levels. Offer FL330 or FL350 and correct the plan.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">17.2</td><td class="q">An aircraft without W in field 10 and FL350 in the plan. What is wrong?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Without RVSM approval the FL290–FL410 band is not available; offer a level below FL290 or check the equipment.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">17.3</td><td class="q">What initial climb goes in the clearance, and when is it different?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">8000 ft per the SID, FL150 for TISIB 2E and 2F. Anything else only by coordination with approach, with the phrase «первоначально набор …» / "initial climb …".</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-18">18. Checking that crews have listened to the ATIS before departure</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">18.1</td><td class="q">A pilot calls without the ATIS letter. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Require them to listen to ATIS on 126.8 (para 125), or pass the current letter and QNH together with the clearance.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">18.2</td><td class="q">The pilot says "Alfa", but "Bravo" is current. What do you say?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, текущая информация «Браво»» / "Uzbek 411, information Bravo is current". If the runway or QNH changed compared with the earlier information — state them.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">18.3</td><td class="q">In what language is the Tashkent ATIS, and on what frequency?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">126.800, English only.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-19">19. Issuing departure clearances</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">19.1</td><td class="q">Name the elements of the clearance under AP RUz and in the VATSIM version.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">AP RUz (para 122): callsign, destination, SID, level (if different from the SID), squawk. VATSIM: in addition, the runway and the initial climb.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Case: runway 08L, exit via TISIB, RNAV 1 approved. Issue the clearance.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">TISIB 2E or 2F, climb FL150, a squawk from 2040–2077, «ВПП 08 левая» / "runway 08 Left".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">19.3</td><td class="q">A pilot asks for clearance 40 minutes before departure. What do you answer?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Clearance is requested no earlier than 15 minutes before start-up; on VATSIM it may be issued at once if the frequency is quiet. What matters is that the student knows the rule.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">19.4</td><td class="q">Does the departure clearance give the right to enter the runway?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No: it gives no right to take off, enter or cross the runway (para 71).</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-20">20. Correct pushback and push-out instructions</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">20.1</td><td class="q">What does a pushback clearance contain?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Direction (back, forward), route and end point, which way the tail faces; it may include a start-up condition (para 131).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">20.2</td><td class="q">Give pushback from C20 for taxi to runway 26R.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, буксировку назад разрешаю на РД H, запуск по готовности» / "Uzbek 411, push-back approved onto TWY H, start-up when ready"; the tail direction is chosen so the aircraft can taxi straight away on an EAST route.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">20.3</td><td class="q">Another aircraft is taxiing behind an aircraft on the next stand. Can you clear the pushback?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No, «Узбек 411, ждать» / "Uzbek 411, stand by" — or a conditional instruction after the taxiing aircraft has passed, if the crew can see it.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-21">21. Correct taxi instructions</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">21.1</td><td class="q">What does a taxi instruction contain?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Runway number, route via taxiways, conditions, holding point (para 132).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">21.2</td><td class="q">Give taxi from stand C20 to runway 08L.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">A WEST route: for example WEST 01 — H, B, TWY 1, or WEST 02 — H, main TWY, TWY 2. Pay special attention to hot spots HS1–HS3.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">21.3</td><td class="q">An aircraft has vacated runway 26R via TWY 5, stand C25. Give taxi.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Route A04: «Узбек 321, по РД 5, РД 6, магистральной, РД H, стоянка C25» / "Uzbek 321, taxi to stand C25 via TWY 5, TWY 6, main TWY, TWY H".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">21.4</td><td class="q">A four-engine aircraft has to taxi between the runways. Via which taxiway and how?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Only via TWY 13, on the inner engines; the runway crossing is coordinated with the Tower.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">21.5</td><td class="q">How do you word an instruction that requires a stop before another taxiway?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Узбек 411, ВПП 26 правая, рулите по РД H до пересечения с магистральной» / "taxi down TWY H, hold short of main TWY"; the crew reads back the holding point.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+<h2 id="prac_en-src">Sources</h2>
+<ul>
+<li>S1 practical exam form, criteria 1–21</li>
+<li>The <a class="xref" href="#materials" data-x="mat">training materials</a>, <a class="xref" href="#local" data-x="loc">local procedures</a>, <a class="xref" href="#phraseology" data-x="phr">phraseology</a> and <a class="xref" href="#setup" data-x="set">EuroScope setup</a> of this course</li>
+<li>AP RUz "Radiotelephony communications in civil aviation", AR-ANS-016: paras 40, 71, 74–77, 122, 125, 131, 132, 134¹, 142</li>
+<li>Jeppesen UZTT charts, cycle 23-2026: 10-3A…10-3L, 10-9, 10-9A, 10-9B</li>
+<li>VATSIM Code of Conduct</li>
+</ul>
+<p>Aircraft, stands, codes and weather in the tasks are for training only.</p>
+</article>
+</section>
 
   <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-uz="Faqat VATSIM virtual tarmog‘i uchun. Real aviatsiyada foydalanilmasin. Materiallar bo‘yicha savollarni Subdivizion instruktoriga bering." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask the subdivision instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
   <p class="instr"><a class="ibtn" href="../instructor/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-ru="Вход для инструктора" data-uz="Instruktor uchun kirish" data-en="Instructor login">Вход для инструктора</span></a></p>
@@ -5098,7 +5798,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 (function(){
   var lang='ru', doc='mat';
   try{ var s=localStorage.getItem('s1-lang'); if(s==='ru'||s==='uz'||s==='en') lang=s; }catch(e){}
-  if(location.hash==='#local') doc='loc'; else if(location.hash==='#phraseology') doc='phr'; else if(location.hash==='#setup') doc='set'; else if(location.hash==='#exam') doc='exam';
+  if(location.hash==='#local') doc='loc'; else if(location.hash==='#phraseology') doc='phr'; else if(location.hash==='#setup') doc='set'; else if(location.hash==='#exam') doc='exam'; else if(location.hash==='#practice') doc='prac';
   function render(){
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-ru]').forEach(function(el){ el.textContent = el.getAttribute('data-'+lang); });
@@ -5110,9 +5810,9 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){
     lang=b.dataset.set; try{ localStorage.setItem('s1-lang', lang); }catch(e){} render(); }); });
   document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){
-    doc=b.dataset.doc; try{ history.replaceState(null,'', doc==='loc' ? '#local' : doc==='phr' ? '#phraseology' : doc==='set' ? '#setup' : doc==='exam' ? '#exam' : '#materials'); }catch(e){} render(); var t=document.getElementById('tabs-anchor'); if(t) window.scrollTo({top: t.getBoundingClientRect().top + window.pageYOffset, behavior:'instant'}); }); });
-  document.querySelectorAll('.start a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var m={'#materials':'mat','#local':'loc','#phraseology':'phr','#setup':'set','#exam':'exam'}[a.getAttribute('href')]; if(!m) return; e.preventDefault(); var b=document.querySelector('.tabs button[data-doc="'+m+'"]'); if(b){ b.click(); document.querySelector('.tabs').scrollIntoView(); } }); });
-  window.addEventListener('hashchange', function(){ if(location.hash==='#local'){doc='loc';render();} else if(location.hash==='#materials'){doc='mat';render();} else if(location.hash==='#phraseology'){doc='phr';render();} else if(location.hash==='#setup'){doc='set';render();} else if(location.hash==='#exam'){doc='exam';render();} });
+    doc=b.dataset.doc; try{ history.replaceState(null,'', doc==='loc' ? '#local' : doc==='phr' ? '#phraseology' : doc==='set' ? '#setup' : doc==='exam' ? '#exam' : doc==='prac' ? '#practice' : '#materials'); }catch(e){} render(); var t=document.getElementById('tabs-anchor'); if(t) window.scrollTo({top: t.getBoundingClientRect().top + window.pageYOffset, behavior:'instant'}); }); });
+  document.querySelectorAll('.start a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var m={'#materials':'mat','#local':'loc','#phraseology':'phr','#setup':'set','#exam':'exam','#practice':'prac'}[a.getAttribute('href')]; if(!m) return; e.preventDefault(); var b=document.querySelector('.tabs button[data-doc="'+m+'"]'); if(b){ b.click(); document.querySelector('.tabs').scrollIntoView(); } }); });
+  window.addEventListener('hashchange', function(){ if(location.hash==='#local'){doc='loc';render();} else if(location.hash==='#materials'){doc='mat';render();} else if(location.hash==='#phraseology'){doc='phr';render();} else if(location.hash==='#setup'){doc='set';render();} else if(location.hash==='#exam'){doc='exam';render();} else if(location.hash==='#practice'){doc='prac';render();} });
   render();
 })();
 </script>
@@ -5153,6 +5853,20 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   });
   var m=/^#x=([a-z]+(?::\d+)?)$/.exec(location.hash);
   if(m) window.addEventListener('load',function(){ setTimeout(function(){ go(m[1],false); },50); });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.prac').forEach(function(root){
+    var btns=[].slice.call(root.querySelectorAll('.ans')), cnt=root.querySelector('.p-count');
+    function upd(){ var n=btns.filter(function(b){return b.getAttribute('aria-expanded')==='true'}).length; cnt.textContent=cnt.getAttribute('data-t').replace('{n}',n).replace('{m}',btns.length); }
+    btns.forEach(function(b){ b.addEventListener('click',function(){
+      if(window.getSelection && String(window.getSelection()).length && b.getAttribute('aria-expanded')==='true') return;
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded')==='true'?'false':'true'); upd(); }); });
+    root.querySelector('.p-show').addEventListener('click',function(){ btns.forEach(function(b){b.setAttribute('aria-expanded','true')}); upd(); });
+    root.querySelector('.p-hide').addEventListener('click',function(){ btns.forEach(function(b){b.setAttribute('aria-expanded','false')}); upd(); });
+    upd();
+  });
 })();
 </script>
 </body>
