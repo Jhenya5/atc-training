@@ -501,7 +501,8 @@ function ProgressApp(o){
       if(b.supN) h += '<p class="pg-meta">' + T('supNeed') + ': ' + x.supN + ' / ' + b.supN + ' ' + T('supS') + (b.supH ? ', ' + progNum(x.supH) + ' / ' + b.supH + ' ' + T('h') : '') + '</p>';
       if(b.anchor) h += '<p class="pg-meta">' + T('checkFrom') + ': <b>' + (x.from ? progFmtDate(x.from) : T('setDate')) + '</b></p>';
       if(RO){ if(st.base[b.id]) h += '<p class="pg-meta">' + T('before') + ': ' + progNum(st.base[b.id]) + ' ' + T('h') + '</p>'; } else
-      h += '<label class="pg-base">' + T('before') + ' <input type="number" min="0" step="0.5" inputmode="decimal" data-base="' + b.id + '" value="' + (st.base[b.id] || '') + '"> ' + T('h') + '</label></div>';
+        h += '<label class="pg-base">' + T('before') + ' <input type="number" min="0" step="0.5" inputmode="decimal" data-base="' + b.id + '" value="' + (st.base[b.id] || '') + '"> ' + T('h') + '</label>';
+      h += '</div>';
     });
     h += '</div></section>';
     // ---- criteria ----
