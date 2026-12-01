@@ -12,38 +12,29 @@
 
 Код рассчитан на Cloudflare Workers + D1 (бесплатного тарифа хватает). На другой хостинг его можно перенести: это обычный HTTP-сервер с базой SQLite.
 
-## Установка
+## Установка через панель Cloudflare (без командной строки)
 
-1. Войти в Cloudflare. Нужен Node.js 18+ и бесплатный аккаунт Cloudflare.
-   ```
-   npx wrangler login
-   ```
-2. Создать базу и подставить выданный `database_id` в `wrangler.toml`:
-   ```
-   npx wrangler d1 create vatrus-uztt-progress
-   npx wrangler d1 execute vatrus-uztt-progress --remote --file=schema.sql
-   ```
-3. Вписать в `wrangler.toml` CID инструкторов: `INSTRUCTOR_CIDS = "1234567,7654321"`.
-4. Опубликовать сервер:
-   ```
-   npx wrangler deploy
-   ```
-   Команда выдаст адрес вида `https://vatrus-uztt-progress.<имя>.workers.dev`.
-5. Зарегистрировать OAuth-клиент на auth.vatsim.net. Раздел организации VATRUS → OAuth clients → новый клиент:
-   - Redirect URL: `<адрес из шага 4>/auth/callback`;
-   - scopes: `full_name`, `vatsim_details`.
-6. Ввести ключи самостоятельно. Они хранятся только в Cloudflare, в репозиторий не попадают:
-   ```
-   npx wrangler secret put VATSIM_CLIENT_ID
-   npx wrangler secret put VATSIM_CLIENT_SECRET
-   ```
-7. В репозитории сайта записать адрес из шага 4 в `progress/config.js`:
-   ```
-   window.PROG_API = 'https://vatrus-uztt-progress.<имя>.workers.dev';
-   ```
+Адрес сервера в примерах — `uztt-progress.vatrus.info` (зона vatrus.info уже в Cloudflare). Имя можно выбрать другое, если на него в DNS нет записи.
 
-Для проверки без настоящих аккаунтов раскомментируйте в `wrangler.toml` строку
-`VATSIM_AUTH_URL = "https://auth-dev.vatsim.net"`. Это песочница VATSIM, клиент для неё регистрируется там же.
+1. **База.** Storage & Databases → D1 SQL Database → Create: имя `vatrus-uztt-progress`. Во вкладке Console вставить содержимое `schema.sql` и выполнить. В Tables должны появиться `cards`, `atc`, `sessions`, `oauth_state`.
+2. **Сервер.** Workers & Pages → Create → Create Worker (шаблон Hello World), имя `vatrus-uztt-progress` → Deploy → Edit code. Заменить весь код содержимым `src/worker.js` → Deploy.
+3. **Привязка базы.** Воркер → Settings (или Bindings) → Add binding → D1 database: имя переменной `DB`, база `vatrus-uztt-progress`.
+4. **Переменные.** Settings → Variables and Secrets → Add, тип Text:
+   - `SITE_ORIGINS` = `https://jhenya5.github.io`
+   - `ATC_PREFIXES` = `UZTT_,UZTR_`
+   - `ATC_SINCE` = `2025-01-01`
+   - `INSTRUCTOR_CIDS` = CID инструкторов через запятую
+5. **Ежедневное обновление часов.** Settings → Trigger Events → Add → Cron Triggers: `17 3 * * *`.
+6. **Адрес.** Вкладка Domains (или Settings → Domains & Routes) → Add → Custom Domain: `uztt-progress.vatrus.info`. Проверка: https://uztt-progress.vatrus.info/ отвечает `{"ok":true,...}`.
+7. **Клиент VATSIM.** auth.vatsim.net → организация VATRUS → OAuth-клиенты → новый клиент: Redirect URL `https://uztt-progress.vatrus.info/auth/callback`, scopes `full_name` и `vatsim_details`.
+8. **Ключи.** Settings → Variables and Secrets → Add, тип **Secret**: `VATSIM_CLIENT_ID` и `VATSIM_CLIENT_SECRET` из шага 7.
+9. **Включение на сайте.** В `progress/config.js`: `window.PROG_API = 'https://uztt-progress.vatrus.info';`
+
+Для пробы на песочнице VATSIM добавьте переменную `VATSIM_AUTH_URL` = `https://auth-dev.vatsim.net` и клиент из песочницы; для боевого режима переменную удалите.
+
+## Установка из командной строки (вариант)
+
+`npx wrangler login`; `npx wrangler d1 create vatrus-uztt-progress` (id — в `wrangler.toml`); `npx wrangler d1 execute vatrus-uztt-progress --remote --file=schema.sql`; `npx wrangler deploy`; `npx wrangler secret put VATSIM_CLIENT_ID` и `VATSIM_CLIENT_SECRET`. Переменные и cron уже в `wrangler.toml`.
 
 ## Права
 
