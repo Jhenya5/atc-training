@@ -1,0 +1,24 @@
+name = "vatrus-uztt-progress"
+main = "src/worker.js"
+compatibility_date = "2025-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vatrus-uztt-progress"
+database_id = "PASTE-ID-FROM-wrangler-d1-create"
+
+[triggers]
+crons = ["17 3 * * *"]   # daily import of ATC hours for all cards (03:17 UTC)
+
+[vars]
+SITE_ORIGINS = "https://jhenya5.github.io"
+ATC_PREFIXES = "UZTT_,UZTR_"
+ATC_SINCE = "2025-01-01"
+INSTRUCTOR_CIDS = ""        # comma-separated CIDs of instructors, e.g. "1234567,7654321"
+# VATSIM_AUTH_URL = "https://auth-dev.vatsim.net"   # uncomment to test against the VATSIM sandbox
+# REDIRECT_URI = ""         # set only if the worker sits behind a custom domain
+
+# Secrets (never in this file): set them yourself with
+#   npx wrangler secret put VATSIM_CLIENT_ID
+#   npx wrangler secret put VATSIM_CLIENT_SECRET
+#   npx wrangler secret put VATSIM_API_KEY      (optional)

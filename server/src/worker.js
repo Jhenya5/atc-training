@@ -1,0 +1,202 @@
+// VATRUS UZTT training progress API: VATSIM Connect login + cards + ATC hours from VATSIM statistics.
+// Runs on Cloudflare Workers with a D1 database (binding DB). Settings: see wrangler.toml and README.md.
+
+const AUTH = (env) => env.VATSIM_AUTH_URL || 'https://auth.vatsim.net';
+const STATS = 'https://api.vatsim.net/v2/members/';
+const SESSION_DAYS = 30;
+const SYNC_MIN_GAP = 15 * 60; // seconds between syncs of one member
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const cors = corsHeaders(req, env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    try {
+      const r = await route(req, env, ctx, url);
+      for (const [k, v] of Object.entries(cors)) r.headers.set(k, v);
+      return r;
+    } catch (e) {
+      const status = e.status || 500;
+      if (status === 500) console.error(e && e.stack || e);
+      return json({ error: e.code || 'server', message: status === 500 ? 'Internal error' : e.message }, status, cors);
+    }
+  },
+  // Daily refresh of everyone's ATC hours (cron in wrangler.toml).
+  async scheduled(ev, env, ctx) {
+    const { results } = await env.DB.prepare('SELECT cid FROM cards ORDER BY synced ASC LIMIT 40').all();
+    for (const r of results) { try { await syncAtc(env, r.cid, true); } catch (e) { console.error('sync', r.cid, e.message); } }
+  }
+};
+
+async function route(req, env, ctx, url) {
+  const p = url.pathname.replace(/\/+$/, '') || '/';
+  const m = req.method;
+  if (p === '/' ) return json({ ok: true, service: 'vatrus-uztt-progress' });
+  if (p === '/auth/login' && m === 'GET') return login(env, url);
+  if (p === '/auth/callback' && m === 'GET') return callback(env, url);
+  if (p === '/auth/logout' && m === 'POST') { const s = await session(req, env); await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.th).run(); return json({ ok: true }); }
+
+  const s = await session(req, env);
+  if (p === '/api/me' && m === 'GET') {
+    const instr = isInstr(env, s.cid);
+    if (!instr) await ensureCard(env, s.cid, s.name);
+    const q = url.searchParams.get('sync');
+    if (q !== '0' && !instr) { try { await syncAtc(env, s.cid, q === 'force'); } catch (e) { console.error('sync', e.message); } }
+    return json({ cid: s.cid, name: s.name, role: instr ? 'instructor' : 'student', card: await getCard(env, s.cid) });
+  }
+  if (p.startsWith('/api/students')) {
+    if (!isInstr(env, s.cid)) throw err(403, 'forbidden', 'Instructor only');
+    const rest = p.slice('/api/students'.length).split('/').filter(Boolean);
+    if (!rest.length && m === 'GET') {
+      const { results } = await env.DB.prepare('SELECT cid, name, updated, synced, data FROM cards ORDER BY name COLLATE NOCASE').all();
+      return json({ students: results.map(r => ({ cid: r.cid, name: r.name, updated: r.updated, synced: r.synced, summary: brief(r.data) })) });
+    }
+    if (!rest.length && m === 'POST') {
+      const b = await body(req); const cid = cidOf(b.cid);
+      await ensureCard(env, cid, String(b.name || '').slice(0, 80));
+      try { await syncAtc(env, cid, true); } catch (e) { console.error('sync', e.message); }
+      return json({ card: await getCard(env, cid) }, 201);
+    }
+    const cid = cidOf(rest[0]);
+    if (rest.length === 1 && m === 'GET') { const c = await getCard(env, cid); if (!c) throw err(404, 'not_found', 'No card'); return json({ card: c }); }
+    if (rest.length === 1 && m === 'PUT') {
+      const b = await body(req); if (!b || typeof b.data !== 'object') throw err(400, 'bad', 'data required');
+      const d = JSON.stringify(b.data); if (d.length > 200000) throw err(413, 'too_big', 'Card too large');
+      const now = nowS();
+      const r = await env.DB.prepare('UPDATE cards SET data=?, name=COALESCE(?, name), updated=?, updated_by=? WHERE cid=?')
+        .bind(d, b.name ? String(b.name).slice(0, 80) : null, now, s.cid, cid).run();
+      if (!r.meta.changes) throw err(404, 'not_found', 'No card');
+      return json({ card: await getCard(env, cid) });
+    }
+    if (rest.length === 1 && m === 'DELETE') {
+      await env.DB.batch([env.DB.prepare('DELETE FROM cards WHERE cid=?').bind(cid), env.DB.prepare('DELETE FROM atc WHERE cid=?').bind(cid)]);
+      return json({ ok: true });
+    }
+    if (rest.length === 2 && rest[1] === 'sync' && m === 'POST') { await syncAtc(env, cid, true); return json({ card: await getCard(env, cid) }); }
+  }
+  throw err(404, 'not_found', 'Unknown route');
+}
+
+// ---------- VATSIM Connect ----------
+async function login(env, url) {
+  const ret = safeReturn(env, url.searchParams.get('return'));
+  const state = rand(24);
+  await env.DB.prepare('INSERT INTO oauth_state (state, ret, expires) VALUES (?,?,?)').bind(state, ret, nowS() + 600).run();
+  const q = new URLSearchParams({ client_id: env.VATSIM_CLIENT_ID, redirect_uri: redirectUri(env, url), response_type: 'code', scope: 'full_name vatsim_details', state });
+  return Response.redirect(AUTH(env) + '/oauth/authorize?' + q, 302);
+}
+
+async function callback(env, url) {
+  const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '';
+  const row = await env.DB.prepare('SELECT ret, expires FROM oauth_state WHERE state=?').bind(state).first();
+  await env.DB.prepare('DELETE FROM oauth_state WHERE state=? OR expires<?').bind(state, nowS()).run();
+  if (!row || row.expires < nowS()) throw err(400, 'state', 'Login expired, try again');
+  if (!code) return Response.redirect(row.ret + '#login=denied', 302);
+  const tr = await fetch(AUTH(env) + '/oauth/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+    body: new URLSearchParams({ grant_type: 'authorization_code', client_id: env.VATSIM_CLIENT_ID, client_secret: env.VATSIM_CLIENT_SECRET, redirect_uri: redirectUri(env, url), code })
+  });
+  if (!tr.ok) throw err(502, 'vatsim', 'VATSIM token exchange failed');
+  const tok = await tr.json();
+  const ur = await fetch(AUTH(env) + '/api/user', { headers: { Authorization: 'Bearer ' + tok.access_token, Accept: 'application/json' } });
+  if (!ur.ok) throw err(502, 'vatsim', 'VATSIM user request failed');
+  const u = (await ur.json()).data || {};
+  const cid = cidOf(u.cid);
+  const pn = u.personal || {};
+  const name = (pn.name_full || [pn.name_first, pn.name_last].filter(Boolean).join(' ') || ('CID ' + cid)).slice(0, 80);
+  const token = rand(32);
+  await env.DB.prepare('INSERT INTO sessions (token_hash, cid, name, expires) VALUES (?,?,?,?)').bind(await sha(token), cid, name, nowS() + SESSION_DAYS * 86400).run();
+  await env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(nowS()).run();
+  // The token goes back in the URL fragment: never sent to any server, the page moves it into localStorage.
+  return Response.redirect(row.ret + '#token=' + token, 302);
+}
+
+async function session(req, env) {
+  const h = req.headers.get('Authorization') || '';
+  const t = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
+  if (!t) throw err(401, 'login', 'Login required');
+  const th = await sha(t);
+  const r = await env.DB.prepare('SELECT cid, name, expires FROM sessions WHERE token_hash=?').bind(th).first();
+  if (!r || r.expires < nowS()) throw err(401, 'login', 'Session expired');
+  return { cid: r.cid, name: r.name, th };
+}
+
+// ---------- cards ----------
+async function ensureCard(env, cid, name) {
+  const now = nowS();
+  await env.DB.prepare('INSERT INTO cards (cid, name, data, updated, synced) VALUES (?,?,?,?,0) ON CONFLICT(cid) DO UPDATE SET name=CASE WHEN ?<>\'\' THEN ? ELSE cards.name END')
+    .bind(cid, name || '', '{}', now, name || '', name || '').run();
+}
+
+async function getCard(env, cid) {
+  const c = await env.DB.prepare('SELECT cid, name, data, updated, updated_by, synced FROM cards WHERE cid=?').bind(cid).first();
+  if (!c) return null;
+  const { results } = await env.DB.prepare('SELECT conn_id, callsign, start, end, minutes FROM atc WHERE cid=? ORDER BY start DESC LIMIT 2000').bind(cid).all();
+  let data = {}; try { data = JSON.parse(c.data || '{}'); } catch (e) {}
+  return { cid: c.cid, name: c.name, data, updated: c.updated, updated_by: c.updated_by, synced: c.synced,
+    atc: results.map(r => ({ id: String(r.conn_id), cs: r.callsign, start: r.start, end: r.end, min: r.minutes })) };
+}
+
+function brief(raw) {
+  try { const d = JSON.parse(raw || '{}'); const ev = d.ev || {}; return { done: Object.keys(ev).filter(k => ev[k] && ev[k].done) }; } catch (e) { return { done: [] }; }
+}
+
+// ---------- ATC hours from VATSIM statistics ----------
+async function syncAtc(env, cid, force) {
+  const c = await env.DB.prepare('SELECT synced FROM cards WHERE cid=?').bind(cid).first();
+  if (!c) return;
+  if (nowS() - (c.synced || 0) < (force ? 60 : SYNC_MIN_GAP)) return;
+  const prefixes = (env.ATC_PREFIXES || 'UZTT_,UZTR_').split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+  const since = env.ATC_SINCE || '2020-01-01';
+  const known = new Set((await env.DB.prepare('SELECT conn_id FROM atc WHERE cid=?').bind(cid).all()).results.map(r => String(r.conn_id)));
+  const add = [];
+  const headers = { Accept: 'application/json', 'User-Agent': 'vatrus-uztt-progress' };
+  if (env.VATSIM_API_KEY) headers['X-API-Key'] = env.VATSIM_API_KEY;
+  outer: for (let page = 0; page < 20; page++) {
+    const r = await fetch(STATS + cid + '/atc?limit=100&offset=' + page * 100, { headers });
+    if (r.status === 404) break;
+    if (!r.ok) throw err(502, 'stats', 'VATSIM statistics unavailable (' + r.status + ')');
+    const j = await r.json();
+    const items = j.items || j.data || [];
+    if (!items.length) break;
+    let sawKnown = false;
+    for (const it of items) {
+      const c2 = it.connection_id && typeof it.connection_id === 'object' ? it.connection_id : it;
+      const id = String(c2.id ?? it.id ?? '');
+      const cs = String(c2.callsign || it.callsign || '').toUpperCase();
+      const start = c2.start || it.start, end = c2.end || it.end;
+      if (!id || !start) continue;
+      if (start.slice(0, 10) < since) break outer;
+      if (known.has(id)) { sawKnown = true; continue; }
+      if (!end) continue; // still online: picked up next time
+      if (!prefixes.some(pr => cs.startsWith(pr))) continue;
+      const min = Math.max(0, Math.round((Date.parse(end) - Date.parse(start)) / 60000));
+      add.push(env.DB.prepare('INSERT OR IGNORE INTO atc (cid, conn_id, callsign, start, end, minutes) VALUES (?,?,?,?,?,?)').bind(cid, id, cs, start, end, min));
+    }
+    if (sawKnown || items.length < 100) break; // list is newest first: older pages are already stored
+  }
+  add.push(env.DB.prepare('UPDATE cards SET synced=? WHERE cid=?').bind(nowS(), cid));
+  await env.DB.batch(add);
+}
+
+// ---------- helpers ----------
+function isInstr(env, cid) { return (env.INSTRUCTOR_CIDS || '').split(',').map(s => s.trim()).includes(String(cid)); }
+function cidOf(v) { const s = String(v ?? '').trim(); if (!/^\d{6,8}$/.test(s)) throw err(400, 'cid', 'Bad CID'); return Number(s); }
+function redirectUri(env, url) { return env.REDIRECT_URI || (url.origin + '/auth/callback'); }
+function safeReturn(env, r) {
+  const allowed = (env.SITE_ORIGINS || 'https://jhenya5.github.io').split(',').map(s => s.trim());
+  try { const u = new URL(r); if (allowed.includes(u.origin)) return u.origin + u.pathname + u.search; } catch (e) {}
+  return allowed[0] + '/atc-training/progress/';
+}
+function corsHeaders(req, env) {
+  const o = req.headers.get('Origin') || '';
+  const allowed = (env.SITE_ORIGINS || 'https://jhenya5.github.io').split(',').map(s => s.trim());
+  if (!allowed.includes(o)) return {};
+  return { 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS', 'Access-Control-Allow-Headers': 'Authorization,Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+}
+async function body(req) { try { return await req.json(); } catch (e) { throw err(400, 'bad', 'JSON body required'); } }
+function json(o, status = 200, h = {}) { return new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...h } }); }
+function err(status, code, message) { const e = new Error(message); e.status = status; e.code = code; return e; }
+function nowS() { return Math.floor(Date.now() / 1000); }
+function rand(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
+async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join(''); }
