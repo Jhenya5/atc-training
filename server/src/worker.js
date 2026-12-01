@@ -108,7 +108,7 @@ async function devicePoll(env, b) {
   if (r.data.refresh_token) await vatrus(env, '/auth/logout', { method: 'POST', body: JSON.stringify({ refresh_token: r.data.refresh_token }) }).catch(() => {});
   const u = me.data || {};
   const cid = cidOf(u.login);
-  const name = ([u.name, u.lastname].filter(Boolean).join(' ') || ('CID ' + cid)).slice(0, 80);
+  const name = ([u.name || u.first_name || u.firstname, u.lastname || u.last_name].filter(Boolean).join(' ') || u.full_name || u.fullname || ('CID ' + cid)).slice(0, 80);
   const token = rand(32);
   await env.DB.prepare('INSERT INTO sessions (token_hash, cid, name, expires) VALUES (?,?,?,?)').bind(await sha(token), cid, name, nowS() + SESSION_DAYS * 86400).run();
   await env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(nowS()).run();
@@ -240,7 +240,7 @@ async function syncVatrus(env, cid) {
     const r = await vatrus(env, '/students/' + cid + '?actor=' + encodeURIComponent(actor), { headers: { 'X-Api-Key': env.VATRUS_API_KEY } });
     if (r.status === 200 && r.data) {
       const s = r.data;
-      d = { src: 'students', rating: s.atc_rating || '', last: s.last_atctr_activity || null, solo: s.solo || null,
+      d = { src: 'students', fullName: [s.name, s.lastname].filter(Boolean).join(' '), rating: s.atc_rating || '', last: s.last_atctr_activity || null, solo: s.solo || null,
         fir: s.fir && s.fir.code || '', airport: s.airport && s.airport.code || '',
         roster: (s.atc_roster || []).map(rosterItem),
         exams: (s.exams || []).map(e => ({ name: e.type && (typeof e.type.name === 'object' ? e.type.name : { ru: e.type.name }) || {}, kind: e.type && e.type.session_type || '',
@@ -254,6 +254,10 @@ async function syncVatrus(env, cid) {
     if (r.status === 200) d = { src: 'roster', roster: (Array.isArray(r.data) ? r.data : (r.data && r.data.items) || []).map(rosterItem) };
     else if (r.status !== 404) console.error('vatrus roster', cid, r.status, r.error);
   }
+  if (d && d.src === 'students' && d.fullName) {
+    await env.DB.prepare("UPDATE cards SET name=? WHERE cid=? AND (name='' OR name LIKE 'CID %')").bind(d.fullName.slice(0, 80), cid).run();
+  }
+  if (d) delete d.fullName;
   if (d) await env.DB.prepare('INSERT INTO vatrus (cid, data, fetched) VALUES (?,?,?) ON CONFLICT(cid) DO UPDATE SET data=excluded.data, fetched=excluded.fetched')
     .bind(cid, JSON.stringify(d), nowS()).run();
 }

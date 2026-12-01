@@ -653,7 +653,7 @@ var PNet = (function(){
   function save(st){ clearTimeout(timer); say(a().saving); var cid=cur.cid;
     timer=setTimeout(function(){ PNet.call('PUT','/api/students/'+cid,{data:st,name:st.name||undefined}).then(function(){ if(cur&&cur.cid===cid) say(a().saved); }).catch(fail); }, 700); }
   function openCard(card){ cur=card; main.textContent='';
-    var head=el('div','pg-head'); head.appendChild(el('h2','',(card.name||'—')+' · CID '+card.cid)); head.appendChild(el('span','pg-sp'));
+    var head=el('div','pg-head'), h2=el('h2','',(card.name||'—')+' · CID '+card.cid); head.appendChild(h2); head.appendChild(el('span','pg-sp'));
     head.appendChild(btn(a().back,'',showList));
     head.appendChild(btn(a().sync,'',function(){ say(a().load); PNet.call('POST','/api/students/'+card.cid+'/sync').then(function(j){ cur=j.card; app.atc(j.card.atc||[], j.card.vatrus||null); say(a().synced+': '+fmt(j.card.synced)); }).catch(fail); }));
     var lab=el('label','pg-btn',a().file), inp=el('input'); inp.type='file'; inp.accept='.json,application/json'; inp.hidden=true; lab.appendChild(inp); head.appendChild(lab);
@@ -662,7 +662,10 @@ var PNet = (function(){
         if(!d||typeof d!=='object'||!('ev' in d||'log' in d)){ say(a().bad); return; }
         confirmInline(a().askF, function(){ var vx=app.get().vx; app.set(d); app.get().vx=Object.assign({}, vx, app.get().vx); save(app.get()); }); }); };
     head.appendChild(btn(a().del,'',function(){ confirmInline(a().ask, function(){ PNet.call('DELETE','/api/students/'+card.cid).then(showList).catch(fail); }); }));
-    main.appendChild(head); msgEl=el('p','pg-msg'); main.appendChild(msgEl);
+    main.appendChild(head);
+    var nl=el('label','pg-add',a().name), ni=el('input'); ni.maxLength=80; ni.value=card.name||''; ni.setAttribute('aria-label',a().name); nl.appendChild(ni); main.appendChild(nl);
+    ni.onchange=function(){ var st=app.get(); st.name=ni.value.trim().slice(0,80); h2.textContent=(st.name||'—')+' · CID '+card.cid; save(st); };
+    msgEl=el('p','pg-msg'); main.appendChild(msgEl);
     var data=card.data||{}; if(!data.name) data.name=card.name;
     app=new ProgressApp({root:freshRoot(), state:data, atc:card.atc||[], vr:card.vatrus||null, mode:'instr', lang:lang, onChange:save}); }
   function setLang(l){ lang=l; document.documentElement.lang=l;
