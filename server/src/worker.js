@@ -45,7 +45,7 @@ async function route(req, env, ctx, url) {
     if (!instr) await ensureCard(env, s.cid, s.name);
     const q = url.searchParams.get('sync');
     if (q !== '0' && !instr) { try { await syncAtc(env, s.cid, q === 'force'); } catch (e) { console.error('sync', e.message); } }
-    return json({ cid: s.cid, name: s.name, role: instr ? 'instructor' : 'student', card: await getCard(env, s.cid) });
+    return json({ cid: s.cid, name: s.name, role: instr ? 'instructor' : 'student', card: await getCard(env, s.cid, instr) });
   }
   if (p.startsWith('/api/students')) {
     if (!isInstr(env, s.cid)) throw err(403, 'forbidden', 'Instructor only');
@@ -58,10 +58,10 @@ async function route(req, env, ctx, url) {
       const b = await body(req); const cid = cidOf(b.cid);
       await ensureCard(env, cid, String(b.name || '').slice(0, 80));
       try { await syncAtc(env, cid, true); } catch (e) { console.error('sync', e.message); }
-      return json({ card: await getCard(env, cid) }, 201);
+      return json({ card: await getCard(env, cid, true) }, 201);
     }
     const cid = cidOf(rest[0]);
-    if (rest.length === 1 && m === 'GET') { const c = await getCard(env, cid); if (!c) throw err(404, 'not_found', 'No card'); return json({ card: c }); }
+    if (rest.length === 1 && m === 'GET') { const c = await getCard(env, cid, true); if (!c) throw err(404, 'not_found', 'No card'); return json({ card: c }); }
     if (rest.length === 1 && m === 'PUT') {
       const b = await body(req); if (!b || typeof b.data !== 'object') throw err(400, 'bad', 'data required');
       const d = JSON.stringify(b.data); if (d.length > 200000) throw err(413, 'too_big', 'Card too large');
@@ -69,13 +69,13 @@ async function route(req, env, ctx, url) {
       const r = await env.DB.prepare('UPDATE cards SET data=?, name=COALESCE(?, name), updated=?, updated_by=? WHERE cid=?')
         .bind(d, b.name ? String(b.name).slice(0, 80) : null, now, s.cid, cid).run();
       if (!r.meta.changes) throw err(404, 'not_found', 'No card');
-      return json({ card: await getCard(env, cid) });
+      return json({ card: await getCard(env, cid, true) });
     }
     if (rest.length === 1 && m === 'DELETE') {
       await env.DB.batch([env.DB.prepare('DELETE FROM cards WHERE cid=?').bind(cid), env.DB.prepare('DELETE FROM atc WHERE cid=?').bind(cid)]);
       return json({ ok: true });
     }
-    if (rest.length === 2 && rest[1] === 'sync' && m === 'POST') { await syncAtc(env, cid, true); return json({ card: await getCard(env, cid) }); }
+    if (rest.length === 2 && rest[1] === 'sync' && m === 'POST') { await syncAtc(env, cid, true); return json({ card: await getCard(env, cid, true) }); }
   }
   throw err(404, 'not_found', 'Unknown route');
 }
@@ -166,12 +166,15 @@ async function ensureCard(env, cid, name) {
     .bind(cid, name || '', '{}', now, name || '', name || '').run();
 }
 
-async function getCard(env, cid) {
+async function getCard(env, cid, instr) {
   const c = await env.DB.prepare('SELECT cid, name, data, updated, updated_by, synced FROM cards WHERE cid=?').bind(cid).first();
   if (!c) return null;
   const { results } = await env.DB.prepare('SELECT conn_id, callsign, start, end, minutes FROM atc WHERE cid=? ORDER BY start DESC LIMIT 2000').bind(cid).all();
   let data = {}; try { data = JSON.parse(c.data || '{}'); } catch (e) {}
-  return { cid: c.cid, name: c.name, data, updated: c.updated, updated_by: c.updated_by, synced: c.synced,
+  let vr = null;
+  try { await ensureVatrusTable(env); const v = await env.DB.prepare('SELECT data, fetched FROM vatrus WHERE cid=?').bind(cid).first();
+    if (v) { vr = JSON.parse(v.data); vr.fetched = v.fetched; if (!instr) delete vr.comments; } } catch (e) {}
+  return { cid: c.cid, name: c.name, data, updated: c.updated, updated_by: c.updated_by, synced: c.synced, vatrus: vr,
     atc: results.map(r => ({ id: String(r.conn_id), cs: r.callsign, start: r.start, end: r.end, min: r.minutes })) };
 }
 
@@ -215,6 +218,44 @@ async function syncAtc(env, cid, force) {
   }
   add.push(env.DB.prepare('UPDATE cards SET synced=? WHERE cid=?').bind(nowS(), cid));
   await env.DB.batch(add);
+  try { await syncVatrus(env, cid); } catch (e) { console.error('vatrus', cid, e.message); }
+}
+
+// ---------- student data from the VATRUS API (external key, sector "students"; roster is public) ----------
+let vatrusTable = false;
+async function ensureVatrusTable(env) {
+  if (vatrusTable) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS vatrus (cid INTEGER PRIMARY KEY, data TEXT NOT NULL, fetched INTEGER NOT NULL)').run();
+  vatrusTable = true;
+}
+function rosterItem(x) {
+  return { positions: (x.positions || []).map(p => String(p && p.code || p || '')).filter(Boolean), solo: !!x.is_solo, guest: !!x.is_guest,
+    active: x.active !== false, from: x.active_from || null, to: x.active_to || null };
+}
+async function syncVatrus(env, cid) {
+  await ensureVatrusTable(env);
+  let d = null;
+  if (env.VATRUS_API_KEY) {
+    const actor = String(env.VATRUS_ACTOR || (env.INSTRUCTOR_CIDS || '').split(',')[0] || '').trim();
+    const r = await vatrus(env, '/students/' + cid + '?actor=' + encodeURIComponent(actor), { headers: { 'X-Api-Key': env.VATRUS_API_KEY } });
+    if (r.status === 200 && r.data) {
+      const s = r.data;
+      d = { src: 'students', rating: s.atc_rating || '', last: s.last_atctr_activity || null, solo: s.solo || null,
+        fir: s.fir && s.fir.code || '', airport: s.airport && s.airport.code || '',
+        roster: (s.atc_roster || []).map(rosterItem),
+        exams: (s.exams || []).map(e => ({ name: e.type && (typeof e.type.name === 'object' ? e.type.name : { ru: e.type.name }) || {}, kind: e.type && e.type.session_type || '',
+          created: e.create_date || null, closed: e.closed_date || null, status: e.pass_status || '', mark: e.mark || '' })),
+        comments: (s.comments || []).map(c => ({ date: c.comment_date || null, by: c.comment_by ? [c.comment_by.name, c.comment_by.lastname].filter(Boolean).join(' ') || String(c.comment_by.login || '') : '',
+          text: String(c.text || '').slice(0, 2000), alert: !!c.is_alert })) };
+    } else if (r.status !== 404) console.error('vatrus students', cid, r.status, r.error);
+  }
+  if (!d) { // not on the VATRUS student list (or no key): public roster only
+    const r = await vatrus(env, '/roster/' + cid);
+    if (r.status === 200) d = { src: 'roster', roster: (Array.isArray(r.data) ? r.data : (r.data && r.data.items) || []).map(rosterItem) };
+    else if (r.status !== 404) console.error('vatrus roster', cid, r.status, r.error);
+  }
+  if (d) await env.DB.prepare('INSERT INTO vatrus (cid, data, fetched) VALUES (?,?,?) ON CONFLICT(cid) DO UPDATE SET data=excluded.data, fetched=excluded.fetched')
+    .bind(cid, JSON.stringify(d), nowS()).run();
 }
 
 // ---------- helpers ----------

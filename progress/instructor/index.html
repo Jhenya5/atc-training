@@ -209,6 +209,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 a.pg-btn{text-decoration:none}
 [hidden]{display:none!important}
 .pg-code{display:grid;gap:2px}.pg-code b{font:600 26px var(--mono);letter-spacing:.08em}.pg-how{flex-basis:100%;margin:0}
+.pg-hint{font-size:12px;color:var(--accent);flex:none}.pg-vl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.pg-vl .pg-meta{font-size:13px}
 .pg-list td,.pg-list th{vertical-align:middle}.pg-list .num{text-align:right;font-variant-numeric:tabular-nums}.pg-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:24px 0 0}.pg-head h2{margin:0;font-size:22px}.pg-head .pg-sp{flex:1}.pg-add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 14px}.pg-add label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.pg-add input{font:15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;height:36px;box-sizing:border-box}</style>
 </head>
 <body>
@@ -330,7 +331,7 @@ var PL = {
   crit:'Критерии и навыки', critNote:'Отмечайте навыки, которые уже показаны на сессиях.',
   log:'Журнал сессий', date:'Дата', pos:'Позиция', kind:'Вид', dur:'Часы', res:'Итог', note:'Замечания', add:'Добавить', del:'Удалить', empty:'Записей пока нет. Добавьте первую сессию.',
   confirmDel:'Удалить запись?', yes:'Да', no:'Нет', total:'Всего',
-  stagesNoteR:'Отмечает инструктор.', critNoteR:'Отмечает инструктор по итогам сессий.', hoursNoteR:'Часы в сети подтягиваются из статистики VATSIM по позициям UZTT и UZTR. Вид сессии (под контролем, самостоятельно, закрепление, проверка) по умолчанию ставится по датам допусков; инструктор может его поправить. Тренажёр в часы не входит.', vats:'из VATSIM', manual:'вручную', emptyR:'Сессий пока нет. Часы появятся после работы на позициях UZTT или UZTR.'},
+  stagesNoteR:'Отмечает инструктор.', critNoteR:'Отмечает инструктор по итогам сессий.', hoursNoteR:'Часы в сети подтягиваются из статистики VATSIM по позициям UZTT и UZTR. Вид сессии (под контролем, самостоятельно, закрепление, проверка) по умолчанию ставится по датам допусков; инструктор может его поправить. Тренажёр в часы не входит.', vats:'из VATSIM', manual:'вручную', emptyR:'Сессий пока нет. Часы появятся после работы на позициях UZTT или UZTR.', vr:'Данные VATRUS', vrNote:'Рейтинг, допуски, лимиты соло и экзамены из базы VATRUS. Обновляются вместе с часами.', vRating:'Рейтинг в VATRUS', roster:'Допуски', solo:'соло', perm:'постоянный', guest:'гостевой', until:'до', since:'с', noRoster:'Допусков нет', soloLim:'Лимит соло', spent:'использовано', avail:'осталось', days:'дн.', exams:'Экзамены', noExams:'Экзаменов нет', comments:'Комментарии инструкторов', alert:'важно', vHint:'VATRUS', upd:'обновлено'},
  uz:{route:'Talaba yo‘li', next:'Keyingi qadam', allDone:'Dastur tugallangan', rating:'Reyting', none:'yo‘q', online:'Tarmoqdagi soatlar', sessions:'Jurnaldagi sessiyalar',
   stages:'Bosqichlar va tadbirlar', stagesNote:'Bajarilganini va sanasini belgilang. Ruxsatlar va birinchi solo sanalari muddatlarni hisoblash uchun kerak.',
   hours:'Soatlar va muddatlar', hoursNote:'Soatlar sessiyalar jurnali bo‘yicha hisoblanadi: tarmoqda nazorat ostida, mustaqil va tekshiruvlardagi ish. Trenajyor soatlarga kirmaydi. Jurnaldan oldin to‘plangan soatlarni «jurnalgacha» maydoniga yozing.',
@@ -338,7 +339,7 @@ var PL = {
   crit:'Mezonlar va ko‘nikmalar', critNote:'Sessiyalarda allaqachon ko‘rsatilgan ko‘nikmalarni belgilang.',
   log:'Sessiyalar jurnali', date:'Sana', pos:'Pozitsiya', kind:'Turi', dur:'Soat', res:'Natija', note:'Izohlar', add:'Qo‘shish', del:'O‘chirish', empty:'Hozircha yozuvlar yo‘q. Birinchi sessiyani qo‘shing.',
   confirmDel:'Yozuv o‘chirilsinmi?', yes:'Ha', no:'Yo‘q', total:'Jami',
-  stagesNoteR:'Instruktor belgilaydi.', critNoteR:'Instruktor sessiyalar natijasiga ko‘ra belgilaydi.', hoursNoteR:'Tarmoqdagi soatlar VATSIM statistikasidan UZTT va UZTR pozitsiyalari bo‘yicha olinadi. Sessiya turi (nazorat ostida, mustaqil, mustahkamlash, tekshiruv) sukut bo‘yicha ruxsatlar sanalariga qarab qo‘yiladi; instruktor uni tuzatishi mumkin. Trenajyor soatlarga kirmaydi.', vats:'VATSIM’dan', manual:'qo‘lda', emptyR:'Hozircha sessiyalar yo‘q. Soatlar UZTT yoki UZTR pozitsiyalarida ishlagandan keyin paydo bo‘ladi.'},
+  stagesNoteR:'Instruktor belgilaydi.', critNoteR:'Instruktor sessiyalar natijasiga ko‘ra belgilaydi.', hoursNoteR:'Tarmoqdagi soatlar VATSIM statistikasidan UZTT va UZTR pozitsiyalari bo‘yicha olinadi. Sessiya turi (nazorat ostida, mustaqil, mustahkamlash, tekshiruv) sukut bo‘yicha ruxsatlar sanalariga qarab qo‘yiladi; instruktor uni tuzatishi mumkin. Trenajyor soatlarga kirmaydi.', vats:'VATSIM’dan', manual:'qo‘lda', emptyR:'Hozircha sessiyalar yo‘q. Soatlar UZTT yoki UZTR pozitsiyalarida ishlagandan keyin paydo bo‘ladi.', vr:'VATRUS ma’lumotlari', vrNote:'VATRUS bazasidagi reyting, ruxsatlar, solo limitlari va imtihonlar. Soatlar bilan birga yangilanadi.', vRating:'VATRUS’dagi reyting', roster:'Ruxsatlar', solo:'solo', perm:'doimiy', guest:'mehmon', until:'gacha', since:'dan', noRoster:'Ruxsatlar yo‘q', soloLim:'Solo limiti', spent:'ishlatilgan', avail:'qolgan', days:'kun', exams:'Imtihonlar', noExams:'Imtihonlar yo‘q', comments:'Instruktorlar izohlari', alert:'muhim', vHint:'VATRUS', upd:'yangilangan'},
  en:{route:'Training path', next:'Next step', allDone:'Programme completed', rating:'Rating', none:'none', online:'Hours online', sessions:'Sessions logged',
   stages:'Stages and events', stagesNote:'Tick what is done and add the date. Endorsement and first-solo dates are used to work out the deadlines.',
   hours:'Hours and deadlines', hoursNote:'Hours are counted from the session log: supervised, solo and check work on the network. Simulator time does not count. Enter hours gained before the log in the «before the log» field.',
@@ -346,7 +347,7 @@ var PL = {
   crit:'Criteria and skills', critNote:'Tick the skills already shown in sessions.',
   log:'Session log', date:'Date', pos:'Position', kind:'Type', dur:'Hours', res:'Result', note:'Remarks', add:'Add', del:'Delete', empty:'No entries yet. Add the first session.',
   confirmDel:'Delete this entry?', yes:'Yes', no:'No', total:'Total',
-  stagesNoteR:'Marked by the instructor.', critNoteR:'Marked by the instructor after sessions.', hoursNoteR:'Hours online come from VATSIM statistics for UZTT and UZTR positions. The session type (supervised, solo, consolidation, check) is set from the endorsement dates by default; the instructor can correct it. Simulator time does not count.', vats:'from VATSIM', manual:'manual', emptyR:'No sessions yet. Hours appear after work on UZTT or UZTR positions.'}
+  stagesNoteR:'Marked by the instructor.', critNoteR:'Marked by the instructor after sessions.', hoursNoteR:'Hours online come from VATSIM statistics for UZTT and UZTR positions. The session type (supervised, solo, consolidation, check) is set from the endorsement dates by default; the instructor can correct it. Simulator time does not count.', vats:'from VATSIM', manual:'manual', emptyR:'No sessions yet. Hours appear after work on UZTT or UZTR positions.', vr:'VATRUS data', vrNote:'Rating, endorsements, solo limits and exams from the VATRUS database. Updated together with the hours.', vRating:'VATRUS rating', roster:'Endorsements', solo:'solo', perm:'permanent', guest:'guest', until:'until', since:'from', noRoster:'No endorsements', soloLim:'Solo limit', spent:'used', avail:'left', days:'days', exams:'Exams', noExams:'No exams', comments:'Instructor comments', alert:'important', vHint:'VATRUS', upd:'updated'}
 };
 
 function progEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -355,16 +356,16 @@ function progBlank(){ return {v:1, name:'', ev:{}, base:{}, crit:{}, log:[], vx:
 function progPos(cs){ var f = String(cs || '').toUpperCase().split('_').pop();
   return {DEL:'DG', GND:'DG', RMP:'DG', TWR:'TWR', APP:'APP', DEP:'APP', FIN:'APP', CTR:'CTR', FSS:'CTR'}[f] || null; }
 // default session type from endorsement dates
-function progKind(st, pos, d){ function on(k){ var e = st.ev[k]; return e && e.done && e.date && e.date <= d; }
+function progKind(st, pos, d, vd){ vd = vd || {}; function on(k){ var e = st.ev[k]; return (e && e.done && e.date && e.date <= d) || (vd[k] && vd[k] <= d); }
   if(pos === 'DG') return on('dg_end') ? 'solo' : 'sup';
   if(pos === 'TWR') return on('s2') ? 'cons' : on('twr_solo') ? 'solo' : 'sup';
   if(pos === 'APP') return on('s3') ? 'cons' : on('app_solo') ? 'solo' : 'sup';
   return on('c1') ? 'cons' : on('ctr_solo') ? 'solo' : 'sup'; }
 // imported VATSIM sessions [{id,cs,start,end,min}] -> log rows
-function progExt(st, atc){ var out = [];
+function progExt(st, atc, vd){ var out = [];
   (atc || []).forEach(function(a){ var pos = progPos(a.cs); if(!pos || !a.start) return;
     var d = String(a.start).slice(0, 10), x = st.vx[a.id] || {};
-    out.push({id:'v' + a.id, vid:String(a.id), src:'v', cs:a.cs, d:d, pos:pos, kind:x.kind || progKind(st, pos, d),
+    out.push({id:'v' + a.id, vid:String(a.id), src:'v', cs:a.cs, d:d, pos:pos, kind:x.kind || progKind(st, pos, d, vd),
       h:Math.round((a.min || 0) / 6) / 10, res:x.res || '', note:x.note || ''}); });
   return out; }
 function progClean(s){
@@ -413,9 +414,9 @@ function progSummary(st, ext){
 
 function ProgressApp(o){
   var self = this, st = progClean(o.state), lang = o.lang || 'ru', pending = null;
-  var mode = o.mode || 'local', atc = o.atc || null, RO = mode === 'student', ext = [];
+  var mode = o.mode || 'local', atc = o.atc || null, vr = o.vr || null, RO = mode === 'student', ext = [];
   var DIS = RO ? ' disabled' : '';
-  self.atc = function(a){ atc = a; render(); };
+  self.atc = function(a, v){ atc = a; if(v !== undefined) vr = v; render(); };
   self.get = function(){ return st; };
   self.set = function(s){ st = progClean(s); render(); };
   self.lang = function(l){ lang = l; render(); };
@@ -425,8 +426,19 @@ function ProgressApp(o){
   function opt(list, val){ return list.map(function(p){ return '<option value="' + p[0] + '"' + (p[0] === val ? ' selected' : '') + '>' + progEsc(tx(p[1])) + '</option>'; }).join(''); }
 
   function render(){
-    ext = atc ? progExt(st, atc) : []; var log = st.log.concat(ext);
+    var vd = {}; // endorsement dates from the VATRUS roster, used for the default session type
+    if(vr) (vr.roster || []).forEach(function(r){ if(!r.from) return; var f = String(r.from).slice(0, 10);
+      r.positions.forEach(function(c){ var p = progPos(c), k = r.solo ? {TWR:'twr_solo', APP:'app_solo', CTR:'ctr_solo'}[p] : (p === 'DG' ? 'dg_end' : null);
+        if(k && (!vd[k] || f < vd[k])) vd[k] = f; }); });
+    ext = atc ? progExt(st, atc, vd) : []; var log = st.log.concat(ext);
     var S = progSummary(st, ext), root = o.root, h = '';
+    var hint = {}; // event id -> text from VATRUS
+    if(vr){ (vr.roster || []).forEach(function(r){ if(!r.active) return;
+        r.positions.forEach(function(c){ var p = progPos(c), k = null;
+          if(r.solo) k = {TWR:'twr_solo', APP:'app_solo', CTR:'ctr_solo'}[p]; else if(p === 'DG') k = 'dg_end';
+          if(k && !hint[k]) hint[k] = T('vHint') + ': ' + c + (r.solo ? ' ' + T('solo') : '') + (r.from ? ' ' + T('since') + ' ' + progFmtDate(String(r.from).slice(0, 10)) : ''); }); });
+      var rk = {S1:'s1', S2:'s2', S3:'s3', C1:'c1', C3:'c1'}[String(vr.rating || '').toUpperCase()];
+      if(rk){ var order = ['s1','s2','s3','c1']; order.slice(0, order.indexOf(rk) + 1).forEach(function(k){ if(!hint[k]) hint[k] = T('vHint') + ': ' + T('rating').toLowerCase() + ' ' + String(vr.rating).toUpperCase(); }); } }
     var done = 0, totalEv = 0;
     // ---- route ----
     h += '<section class="pg-route" aria-label="' + T('route') + '"><div class="pg-track">';
@@ -436,18 +448,37 @@ function ProgressApp(o){
       h += '<a class="pg-stage ' + cls + '" href="#' + s.id + '"><span class="pg-st-t">' + progEsc(tx(s.t)) + '</span><span class="pg-bar"><i style="width:' + Math.round(d / n * 100) + '%"></i></span><span class="pg-st-n">' + d + ' / ' + n + '</span></a>';
     });
     h += '</div><div class="pg-figs">';
-    h += '<div><b>' + (S.rating || T('none')) + '</b><span>' + T('rating') + '</span></div>';
+    h += '<div><b>' + progEsc((vr && vr.rating) || S.rating || T('none')) + '</b><span>' + T((vr && vr.rating) ? 'vRating' : 'rating') + '</span></div>';
     h += '<div><b>' + progNum(S.online) + '</b><span>' + T('online') + '</span></div>';
     h += '<div><b>' + log.length + '</b><span>' + T('sessions') + '</span></div>';
     h += '<div class="pg-next"><span>' + T('next') + '</span><b>' + (S.next ? progEsc(tx(S.next[2])) : T('allDone')) + '</b></div>';
     h += '</div></section>';
+    // ---- VATRUS ----
+    if(vr){ var fd = function(x){ return x ? progFmtDate(String(x).slice(0, 10)) : ''; };
+      h += '<section class="pg-sec"><h2>' + T('vr') + '</h2><p class="pg-note">' + T('vrNote') + (vr.fetched ? ' ' + T('upd') + ' ' + progFmtDate(new Date(vr.fetched * 1000).toISOString().slice(0, 10)) + '.' : '') + '</p><div class="pg-hours">';
+      h += '<div class="pg-card"><h3>' + T('roster') + '</h3>';
+      var ros = (vr.roster || []).filter(function(r){ return r.active; });
+      if(!ros.length) h += '<p class="pg-meta">' + T('noRoster') + '</p>';
+      else { h += '<ul class="pg-vl">'; ros.forEach(function(r){ h += '<li><b>' + progEsc(r.positions.join(', ')) + '</b> <span class="pg-meta">' + T(r.solo ? 'solo' : r.guest ? 'guest' : 'perm') + (r.from ? ', ' + T('since') + ' ' + fd(r.from) : '') + (r.to ? ' ' + T('until') + ' ' + fd(r.to) : '') + '</span></li>'; }); h += '</ul>'; }
+      if(vr.solo){ h += '<p class="pg-meta" style="margin-top:10px">' + T('soloLim') + ':</p><ul class="pg-vl">';
+        Object.keys(vr.solo).forEach(function(k){ var x = vr.solo[k] || {}; h += '<li>' + progEsc(k.replace('_', '/')) + ': <span class="pg-meta">' + T('spent') + ' ' + progEsc(x.spent) + ', ' + T('avail') + ' ' + progEsc(x.available) + ' ' + T('days') + '</span></li>'; }); h += '</ul>'; }
+      h += '</div>';
+      if(vr.src === 'students'){ h += '<div class="pg-card"><h3>' + T('exams') + '</h3>';
+        if(!(vr.exams || []).length) h += '<p class="pg-meta">' + T('noExams') + '</p>';
+        else { h += '<ul class="pg-vl">'; vr.exams.slice().sort(function(a, b){ return String(b.closed || b.created) < String(a.closed || a.created) ? -1 : 1; }).forEach(function(e){
+          var ok = /PASS/i.test(e.status), bad = /FAIL|NOT/i.test(e.status);
+          h += '<li><b>' + progEsc(tx(e.name || {}) || e.kind) + '</b> <span class="pg-meta">' + fd(e.closed || e.created) + '</span> <span class="' + (ok ? 'res-ok' : bad ? 'res-no' : 'pg-meta') + '">' + progEsc(e.status) + (e.mark ? ' · ' + progEsc(e.mark) : '') + '</span></li>'; }); h += '</ul>'; }
+        h += '</div>';
+        if(vr.comments && vr.comments.length){ h += '<div class="pg-card"><h3>' + T('comments') + '</h3><ul class="pg-vl">';
+          vr.comments.slice(-20).reverse().forEach(function(c){ h += '<li><span class="pg-meta">' + fd(c.date) + (c.by ? ' · ' + progEsc(c.by) : '') + (c.alert ? ' · <b class="res-no">' + T('alert') + '</b>' : '') + '</span><br>' + progEsc(c.text) + '</li>'; }); h += '</ul></div>'; } }
+      h += '</div></section>'; }
     // ---- stages ----
     h += '<section class="pg-sec"><h2>' + T('stages') + '</h2><p class="pg-note">' + T(RO ? 'stagesNoteR' : 'stagesNote') + '</p><div class="pg-stages">';
     PD.stages.forEach(function(s){
       h += '<div class="pg-card' + (S.cur === s.id ? ' is-cur' : '') + '" id="' + s.id + '"><h3>' + progEsc(tx(s.t)) + '</h3><ul class="pg-ev">';
       s.ev.forEach(function(e){ var v = st.ev[e[0]] || {};
         h += '<li><label><input type="checkbox" data-ev="' + e[0] + '"' + (v.done ? ' checked' : '') + DIS + '><span>' + progEsc(tx(e[1])) + '</span></label>' +
-             (v.done ? (RO ? (v.date ? '<span class="pg-meta">' + progFmtDate(v.date) + '</span>' : '') : '<input type="date" data-evd="' + e[0] + '" value="' + progEsc(v.date || '') + '" aria-label="' + T('date') + '">') : '') + '</li>'; });
+             (hint[e[0]] && !v.done ? '<span class="pg-hint">' + progEsc(hint[e[0]]) + '</span>' : '') + (v.done ? (RO ? (v.date ? '<span class="pg-meta">' + progFmtDate(v.date) + '</span>' : '') : '<input type="date" data-evd="' + e[0] + '" value="' + progEsc(v.date || '') + '" aria-label="' + T('date') + '">') : '') + '</li>'; });
       h += '</ul></div>';
     });
     h += '</div></section>';
@@ -624,7 +655,7 @@ var PNet = (function(){
   function openCard(card){ cur=card; main.textContent='';
     var head=el('div','pg-head'); head.appendChild(el('h2','',(card.name||'—')+' · CID '+card.cid)); head.appendChild(el('span','pg-sp'));
     head.appendChild(btn(a().back,'',showList));
-    head.appendChild(btn(a().sync,'',function(){ say(a().load); PNet.call('POST','/api/students/'+card.cid+'/sync').then(function(j){ cur=j.card; app.atc(j.card.atc||[]); say(a().synced+': '+fmt(j.card.synced)); }).catch(fail); }));
+    head.appendChild(btn(a().sync,'',function(){ say(a().load); PNet.call('POST','/api/students/'+card.cid+'/sync').then(function(j){ cur=j.card; app.atc(j.card.atc||[], j.card.vatrus||null); say(a().synced+': '+fmt(j.card.synced)); }).catch(fail); }));
     var lab=el('label','pg-btn',a().file), inp=el('input'); inp.type='file'; inp.accept='.json,application/json'; inp.hidden=true; lab.appendChild(inp); head.appendChild(lab);
     inp.onchange=function(e){ var f=e.target.files[0]; e.target.value=''; if(!f) return;
       f.text().then(function(txt){ var o; try{ o=JSON.parse(txt); }catch(x){ say(a().bad); return; } var d=o&&o.data?o.data:o;
@@ -633,7 +664,7 @@ var PNet = (function(){
     head.appendChild(btn(a().del,'',function(){ confirmInline(a().ask, function(){ PNet.call('DELETE','/api/students/'+card.cid).then(showList).catch(fail); }); }));
     main.appendChild(head); msgEl=el('p','pg-msg'); main.appendChild(msgEl);
     var data=card.data||{}; if(!data.name) data.name=card.name;
-    app=new ProgressApp({root:freshRoot(), state:data, atc:card.atc||[], mode:'instr', lang:lang, onChange:save}); }
+    app=new ProgressApp({root:freshRoot(), state:data, atc:card.atc||[], vr:card.vatrus||null, mode:'instr', lang:lang, onChange:save}); }
   function setLang(l){ lang=l; document.documentElement.lang=l;
     document.querySelectorAll('[data-ru]').forEach(function(x){ x.textContent=x.getAttribute('data-'+l); });
     document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.set===l)); });

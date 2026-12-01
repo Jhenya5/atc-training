@@ -27,3 +27,8 @@ CREATE TABLE IF NOT EXISTS oauth_state (
   ret TEXT NOT NULL,
   expires INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS vatrus (  -- last copy of the student's data from the VATRUS API (also created by the worker itself)
+  cid INTEGER PRIMARY KEY,
+  data TEXT NOT NULL,
+  fetched INTEGER NOT NULL
+);
