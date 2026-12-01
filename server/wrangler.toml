@@ -5,7 +5,7 @@ compatibility_date = "2025-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "vatrus-uztt-progress"
-database_id = "PASTE-ID-FROM-wrangler-d1-create"
+database_id = "524d8b1d-c4c7-4853-b899-dbb80075bf9b"
 
 [triggers]
 crons = ["17 3 * * *"]   # daily import of ATC hours for all cards (03:17 UTC)
