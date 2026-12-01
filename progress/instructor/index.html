@@ -208,6 +208,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .pg-auth .pg-sp{flex:1}
 a.pg-btn{text-decoration:none}
 [hidden]{display:none!important}
+.pg-code{display:grid;gap:2px}.pg-code b{font:600 26px var(--mono);letter-spacing:.08em}.pg-how{flex-basis:100%;margin:0}
 .pg-list td,.pg-list th{vertical-align:middle}.pg-list .num{text-align:right;font-variant-numeric:tabular-nums}.pg-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:24px 0 0}.pg-head h2{margin:0;font-size:22px}.pg-head .pg-sp{flex:1}.pg-add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 14px}.pg-add label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.pg-add input{font:15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;height:36px;box-sizing:border-box}</style>
 </head>
 <body>
@@ -543,7 +544,30 @@ var PNet = (function(){
   return {
     on: !!API,
     has: function(){ return !!token(); },
-    login: function(){ location.href = API + '/auth/login?return=' + encodeURIComponent(location.origin + location.pathname); },
+    // sign-in through the VATRUS site (VATSIM account): show a code, the user enters it there, we poll for the result
+    login: function(box, lang, done){
+      var L = {ru:{code:'Ваш код входа',open:'Открыть страницу входа VATRUS',how:'Войдите там через VATSIM и введите этот код. Эта страница дождётся подтверждения сама.',wait:'Ждём подтверждения…',cancel:'Отмена',exp:'Время входа истекло. Начните снова.',fail:'Вход не удался: ',start:'Получаем код…'},
+               uz:{code:'Kirish kodingiz',open:'VATRUS kirish sahifasini ochish',how:'U yerda VATSIM orqali kiring va shu kodni kiriting. Bu sahifa tasdiqni o‘zi kutadi.',wait:'Tasdiq kutilmoqda…',cancel:'Bekor qilish',exp:'Kirish vaqti tugadi. Qaytadan boshlang.',fail:'Kirish amalga oshmadi: ',start:'Kod olinmoqda…'},
+               en:{code:'Your sign-in code',open:'Open the VATRUS sign-in page',how:'Sign in there with VATSIM and enter this code. This page waits for the confirmation by itself.',wait:'Waiting for confirmation…',cancel:'Cancel',exp:'The sign-in has expired. Start again.',fail:'Sign-in failed: ',start:'Getting a code…'}}[lang] || {};
+      var stop = false, t = null;
+      function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+      function end(msg){ stop = true; clearTimeout(t); done(null, msg); }
+      box.textContent = ''; box.appendChild(el('span', 'pg-msg', L.start));
+      call('POST', '/auth/device/start').then(function(d){
+        if(stop) return;
+        box.textContent = '';
+        var c = el('div', 'pg-code'); c.appendChild(el('span', 'pg-msg', L.code)); c.appendChild(el('b', '', d.user_code)); box.appendChild(c);
+        var a = el('a', 'pg-btn pg-primary', L.open); a.href = /^https:\/\//.test(d.url) ? d.url : '#'; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
+        var x = el('button', 'pg-btn', L.cancel); x.type = 'button'; x.onclick = function(){ end(''); }; box.appendChild(x);
+        box.appendChild(el('p', 'pg-msg pg-how', L.how)); var w = el('span', 'pg-msg', L.wait); box.appendChild(w);
+        var until = Date.now() + d.expires_in * 1000;
+        (function tick(){ if(stop) return; if(Date.now() > until){ end(L.exp); return; }
+          t = setTimeout(function(){ call('POST', '/auth/device/poll', {sid: d.sid}).then(function(r){
+              if(stop) return; if(r.status === 'ok'){ stop = true; try{ localStorage.setItem(TK, r.token); }catch(e){} done(r.token); } else tick(); })
+            .catch(function(e){ if(stop) return; if(e.status === 410 || e.status === 403) end(e.status === 410 ? L.exp : L.fail + e.message); else tick(); }); }, d.interval * 1000); })();
+      }).catch(function(e){ end(L.fail + e.message); });
+      return function(){ stop = true; clearTimeout(t); };
+    },
     logout: function(){ var p = token() ? call('POST', '/auth/logout').catch(function(){}) : Promise.resolve(); return p.then(function(){ try{ localStorage.removeItem(TK); }catch(e){} }); },
     forget: function(){ try{ localStorage.removeItem(TK); }catch(e){} },
     call: call
@@ -556,13 +580,13 @@ var PNet = (function(){
   var lang='ru';
   try{ var s=localStorage.getItem('prog-lang')||localStorage.getItem('s1-lang'); if(s==='ru'||s==='uz'||s==='en') lang=s; }catch(e){}
   var A={
-   ru:{in:'Войти через VATSIM',out:'Выйти',hint:'Войдите через VATSIM. Страница открыта только инструкторам из списка на сервере.',noapi:'Сервер карточек ещё не подключён: адрес не задан в progress/config.js.',deny:'Этот CID не в списке инструкторов.',fail:'Сервер недоступен.',load:'Загрузка…',
+   ru:{in:'Войти (VATSIM / VATRUS)',out:'Выйти',hint:'Вход через сайт VATRUS с аккаунтом VATSIM. Страница открыта только инструкторам из списка на сервере.',noapi:'Сервер карточек ещё не подключён: адрес не задан в progress/config.js.',deny:'Этот CID не в списке инструкторов.',fail:'Сервер недоступен.',load:'Загрузка…',
        list:'Студенты',name:'Имя',cid:'CID',stage:'Отмечено мероприятий',synced:'Часы из VATSIM',never:'не загружались',open:'Открыть',add:'Добавить студента',addB:'Добавить',empty:'Карточек пока нет. Студент появится здесь после первого входа, или добавьте его по CID.',
        back:'К списку',sync:'Обновить часы',file:'Загрузить файл студента',del:'Удалить карточку',ask:'Удалить карточку и импортированные часы?',askF:'Заменить карточку данными из файла?',yes:'Да',no:'Нет',saving:'Сохранение…',saved:'Сохранено',bad:'Это не файл прогресса.',badcid:'CID — 6–8 цифр.'},
-   uz:{in:'VATSIM orqali kirish',out:'Chiqish',hint:'VATSIM orqali kiring. Sahifa faqat serverdagi ro‘yxatdagi instruktorlar uchun ochiq.',noapi:'Kartalar serveri hali ulanmagan: manzil progress/config.js da berilmagan.',deny:'Bu CID instruktorlar ro‘yxatida yo‘q.',fail:'Server ishlamayapti.',load:'Yuklanmoqda…',
+   uz:{in:'Kirish (VATSIM / VATRUS)',out:'Chiqish',hint:'VATRUS sayti orqali VATSIM akkaunti bilan kiring. Sahifa faqat serverdagi ro‘yxatdagi instruktorlar uchun ochiq.',noapi:'Kartalar serveri hali ulanmagan: manzil progress/config.js da berilmagan.',deny:'Bu CID instruktorlar ro‘yxatida yo‘q.',fail:'Server ishlamayapti.',load:'Yuklanmoqda…',
        list:'Talabalar',name:'Ism',cid:'CID',stage:'Belgilangan tadbirlar',synced:'VATSIM soatlari',never:'yuklanmagan',open:'Ochish',add:'Talaba qo‘shish',addB:'Qo‘shish',empty:'Hozircha kartalar yo‘q. Talaba birinchi kirishdan keyin shu yerda paydo bo‘ladi yoki uni CID bo‘yicha qo‘shing.',
        back:'Ro‘yxatga',sync:'Soatlarni yangilash',file:'Talaba faylini yuklash',del:'Kartani o‘chirish',ask:'Karta va import qilingan soatlar o‘chirilsinmi?',askF:'Karta fayldagi ma’lumotlar bilan almashtirilsinmi?',yes:'Ha',no:'Yo‘q',saving:'Saqlanmoqda…',saved:'Saqlandi',bad:'Bu taraqqiyot fayli emas.',badcid:'CID — 6–8 raqam.'},
-   en:{in:'Sign in with VATSIM',out:'Sign out',hint:'Sign in with VATSIM. Only instructors listed on the server can open this page.',noapi:'The card server is not connected yet: no address in progress/config.js.',deny:'This CID is not on the instructor list.',fail:'The server is unavailable.',load:'Loading…',
+   en:{in:'Sign in (VATSIM / VATRUS)',out:'Sign out',hint:'Sign in through the VATRUS site with your VATSIM account. Only instructors listed on the server can open this page.',noapi:'The card server is not connected yet: no address in progress/config.js.',deny:'This CID is not on the instructor list.',fail:'The server is unavailable.',load:'Loading…',
        list:'Students',name:'Name',cid:'CID',stage:'Events marked',synced:'VATSIM hours',never:'not loaded yet',open:'Open',add:'Add a student',addB:'Add',empty:'No cards yet. A student appears here after the first sign-in, or add one by CID.',
        back:'Back to list',sync:'Refresh hours',file:'Load student file',del:'Delete card',ask:'Delete the card and the imported hours?',askF:'Replace the card with the data from the file?',yes:'Yes',no:'No',saving:'Saving…',saved:'Saved',bad:'This is not a progress file.',badcid:'A CID has 6 to 8 digits.'}};
   var bar=document.getElementById('pg-auth'), main=document.getElementById('pg-main'), me=null, cur=null, app=null, timer=null, msgEl=null;
@@ -575,7 +599,7 @@ var PNet = (function(){
   function confirmInline(text, ok){ say(text+' '); msgEl.appendChild(btn(a().yes,'pg-danger',ok)); msgEl.appendChild(document.createTextNode(' ')); msgEl.appendChild(btn(a().no,'',function(){ say(''); })); }
   function drawBar(note){ bar.textContent='';
     if(!PNet.on){ bar.appendChild(el('span','pg-msg',a().noapi)); return; }
-    if(!me){ bar.appendChild(btn(a().in,'pg-primary',PNet.login)); bar.appendChild(el('span','pg-msg',note||a().hint)); return; }
+    if(!me){ bar.appendChild(btn(a().in,'pg-primary',function(){ PNet.login(bar, lang, function(tok, m){ if(tok){ drawBar(a().load); start(); } else drawBar(m); }); })); bar.appendChild(el('span','pg-msg',note||a().hint)); return; }
     bar.appendChild(el('span','pg-who',me.name+' · CID '+me.cid)); bar.appendChild(el('span','pg-msg',note||'')); bar.appendChild(el('span','pg-sp'));
     bar.appendChild(btn(a().out,'',function(){ PNet.logout().then(function(){ location.reload(); }); })); }
   function fail(e){ if(e.status===401){ PNet.forget(); me=null; drawBar(); main.textContent=''; freshRoot(); } else say(a().fail+' ('+e.message+')'); }
@@ -616,8 +640,8 @@ var PNet = (function(){
     drawBar(); if(me&&me.role==='instructor'){ if(cur) openCard(Object.assign({}, cur, {data:app.get()})); else showList(); } }
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ try{ localStorage.setItem('prog-lang', b.dataset.set); }catch(e){} setLang(b.dataset.set); }); });
   setLang(lang);
-  if(PNet.on && PNet.has()){ drawBar(a().load);
-    PNet.call('GET','/api/me?sync=0').then(function(j){ me=j; if(j.role!=='instructor'){ drawBar(a().deny); return; } drawBar(); showList(); })
+  function start(){ PNet.call('GET','/api/me?sync=0').then(function(j){ me=j; if(j.role!=='instructor'){ drawBar(a().deny); return; } drawBar(); showList(); })
       .catch(function(e){ if(e.status===401) PNet.forget(); me=null; drawBar(e.status===401?'':a().fail); }); }
+  if(PNet.on && PNet.has()){ drawBar(a().load); start(); }
 })();
 </script>

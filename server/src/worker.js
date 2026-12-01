@@ -2,6 +2,7 @@
 // Runs on Cloudflare Workers with a D1 database (binding DB). Settings: see wrangler.toml and README.md.
 
 const AUTH = (env) => env.VATSIM_AUTH_URL || 'https://auth.vatsim.net';
+const VATRUS = (env) => (env.VATRUS_API || 'https://backend.new.vatrus.info/vatrus_api/v1').replace(/\/+$/, '');
 const STATS = 'https://api.vatsim.net/v2/members/';
 const SESSION_DAYS = 30;
 const SYNC_MIN_GAP = 15 * 60; // seconds between syncs of one member
@@ -32,6 +33,8 @@ async function route(req, env, ctx, url) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   const m = req.method;
   if (p === '/' ) return json({ ok: true, service: 'vatrus-uztt-progress' });
+  if (p === '/auth/device/start' && m === 'POST') return deviceStart(env);
+  if (p === '/auth/device/poll' && m === 'POST') return devicePoll(env, await body(req));
   if (p === '/auth/login' && m === 'GET') return login(env, url);
   if (p === '/auth/callback' && m === 'GET') return callback(env, url);
   if (p === '/auth/logout' && m === 'POST') { const s = await session(req, env); await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.th).run(); return json({ ok: true }); }
@@ -77,7 +80,42 @@ async function route(req, env, ctx, url) {
   throw err(404, 'not_found', 'Unknown route');
 }
 
-// ---------- VATSIM Connect ----------
+// ---------- login through the VATRUS API device flow (VATRUS's own VATSIM Connect client) ----------
+// The student opens the VATRUS sign-in page, signs in with VATSIM and types the code shown on our page.
+// We get a VATRUS token once, read the CID from /users/me, revoke the VATRUS token and issue our own session.
+async function vatrus(env, path, init) {
+  const r = await fetch(VATRUS(env) + path, { ...init, headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(init && init.headers || {}) } });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, data: j.data, error: j.error };
+}
+async function deviceStart(env) {
+  const r = await vatrus(env, '/auth/vatsim-device/init', { method: 'POST', body: JSON.stringify({ client: 'uztt-progress', version: '1' }) });
+  if (r.status !== 200 || !r.data || !r.data.session_id) throw err(502, 'vatrus', r.error || 'VATRUS sign-in is unavailable');
+  const sid = rand(24), ttl = Math.min(900, r.data.expires_in || 600);
+  await env.DB.prepare('INSERT INTO oauth_state (state, ret, expires) VALUES (?,?,?)').bind('d:' + sid, r.data.session_id, nowS() + ttl).run();
+  return json({ sid, user_code: r.data.user_code, url: r.data.url, interval: Math.max(3, r.data.interval || 2), expires_in: ttl });
+}
+async function devicePoll(env, b) {
+  const sid = String(b && b.sid || '');
+  if (!/^[0-9a-f]{48}$/.test(sid)) throw err(400, 'bad', 'sid required');
+  const row = await env.DB.prepare('SELECT ret, expires FROM oauth_state WHERE state=?').bind('d:' + sid).first();
+  if (!row || row.expires < nowS()) throw err(410, 'expired', 'Sign-in expired, start again');
+  const r = await vatrus(env, '/auth/vatsim-device/poll', { method: 'POST', body: JSON.stringify({ session_id: row.ret }) });
+  if (r.status === 202) return json({ status: 'pending' });
+  await env.DB.prepare('DELETE FROM oauth_state WHERE state=? OR expires<?').bind('d:' + sid, nowS()).run();
+  if (r.status !== 200 || !r.data || !r.data.access_token) throw err(r.status === 403 ? 403 : 410, 'denied', r.error || 'Sign-in failed, start again');
+  const me = await vatrus(env, '/users/me', { headers: { Authorization: 'Bearer ' + r.data.access_token } });
+  if (r.data.refresh_token) await vatrus(env, '/auth/logout', { method: 'POST', body: JSON.stringify({ refresh_token: r.data.refresh_token }) }).catch(() => {});
+  const u = me.data || {};
+  const cid = cidOf(u.login);
+  const name = ([u.name, u.lastname].filter(Boolean).join(' ') || ('CID ' + cid)).slice(0, 80);
+  const token = rand(32);
+  await env.DB.prepare('INSERT INTO sessions (token_hash, cid, name, expires) VALUES (?,?,?,?)').bind(await sha(token), cid, name, nowS() + SESSION_DAYS * 86400).run();
+  await env.DB.prepare('DELETE FROM sessions WHERE expires<?').bind(nowS()).run();
+  return json({ status: 'ok', token });
+}
+
+// ---------- VATSIM Connect with an own OAuth client (alternative; needs VATSIM_CLIENT_ID/SECRET) ----------
 async function login(env, url) {
   const ret = safeReturn(env, url.searchParams.get('return'));
   const state = rand(24);

@@ -12,6 +12,22 @@
 
 Код рассчитан на Cloudflare Workers + D1 (бесплатного тарифа хватает). На другой хостинг его можно перенести: это обычный HTTP-сервер с базой SQLite.
 
+## Вход
+
+По умолчанию вход идёт через сайт VATRUS. Используется API VATRUS (device flow) и VATSIM-клиент VATRUS, свой клиент на auth.vatsim.net не нужен.
+
+Как это выглядит для студента:
+1. Страница показывает код.
+2. Студент открывает страницу входа VATRUS и входит своим аккаунтом VATSIM.
+3. Там он вводит код.
+4. Страница прогресса получает подтверждение сама.
+
+Сервер берёт CID из `GET /users/me` VATRUS. Токен VATRUS сразу отзывается и нигде не хранится.
+
+Адрес API задаётся переменной `VATRUS_API`. Если её нет, используется `https://backend.new.vatrus.info/vatrus_api/v1` (сейчас это стенд разработки). Когда появится боевой адрес, достаточно сменить переменную.
+
+Вход через собственный VATSIM-клиент (`/auth/login`, `VATSIM_CLIENT_ID`/`VATSIM_CLIENT_SECRET`) оставлен как запасной вариант. Он работает, только если адрес сервера на домене основного сайта организации.
+
 ## Установка через панель Cloudflare (без командной строки)
 
 Адрес сервера в примерах — `uztt-progress.vatrus.info` (зона vatrus.info уже в Cloudflare). Имя можно выбрать другое, если на него в DNS нет записи.
@@ -26,8 +42,8 @@
    - `INSTRUCTOR_CIDS` = CID инструкторов через запятую
 5. **Ежедневное обновление часов.** Settings → Trigger Events → Add → Cron Triggers: `17 3 * * *`.
 6. **Адрес.** Вкладка Domains (или Settings → Domains & Routes) → Add → Custom Domain: `uztt-progress.vatrus.info`. Проверка: https://uztt-progress.vatrus.info/ отвечает `{"ok":true,...}`.
-7. **Клиент VATSIM.** auth.vatsim.net → организация VATRUS → OAuth-клиенты → новый клиент: Redirect URL `https://uztt-progress.vatrus.info/auth/callback`, scopes `full_name` и `vatsim_details`.
-8. **Ключи.** Settings → Variables and Secrets → Add, тип **Secret**: `VATSIM_CLIENT_ID` и `VATSIM_CLIENT_SECRET` из шага 7.
+7. **Клиент VATSIM (только для запасного варианта входа).** auth.vatsim.net → организация VATRUS → OAuth-клиенты → новый клиент: Redirect URL `https://uztt-progress.vatrus.info/auth/callback`, scopes `full_name` и `vatsim_details`.
+8. **Ключи (только для запасного варианта).** Settings → Variables and Secrets → Add, тип **Secret**: `VATSIM_CLIENT_ID` и `VATSIM_CLIENT_SECRET` из шага 7.
 9. **Включение на сайте.** В `progress/config.js`: `window.PROG_API = 'https://uztt-progress.vatrus.info';`
 
 Для пробы на песочнице VATSIM добавьте переменную `VATSIM_AUTH_URL` = `https://auth-dev.vatsim.net` и клиент из песочницы; для боевого режима переменную удалите.

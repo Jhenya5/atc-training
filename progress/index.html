@@ -208,6 +208,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .pg-auth .pg-sp{flex:1}
 a.pg-btn{text-decoration:none}
 [hidden]{display:none!important}
+.pg-code{display:grid;gap:2px}.pg-code b{font:600 26px var(--mono);letter-spacing:.08em}.pg-how{flex-basis:100%;margin:0}
 </style>
 </head>
 <body>
@@ -552,7 +553,30 @@ var PNet = (function(){
   return {
     on: !!API,
     has: function(){ return !!token(); },
-    login: function(){ location.href = API + '/auth/login?return=' + encodeURIComponent(location.origin + location.pathname); },
+    // sign-in through the VATRUS site (VATSIM account): show a code, the user enters it there, we poll for the result
+    login: function(box, lang, done){
+      var L = {ru:{code:'Ваш код входа',open:'Открыть страницу входа VATRUS',how:'Войдите там через VATSIM и введите этот код. Эта страница дождётся подтверждения сама.',wait:'Ждём подтверждения…',cancel:'Отмена',exp:'Время входа истекло. Начните снова.',fail:'Вход не удался: ',start:'Получаем код…'},
+               uz:{code:'Kirish kodingiz',open:'VATRUS kirish sahifasini ochish',how:'U yerda VATSIM orqali kiring va shu kodni kiriting. Bu sahifa tasdiqni o‘zi kutadi.',wait:'Tasdiq kutilmoqda…',cancel:'Bekor qilish',exp:'Kirish vaqti tugadi. Qaytadan boshlang.',fail:'Kirish amalga oshmadi: ',start:'Kod olinmoqda…'},
+               en:{code:'Your sign-in code',open:'Open the VATRUS sign-in page',how:'Sign in there with VATSIM and enter this code. This page waits for the confirmation by itself.',wait:'Waiting for confirmation…',cancel:'Cancel',exp:'The sign-in has expired. Start again.',fail:'Sign-in failed: ',start:'Getting a code…'}}[lang] || {};
+      var stop = false, t = null;
+      function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+      function end(msg){ stop = true; clearTimeout(t); done(null, msg); }
+      box.textContent = ''; box.appendChild(el('span', 'pg-msg', L.start));
+      call('POST', '/auth/device/start').then(function(d){
+        if(stop) return;
+        box.textContent = '';
+        var c = el('div', 'pg-code'); c.appendChild(el('span', 'pg-msg', L.code)); c.appendChild(el('b', '', d.user_code)); box.appendChild(c);
+        var a = el('a', 'pg-btn pg-primary', L.open); a.href = /^https:\/\//.test(d.url) ? d.url : '#'; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a);
+        var x = el('button', 'pg-btn', L.cancel); x.type = 'button'; x.onclick = function(){ end(''); }; box.appendChild(x);
+        box.appendChild(el('p', 'pg-msg pg-how', L.how)); var w = el('span', 'pg-msg', L.wait); box.appendChild(w);
+        var until = Date.now() + d.expires_in * 1000;
+        (function tick(){ if(stop) return; if(Date.now() > until){ end(L.exp); return; }
+          t = setTimeout(function(){ call('POST', '/auth/device/poll', {sid: d.sid}).then(function(r){
+              if(stop) return; if(r.status === 'ok'){ stop = true; try{ localStorage.setItem(TK, r.token); }catch(e){} done(r.token); } else tick(); })
+            .catch(function(e){ if(stop) return; if(e.status === 410 || e.status === 403) end(e.status === 410 ? L.exp : L.fail + e.message); else tick(); }); }, d.interval * 1000); })();
+      }).catch(function(e){ end(L.fail + e.message); });
+      return function(){ stop = true; clearTimeout(t); };
+    },
     logout: function(){ var p = token() ? call('POST', '/auth/logout').catch(function(){}) : Promise.resolve(); return p.then(function(){ try{ localStorage.removeItem(TK); }catch(e){} }); },
     forget: function(){ try{ localStorage.removeItem(TK); }catch(e){} },
     call: call
@@ -572,14 +596,14 @@ var PNet = (function(){
   function say(k){ msg.textContent=M[lang][k]; }
   function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){ say('store'); } }
   var app=new ProgressApp({root:document.getElementById('pg-root'), state:st, lang:lang, onChange:save});
-  var A={ru:{in:'Войти через VATSIM',out:'Выйти',sync:'Обновить часы',instr:'Страница инструктора',hint:'Войдите через VATSIM: карточку ведёт инструктор, часы подтягиваются из статистики VATSIM.',synced:'Часы из VATSIM обновлены',load:'Загрузка…',fail:'Сервер недоступен. Показаны данные этого браузера.',denied:'Вход отменён.'},
-         uz:{in:'VATSIM orqali kirish',out:'Chiqish',sync:'Soatlarni yangilash',instr:'Instruktor sahifasi',hint:'VATSIM orqali kiring: kartani instruktor yuritadi, soatlar VATSIM statistikasidan olinadi.',synced:'VATSIM soatlari yangilandi',load:'Yuklanmoqda…',fail:'Server ishlamayapti. Shu brauzerdagi ma’lumotlar ko‘rsatilgan.',denied:'Kirish bekor qilindi.'},
-         en:{in:'Sign in with VATSIM',out:'Sign out',sync:'Refresh hours',instr:'Instructor page',hint:'Sign in with VATSIM: your instructor keeps the card, hours come from VATSIM statistics.',synced:'VATSIM hours updated',load:'Loading…',fail:'The server is unavailable. Showing the data in this browser.',denied:'Sign-in cancelled.'}};
+  var A={ru:{in:'Войти (VATSIM / VATRUS)',out:'Выйти',sync:'Обновить часы',instr:'Страница инструктора',hint:'Вход через сайт VATRUS с аккаунтом VATSIM: карточку ведёт инструктор, часы подтягиваются из статистики VATSIM.',synced:'Часы из VATSIM обновлены',load:'Загрузка…',fail:'Сервер недоступен. Показаны данные этого браузера.',denied:'Вход отменён.'},
+         uz:{in:'Kirish (VATSIM / VATRUS)',out:'Chiqish',sync:'Soatlarni yangilash',instr:'Instruktor sahifasi',hint:'VATRUS sayti orqali VATSIM akkaunti bilan kiring: kartani instruktor yuritadi, soatlar VATSIM statistikasidan olinadi.',synced:'VATSIM soatlari yangilandi',load:'Yuklanmoqda…',fail:'Server ishlamayapti. Shu brauzerdagi ma’lumotlar ko‘rsatilgan.',denied:'Kirish bekor qilindi.'},
+         en:{in:'Sign in (VATSIM / VATRUS)',out:'Sign out',sync:'Refresh hours',instr:'Instructor page',hint:'Sign in through the VATRUS site with your VATSIM account: your instructor keeps the card, hours come from VATSIM statistics.',synced:'VATSIM hours updated',load:'Loading…',fail:'The server is unavailable. Showing the data in this browser.',denied:'Sign-in cancelled.'}};
   var bar=document.getElementById('pg-auth'), me=null, barMsg='';
   function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   function freshRoot(){ var o=document.getElementById('pg-root'), n=o.cloneNode(false); o.replaceWith(n); return n; }
   function drawBar(){ if(!PNet.on) return; bar.hidden=false; bar.textContent=''; var a=A[lang];
-    if(!me){ var b=el('button','pg-btn pg-primary',a.in); b.type='button'; b.onclick=PNet.login; bar.appendChild(b); bar.appendChild(el('span','pg-msg',barMsg||a.hint)); return; }
+    if(!me){ var b=el('button','pg-btn pg-primary',a.in); b.type='button'; b.onclick=function(){ PNet.login(bar, lang, function(tok, m){ if(tok){ barMsg=A[lang].load; drawBar(); fetchMe(''); } else { barMsg=m; drawBar(); } }); }; bar.appendChild(b); bar.appendChild(el('span','pg-msg',barMsg||a.hint)); return; }
     bar.appendChild(el('span','pg-who',me.name+' · CID '+me.cid)); bar.appendChild(el('span','pg-msg',barMsg)); bar.appendChild(el('span','pg-sp'));
     if(me.role==='instructor'){ var l=el('a','pg-btn',a.instr); l.href='instructor/'; bar.appendChild(l); }
     var s=el('button','pg-btn',a.sync); s.type='button'; s.onclick=function(){ barMsg=a.load; drawBar(); fetchMe('1'); }; bar.appendChild(s);
