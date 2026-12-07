@@ -156,7 +156,7 @@
       el.appendChild(a);
     }
     function load() {
-      fetch(api + '/taf?icao=UTTT', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      fetch(api + '/taf?icao=UZTT', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
         var t = (j.taf || '').replace(/^TAF\s+(AMD\s+|COR\s+)?/, '').replace(/\s*\n\s*/g, ' ').replace(/\s+(BECMG|TEMPO|FM\d{6}|PROB\d{2})\b/g, '\n$1').trim();
         if (!t) { last = ''; el.textContent = L[lang()].taf[1]; age.textContent = ''; return; }
         last = t; show();

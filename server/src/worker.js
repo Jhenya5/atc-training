@@ -39,7 +39,7 @@ async function route(req, env, ctx, url) {
   if (p === '/auth/callback' && m === 'GET') return callback(env, url);
   if (p === '/auth/logout' && m === 'POST') { const s = await session(req, env); await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.th).run(); return json({ ok: true }); }
 
-  if (p === '/taf' && m === 'GET') return taf(url, ctx);
+  if (p === '/taf' && m === 'GET') return taf(url, ctx, env);
 
   const s = await session(req, env);
   if (p === '/api/me' && m === 'GET') {
@@ -286,18 +286,43 @@ function nowS() { return Math.floor(Date.now() / 1000); }
 function rand(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join(''); }
 
-// Public: raw TAF for the course weather block (aviationweather.gov has no CORS, so the browser asks us).
-async function taf(url, ctx) {
-  const icao = (url.searchParams.get('icao') || 'UTTT').toUpperCase();
+// Public: raw TAF for the course weather block. The browser cannot call the sources directly (no CORS / paid key),
+// so the page asks us. Source 1: metar-taf.com API (key kept as the secret METAR_TAF_KEY); source 2: aviationweather.gov (free).
+// Cached for 30 minutes, so the paid API costs at most ~48 calls a day.
+const TAF_ALIAS = { UZTT: ['UZTT', 'UTTT'], UTTT: ['UTTT', 'UZTT'] };
+function findTaf(o, d) {
+  if (d > 6 || o == null) return '';
+  if (typeof o === 'string') return /^\s*TAF\s/.test(o) ? o.trim() : '';
+  if (typeof o === 'object') for (const k of Object.keys(o)) { const r = findTaf(o[k], d + 1); if (r) return r; }
+  return '';
+}
+async function taf(url, ctx, env) {
+  const icao = (url.searchParams.get('icao') || 'UZTT').toUpperCase();
   if (!/^[A-Z]{4}$/.test(icao)) throw err(400, 'bad_icao', 'Bad ICAO');
+  const ids = TAF_ALIAS[icao] || [icao];
   const key = new Request('https://taf.cache/' + icao);
   const hit = await caches.default.match(key);
-  if (hit) return new Response(hit.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' } });
-  const r = await fetch('https://aviationweather.gov/api/data/taf?format=raw&ids=' + icao, { headers: { 'User-Agent': 'vatrus-uztt-training' } });
-  if (!r.ok) throw err(502, 'upstream', 'TAF source unavailable');
-  const text = (await r.text()).trim();
-  const out = JSON.stringify({ icao, taf: text });
-  const res = new Response(out, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' } });
+  const H = { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=900' };
+  if (hit) return new Response(hit.body, { headers: H });
+  let text = '', src = '';
+  if (env.METAR_TAF_KEY) {
+    for (const id of ids) {
+      try {
+        const r = await fetch('https://api.metar-taf.com/taf?api_key=' + encodeURIComponent(env.METAR_TAF_KEY) + '&v=2.3&locale=en-US&id=' + id);
+        if (r.ok) { text = findTaf(await r.json(), 0); if (text) { src = 'metar-taf.com'; break; } }
+        else console.error('metar-taf status', r.status);
+      } catch (e) { console.error('metar-taf', e.message); }
+    }
+  }
+  if (!text) {
+    for (const id of ids) {
+      try {
+        const r = await fetch('https://aviationweather.gov/api/data/taf?format=raw&ids=' + id, { headers: { 'User-Agent': 'vatrus-uztt-training' } });
+        if (r.ok) { text = (await r.text()).trim(); if (text) { src = 'aviationweather.gov'; break; } }
+      } catch (e) { console.error('awc', e.message); }
+    }
+  }
+  const res = new Response(JSON.stringify({ icao, taf: text, source: src }), { headers: H });
   ctx.waitUntil(caches.default.put(key, res.clone()));
   return res;
 }
