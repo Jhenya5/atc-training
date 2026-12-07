@@ -39,6 +39,8 @@ async function route(req, env, ctx, url) {
   if (p === '/auth/callback' && m === 'GET') return callback(env, url);
   if (p === '/auth/logout' && m === 'POST') { const s = await session(req, env); await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(s.th).run(); return json({ ok: true }); }
 
+  if (p === '/taf' && m === 'GET') return taf(url, ctx);
+
   const s = await session(req, env);
   if (p === '/api/me' && m === 'GET') {
     const instr = isInstr(env, s.cid);
@@ -283,3 +285,19 @@ function err(status, code, message) { const e = new Error(message); e.status = s
 function nowS() { return Math.floor(Date.now() / 1000); }
 function rand(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
 async function sha(s) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join(''); }
+
+// Public: raw TAF for the course weather block (aviationweather.gov has no CORS, so the browser asks us).
+async function taf(url, ctx) {
+  const icao = (url.searchParams.get('icao') || 'UTTT').toUpperCase();
+  if (!/^[A-Z]{4}$/.test(icao)) throw err(400, 'bad_icao', 'Bad ICAO');
+  const key = new Request('https://taf.cache/' + icao);
+  const hit = await caches.default.match(key);
+  if (hit) return new Response(hit.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' } });
+  const r = await fetch('https://aviationweather.gov/api/data/taf?format=raw&ids=' + icao, { headers: { 'User-Agent': 'vatrus-uztt-training' } });
+  if (!r.ok) throw err(502, 'upstream', 'TAF source unavailable');
+  const text = (await r.text()).trim();
+  const out = JSON.stringify({ icao, taf: text });
+  const res = new Response(out, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=600' } });
+  ctx.waitUntil(caches.default.put(key, res.clone()));
+  return res;
+}

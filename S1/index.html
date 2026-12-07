@@ -106,6 +106,13 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .metar #metar{flex:1 1 320px;min-width:0;overflow-wrap:anywhere}
 .metar .age{font-size:11px;color:var(--muted)}
 .metar a{color:inherit}
+.metar{position:relative}
+.dec-btn{margin-left:auto;padding:3px 10px;border:1px solid var(--strip-edge);border-radius:6px;background:transparent;color:var(--muted);font:500 12px/1.4 inherit;font-family:inherit;cursor:pointer}
+.dec-btn:hover{color:var(--accent);border-color:var(--accent)}
+.dec-pan{flex:1 0 100%;margin-top:4px;padding-top:8px;border-top:1px dashed var(--strip-edge);font:400 13px/1.45 var(--sans,system-ui,sans-serif)}
+.dec-tab{border-collapse:collapse;width:100%}
+.dec-tab td{padding:2px 12px 2px 0;vertical-align:top}
+.dec-tab td:first-child{font-family:var(--mono);font-weight:500;white-space:nowrap}
 .eyebrow [aria-current]{color:inherit;font-weight:700;text-decoration:none}
 .prose a.xref{text-decoration:underline;text-underline-offset:2px}
 
@@ -5852,6 +5859,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   render();
 })();
 </script>
+<script src="../wx.js"></script>
 <script>
 (function(){
   var el=document.getElementById('metar'),age=document.getElementById('metar-age'),last='';
@@ -5863,6 +5871,7 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
   function load(){fetch('https://metar.vatsim.net/UZTT',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){t=t.trim();if(!/^UZTT /.test(t))throw 0;last=t;show()}).catch(fail)}
   load();setInterval(load,5*60*1000);setInterval(show,60*1000);
   new MutationObserver(function(){if(last)show();else{el.textContent='';fail()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(window.CourseWx)CourseWx.metarDecoder(el.parentNode,function(){return last});
 })();
 </script>
 
