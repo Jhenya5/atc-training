@@ -152,7 +152,7 @@
     function show() { if (last) { el.textContent = last; age.textContent = ago(last); } }
     function fail() {
       if (last) return; el.textContent = L[lang()].taf[0];
-      var a = document.createElement('a'); a.href = 'https://aviationweather.gov/data/taf/?ids=UTTT'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'aviationweather.gov';
+      var a = document.createElement('a'); a.href = 'https://metar-taf.com/taf/UZTT'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'metar-taf.com/taf/UZTT';
       el.appendChild(a);
     }
     function load() {
@@ -162,6 +162,7 @@
         last = t; show();
       }).catch(fail);
     }
+    var lk = document.createElement('a'); lk.href = 'https://metar-taf.com/taf/UZTT'; lk.target = '_blank'; lk.rel = 'noopener'; lk.textContent = 'metar-taf.com ↗'; lk.style.cssText = 'font-size:11px;margin-left:auto'; age.parentNode.appendChild(lk);
     load(); setInterval(load, 15 * 60 * 1000); setInterval(show, 60 * 1000);
     new MutationObserver(function () { if (last) show(); else { el.textContent = ''; fail(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
