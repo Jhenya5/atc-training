@@ -1,4 +1,4 @@
-/* Weather helpers for the course pages: METAR decoder (S1) and TAF block (S2, S3, CTR). */
+/* METAR decoder for the S1 page. */
 (function () {
   var L = {
     ru: {
@@ -139,32 +139,5 @@
     paint();
   }
 
-  // TAF block (S2, S3, CTR).
-  function tafBlock(el, age, api) {
-    var last = '';
-    function ago(txt) {
-      var x = /\b(\d{2})(\d{2})(\d{2})Z\b/.exec(txt); if (!x) return '';
-      var n = new Date(), tm = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), +x[1], +x[2], +x[3]);
-      if (tm > n.getTime() + 36e5) tm = Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - 1, +x[1], +x[2], +x[3]);
-      var h = Math.max(0, Math.round((n - tm) / 36e5)), w = L[lang()];
-      return w.taf[2] + h + (lang() === 'ru' ? ' ч' : lang() === 'uz' ? ' soat' : ' h') + w.taf[3];
-    }
-    function show() { if (last) { el.textContent = last; age.textContent = ago(last); } }
-    function fail() {
-      if (last) return; el.textContent = L[lang()].taf[0];
-      var a = document.createElement('a'); a.href = 'https://metar-taf.com/taf/UZTT'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'metar-taf.com/taf/UZTT';
-      el.appendChild(a);
-    }
-    function load() {
-      fetch(api + '/taf?icao=UZTT', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-        var t = (j.taf || '').replace(/^TAF\s+(AMD\s+|COR\s+)?/, '').replace(/\s*\n\s*/g, ' ').replace(/\s+(BECMG|TEMPO|FM\d{6}|PROB\d{2})\b/g, '\n$1').trim();
-        if (!t) { last = ''; el.textContent = L[lang()].taf[1]; age.textContent = ''; return; }
-        last = t; show();
-      }).catch(fail);
-    }
-    var lk = document.createElement('a'); lk.href = 'https://metar-taf.com/taf/UZTT'; lk.target = '_blank'; lk.rel = 'noopener'; lk.textContent = 'metar-taf.com ↗'; lk.style.cssText = 'font-size:11px;margin-left:auto'; age.parentNode.appendChild(lk);
-    load(); setInterval(load, 15 * 60 * 1000); setInterval(show, 60 * 1000);
-    new MutationObserver(function () { if (last) show(); else { el.textContent = ''; fail(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  }
-  window.CourseWx = { decodeMetar: decodeMetar, metarDecoder: metarDecoder, tafBlock: tafBlock };
+  window.CourseWx = { decodeMetar: decodeMetar, metarDecoder: metarDecoder };
 })();

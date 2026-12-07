@@ -101,9 +101,3 @@ ATIS и OBS не считаются.
 | После рейтинга | закрепление |
 
 Инструктор может исправить вид любой сессии.
-
-## TAF-блок (S2, S3, CTR)
-
-Worker отдаёт `/taf?icao=UZTT`. Источник 1 — API metar-taf.com (платный, 1 кредит = 1 вызов), источник 2 — aviationweather.gov (бесплатный, запасной). Ответ кэшируется на 30 минут: не больше ~48 кредитов в сутки.
-
-Ключ API **не кладут в репозиторий**. В Cloudflare: Workers → vatrus-uztt-progress → Settings → Variables and Secrets → Add → тип **Secret**, имя `METAR_TAF_KEY`, значение — ключ с metar-taf.com → Deploy. Без ключа блок работает от aviationweather.gov.
