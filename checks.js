@@ -47,4 +47,32 @@
     document.querySelectorAll('input[data-k="'+cb.dataset.k+'"]').forEach(function(o){o.checked=cb.checked});
     refresh();
   });
+
+  /* Сворачиваемый блок «С чего начать» с сохранением состояния по странице. */
+  var starts=document.querySelectorAll('section.start');
+  if(starts.length){
+    var sk='start-hide:'+location.pathname.replace(/index\.html$/,'');
+    var SL={ru:['Свернуть','Показать шаги'],uz:['Yig‘ish','Qadamlarni ko‘rsatish'],en:['Hide','Show steps']};
+    var sc=document.createElement('style');
+    sc.textContent='.start-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.start-hd h2{margin:0}.start.is-collapsed .start-hd{margin:0}.start.is-collapsed ol,.start.is-collapsed .note{display:none}.start-tog{font:500 13px var(--sans,system-ui,sans-serif);padding:5px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;white-space:nowrap}.start-tog:hover{color:var(--accent);border-color:var(--accent)}';
+    document.head.appendChild(sc);
+    var collapsed=get(sk);
+    function applyStart(){
+      starts.forEach(function(s){
+        s.classList.toggle('is-collapsed',collapsed);
+        var b=s.querySelector('.start-tog');if(!b)return;
+        var w=SL[s.dataset.l]||SL.ru;
+        b.textContent=collapsed?w[1]:w[0];
+        b.setAttribute('aria-expanded',String(!collapsed));
+      });
+    }
+    starts.forEach(function(s){
+      var h=s.querySelector('h2');if(!h)return;
+      var hd=document.createElement('div');hd.className='start-hd';
+      var b=document.createElement('button');b.type='button';b.className='start-tog';
+      b.addEventListener('click',function(){collapsed=!collapsed;set(sk,collapsed);applyStart();});
+      h.parentNode.insertBefore(hd,h);hd.appendChild(h);hd.appendChild(b);
+    });
+    applyStart();
+  }
 })();
