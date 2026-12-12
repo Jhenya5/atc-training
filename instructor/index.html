@@ -33,6 +33,25 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--accent);font-weight:5
 <textarea id="in" placeholder="UZTT-V1 | Имя | CID 1234567 | ACDBA DCAB- …"></textarea>
 <div id="out"></div>
 <details><summary id="ksum">Ключ</summary><table id="key"></table></details>
+<div class="res" id="rstCard" style="margin-top:24px">
+<h2 style="margin:0 0 6px;font-size:20px">Сброс попытки теста</h2>
+<p class="muted" style="margin:0 0 12px;font-size:14px">Если студент не доделал тест или нужно пересдать его в том же браузере, отправьте ему ссылку или код сброса. Код действует сегодня и завтра (UTC); пароль инструктора не раскрывается.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
+<label style="display:grid;gap:4px;font-size:14px;font-weight:500">Тест<select id="rstTest" style="padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--sans)">
+<option value="uztt-test-v1|../S1/test/">S1 — входной тест</option>
+<option value="uztt-test-s2v1|../S2/test/">S2 — тест TWR</option>
+<option value="uztt-test-s3v1|../S3/test/">S3 — тест APP</option>
+<option value="uztr-test-c1v1|../CTR/test/">C1 — тест CTR</option>
+</select></label>
+<label style="display:grid;gap:4px;font-size:14px;font-weight:500">VATSIM CID <span class="muted" style="font-weight:400">(необязательно)</span><input id="rstCid" type="text" inputmode="numeric" placeholder="любой студент" style="padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--mono);width:170px"></label>
+</div>
+<div style="margin-top:14px;display:grid;gap:10px">
+<div><div class="muted" style="font-size:13px;margin-bottom:4px">Ссылка для студента (очищает попытку при переходе):</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rstUrl" type="text" readonly style="flex:1 1 280px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:14px var(--mono)"><button id="rstCopyUrl" type="button" style="padding:8px 14px;border:0;border-radius:6px;background:var(--accent);color:var(--surface);font:600 14px var(--sans);cursor:pointer">Скопировать ссылку</button></div></div>
+<div><div class="muted" style="font-size:13px;margin-bottom:4px">Код сброса (для кнопки «Сбросить попытку» на странице теста):</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="rstCode" type="text" readonly style="width:180px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--mono)"><button id="rstCopyCode" type="button" style="padding:8px 14px;border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);font:600 14px var(--sans);cursor:pointer">Скопировать код</button></div></div>
+</div>
+</div>
 </div>
 </div>
 <script>
@@ -66,5 +85,13 @@ function init(ALL){
   +'<table><tr><th>Тема</th><th>Верно</th></tr>'+tt+'</table>'
   +(rows?'<table><tr><th>№</th><th>Вопрос</th><th>Ответ студента</th><th>Верно</th></tr>'+rows+'</table>':'')+'</div>'}
  inp.addEventListener("input",check);pick(V[0]);
+ function rstHash(k,c,day){var s="uztt-rst-2026|"+k+"|"+(c||"*")+"|"+day,h1=0x811c9dc5,h2=0x9e3779b9;for(var i=0;i<s.length;i++){var ch=s.charCodeAt(i);h1=Math.imul(h1^ch,16777619)>>>0;h2=Math.imul(h2^(ch+i),2246822519)>>>0}return (h1.toString(16).padStart(8,"0")+h2.toString(16).padStart(8,"0")).slice(0,8).toUpperCase()}
+ var rstTest=document.getElementById("rstTest"),rstCid=document.getElementById("rstCid"),rstUrl=document.getElementById("rstUrl"),rstCode=document.getElementById("rstCode");
+ function updRst(){var p=rstTest.value.split("|"),k=p[0],rel=p[1],c=rstCid.value.replace(/\D+/g,"");var tok="RST-"+rstHash(k,c||"*",Math.floor(Date.now()/86400000));rstCode.value=tok;rstUrl.value=new URL(rel+"?reset="+tok,location.href).href}
+ function copyEl(el,btn,lbl){el.select();var ok=function(){btn.textContent="Скопировано";setTimeout(function(){btn.textContent=lbl},1500)};if(navigator.clipboard)navigator.clipboard.writeText(el.value).then(ok,function(){document.execCommand("copy");ok()});else{document.execCommand("copy");ok()}}
+ rstTest.addEventListener("change",updRst);rstCid.addEventListener("input",updRst);
+ document.getElementById("rstCopyUrl").addEventListener("click",function(){copyEl(rstUrl,this,"Скопировать ссылку")});
+ document.getElementById("rstCopyCode").addEventListener("click",function(){copyEl(rstCode,this,"Скопировать код")});
+ updRst();
 }
 </script></body></html>
