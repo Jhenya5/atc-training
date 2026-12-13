@@ -211,7 +211,12 @@ a.pg-btn{text-decoration:none}
 [hidden]{display:none!important}
 .pg-code{display:grid;gap:2px}.pg-code b{font:600 26px var(--mono);letter-spacing:.08em}.pg-how{flex-basis:100%;margin:0}
 .pg-hint{font-size:12px;color:var(--accent);flex:none}.pg-vl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.pg-vl .pg-meta{font-size:13px}
-.pg-list td,.pg-list th{vertical-align:middle}.pg-list .num{text-align:right;font-variant-numeric:tabular-nums}.pg-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:24px 0 0}.pg-head h2{margin:0;font-size:22px}.pg-head .pg-sp{flex:1}.pg-add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 14px}.pg-add label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.pg-add input{font:15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;height:36px;box-sizing:border-box}</style>
+.pg-list td,.pg-list th{vertical-align:middle}.pg-list .num{text-align:right;font-variant-numeric:tabular-nums}.pg-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:24px 0 0}.pg-head h2{margin:0;font-size:22px}.pg-head .pg-sp{flex:1}.pg-add{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:20px 0 14px}.pg-add label{display:grid;gap:4px;font-size:13px;color:var(--muted)}.pg-add input{font:15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;height:36px;box-sizing:border-box}body{position:relative;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("../../docs/img/chart-uzb-light.svg") center/cover no-repeat;opacity:.11}
+[data-theme="dark"] body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}}
+@media print{body::after{display:none}}
+</style>
 </head>
 <body>
 <div class="wrap">

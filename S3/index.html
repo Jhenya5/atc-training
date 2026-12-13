@@ -110,6 +110,11 @@ footer{margin-top:48px;color:var(--muted);font-size:13px;max-width:72ch}
 .metar a{color:inherit}
 .eyebrow [aria-current]{color:inherit;font-weight:700;text-decoration:none}
 .prose a.xref{text-decoration:underline;text-underline-offset:2px}
+body{position:relative;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("../docs/img/chart-uzb-light.svg") center/cover no-repeat;opacity:.10}
+[data-theme="dark"] body::after{background-image:url("../docs/img/chart-uzb-dark.svg");opacity:.10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../docs/img/chart-uzb-dark.svg");opacity:.10}}
+@media print{body::after{display:none}}
 </style>
 </head>
 <body>
