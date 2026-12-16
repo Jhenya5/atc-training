@@ -12,9 +12,9 @@ crons = ["17 3 * * *"]   # daily import of ATC hours for all cards (03:17 UTC)
 
 [vars]
 SITE_ORIGINS = "https://jhenya5.github.io"
-ATC_PREFIXES = "UZTT_,UZTR_"
+ATC_PREFIXES = "UZTT_,UZTR_,UACC_,UAAA_"
 ATC_SINCE = "2025-01-01"
-INSTRUCTOR_CIDS = "862634,1599626" # comma-separated CIDs of instructors (862634, 1599626 Maxim Nazyrov)
+INSTRUCTOR_CIDS = "862634,1599626,1638955,1473636" # comma-separated CIDs of instructors
 # VATSIM_AUTH_URL = "https://auth-dev.vatsim.net"   # uncomment to test against the VATSIM sandbox
 # REDIRECT_URI = ""         # set only if the worker sits behind a custom domain
 
