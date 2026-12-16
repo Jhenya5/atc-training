@@ -361,36 +361,66 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Before obtaining S1, connect on the live network only as <code>XX_OBS</code> (Facility: <code>Observer</code>). On Sweatbox: <code>UAAA_DEL</code> (120.800) or <code>UAAA_GND</code> (121.700), Range <strong>20 NM</strong>.</li>
 </ul>
 </article></section>
-<section class="pane wide" data-doc="prac" data-lang="ru" hidden>
+<section class="pane" data-doc="prac" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#prac_ru-1">1. Проверка DEL и GND</a></li></ol></nav>
 <article class="prose prac">
-<h2 id="prac_ru-1">Самопроверка DEL и GND (Алматы (UAAA))</h2>
-<p>Попробуйте ответить самостоятельно, затем нажмите на карточку, чтобы свериться. <span class="p-count" data-t="Открыто {n} из {m}"></span> · <button type="button" class="p-show">Показать все</button> · <button type="button" class="p-hide">Скрыть все</button></p>
-<div class="prac-list">
-<button type="button" class="ans" aria-expanded="false"><b>1. Пилот запрашивает разрешение на вылет на частоте UAAA_DEL (120.800), но в плане указан код ответчика или отсутствует буква W при FL350. Ваши действия?</b><span class="a-body">Уточнить допуск к RVSM (для FL290–FL410 нужна буква <code>W</code> в поле 10), при необходимости скорректировать эшелон ниже FL290, выдать разрешение CRAFT (назначение, SID AKBOK 1A, ВПП 23R, набор по схеме, сквок 7221) и после верного readback передать на <code>UAAA_GND 121.700</code>.</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>2. На UAAA_GND (121.700) борт просит пересечь действующую ВПП по пути к предварительному. ВПП на экране свободна. Можно разрешить сразу?</b><span class="a-body">Нет! Действующая ВПП принадлежит Вышке (<code>UAAA_TWR 119.400</code>). GND обязан сначала запросить и получить разрешение у TWR (или передать борт на TWR).</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>3. Когда UAAA_GND передаёт вылетающий борт на UAAA_TWR (119.400)?</b><span class="a-body">Когда борт подходит к линии предварительного старта ВПП и готов к вылету, не создавая помех другим рулящим ВС.</span></button>
-</div>
-</article></section>
-<section class="pane wide" data-doc="prac" data-lang="kk" hidden>
+<p>Сначала ответьте самостоятельно, затем нажмите на заблюренный блок, чтобы сверить ответ.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Показать все ответы</button><button type="button" class="p-hide">Скрыть все</button></div><span class="p-count" data-t="Открыто: {n} из {m}"></span></div>
+<h2 id="prac_ru-1">1. Проверка DEL и GND (UAAA)</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">Какие параметры нужно указать при подключении на UAAA_GND в EuroScope?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной <code>UAAA_GND</code>, частота <code>121.700</code>, Facility — <code>Ground</code>, Range — не более <code>20 NM</code>, настоящее имя; для тренировки — сервер Sweatbox.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">Где скачать актуальную сборку сектор-файлов для Алматы (UAAA)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">На официальном портале Aero-Nav: <code>https://files.aero-nav.com/UAAA</code>.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">В сети нет UAAA_DEL (120.800), но работает UAAA_GND (121.700). Кто выдаёт разрешения на вылет?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t"><code>UAAA_GND</code> по правилу top-down.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Пилот подал план на FL350 без буквы W в поле 10. Ваши действия на UAAA_DEL?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Уточнить допуск к RVSM. Без <code>W</code> полёт в FL290–FL410 запрещён — согласовать эшелон ниже FL290 (например FL280).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">Разрешён ли запуск двигателей на контактных стоянках (телетрапах) в Алматы (UAAA)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t"><strong>Запрещён</strong> (при неисправной ВСУ допускается запуск 1 двигателя перед буксировкой только с разрешения Руления).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.6</td><td class="q">Через сколько минут после прибытия на телетрап Терминала 2 в Алматы нужно выключить ВСУ (AD 2.22)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Через <strong>10 минут</strong> (основной источник питания — наземные FEGP и PCA).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.7</td><td class="q">Выдайте разрешение на вылет борту VSV312 (ВПП 23R, SID AKBOK 1A, сквок 7221).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«VSV312, Алматы-Деливери, разрешено до …, выход AKBOK 1A, ВПП 23 правая, набор по схеме, ответчик 7221». После верного readback: «Правильно, работайте с Алматы-Руление 121,7».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.8</td><td class="q">Борт на UAAA_GND просит пересечь действующую ВПП 23L. ВПП на экране свободна. Можно разрешить сразу?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет! Действующая ВПП принадлежит Вышке (<code>UAAA_TWR 119.400</code>). GND обязан заранее согласовать пересечение с TWR.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.9</td><td class="q">Каково ограничение скорости руления за Follow-Me при LVP (RVR 300–550 м) в Алматы?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Не более <strong>5 узлов</strong> (кроме РД C, D, E, F); при RVR &lt; 300 м РД B, H, E без RCL не используются.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.10</td><td class="q">Когда и на какую частоту UAAA_GND передаёт вылетающий борт?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">У линии предварительного старта рабочей ВПП (05L/23R или 05R/23L) — на <strong>Алматы-Вышка 119.400</strong> (<code>UAAA_TWR</code>).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+</tbody>
+</table></div>
+</article>
+</section>
+<section class="pane" data-doc="prac" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#prac_kk-1">1. DEL және GND тексеруі</a></li></ol></nav>
 <article class="prose prac">
-<h2 id="prac_kk-1">DEL және GND өзін-өзі тексеру (Алматы (UAAA))</h2>
-<p>Попробуйте ответить самостоятельно, затем нажмите на карточку, чтобы свериться. <span class="p-count" data-t="Открыто {n} из {m}"></span> · <button type="button" class="p-show">Показать все</button> · <button type="button" class="p-hide">Скрыть все</button></p>
-<div class="prac-list">
-<button type="button" class="ans" aria-expanded="false"><b>1. Пилот запрашивает разрешение на вылет на частоте UAAA_DEL (120.800), но в плане указан код ответчика или отсутствует буква W при FL350. Ваши действия?</b><span class="a-body">Уточнить допуск к RVSM (для FL290–FL410 нужна буква <code>W</code> в поле 10), при необходимости скорректировать эшелон ниже FL290, выдать разрешение CRAFT (назначение, SID AKBOK 1A, ВПП 23R, набор по схеме, сквок 7221) и после верного readback передать на <code>UAAA_GND 121.700</code>.</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>2. На UAAA_GND (121.700) борт просит пересечь действующую ВПП по пути к предварительному. ВПП на экране свободна. Можно разрешить сразу?</b><span class="a-body">Нет! Действующая ВПП принадлежит Вышке (<code>UAAA_TWR 119.400</code>). GND обязан сначала запросить и получить разрешение у TWR (или передать борт на TWR).</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>3. Когда UAAA_GND передаёт вылетающий борт на UAAA_TWR (119.400)?</b><span class="a-body">Когда борт подходит к линии предварительного старта ВПП и готов к вылету, не создавая помех другим рулящим ВС.</span></button>
-</div>
-</article></section>
-<section class="pane wide" data-doc="prac" data-lang="en" hidden>
+<p>Алдымен өзіңіз жауап беріңіз, содан кейін жауапты ашу үшін бұлыңғыр блокты басыңыз.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Барлық жауапты көрсету</button><button type="button" class="p-hide">Барлығын жасыру</button></div><span class="p-count" data-t="Ашылды: {n} / {m}"></span></div>
+<h2 id="prac_kk-1">1. DEL және GND тексеруі (UAAA)</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Сұрақ немесе тапсырма</th><th>Күтілетін жауап <span class="th-note">ашу үшін басыңыз</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">EuroScope-та UAAA_GND позициясына қосылғанда қандай параметрлер көрсетіледі?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Шақыру белгісі <code>UAAA_GND</code>, жиілік <code>121.700</code>, Facility — <code>Ground</code>, Range ≤ <code>20 NM</code>.</span><span class="ans-hint">Жауапты көрсету</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">Алматы (UAAA) сектор-файлын қайдан жүктеуге болады?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Aero-Nav ресми бетінен: <code>https://files.aero-nav.com/UAAA</code>.</span><span class="ans-hint">Жауапты көрсету</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">Алматыда телетрапты тұрақтарда қозғалтқышты іске қосуға рұқсат етіле ме?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t"><strong>Тыйым салынған</strong> (ВСУ ақаулы болса — Руление рұқсатымен 1 қозғалтқыш).</span><span class="ans-hint">Жауапты көрсету</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Терминал 2 телетрапты тұрағына келген соң ВСУ-ды неше минуттан кейін өшіру керек?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t"><strong>10 минуттан</strong> кейін (eAIP AD 2.22).</span><span class="ans-hint">Жауапты көрсету</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">UAAA_GND бортты Алматы-Вышкаға (119.400) қашан береді?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Жұмыс ҰҚЖ алдын ала старт сызығында.</span><span class="ans-hint">Жауапты көрсету</span></button></td></tr>
+</tbody>
+</table></div>
+</article>
+</section>
+<section class="pane" data-doc="prac" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#prac_en-1">1. DEL & GND Check</a></li></ol></nav>
 <article class="prose prac">
-<h2 id="prac_en-1">DEL &amp; GND Self-Check (UAAA)</h2>
-<p>Try answering before clicking each card. <span class="p-count" data-t="Revealed {n} of {m}"></span> · <button type="button" class="p-show">Show all</button> · <button type="button" class="p-hide">Hide all</button></p>
-<div class="prac-list">
-<button type="button" class="ans" aria-expanded="false"><b>1. A pilot requests IFR clearance on UAAA_DEL (120.800) at FL350 without W in FPL item 10. What do you do?</b><span class="a-body">Verify RVSM capability (W required in item 10 for FL290–FL410), adjust level below FL290 if non-RVSM, issue CRAFT clearance (destination, SID AKBOK 1A, RWY 23R, climb via SID, squawk 7221) and transfer to <code>UAAA_GND 121.700</code> after correct readback.</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>2. On UAAA_GND (121.700), an aircraft needs to cross the active runway. It looks empty on radar. May you clear the crossing immediately?</b><span class="a-body">No! Active runways belong to Tower (<code>UAAA_TWR 119.400</code>). GND must coordinate and obtain explicit TWR approval first.</span></button>
-<button type="button" class="ans" aria-expanded="false"><b>3. When does UAAA_GND hand off a departing aircraft to UAAA_TWR (119.400)?</b><span class="a-body">Approaching/at the runway holding point, clear of taxi conflicts.</span></button>
-</div>
-</article></section>
+<p>Answer on your own first, then click the blurred box to reveal the expected answer.</p>
+<div class="pbar"><div class="pbtns"><button type="button" class="p-show primary">Show all answers</button><button type="button" class="p-hide">Hide all</button></div><span class="p-count" data-t="Revealed: {n} of {m}"></span></div>
+<h2 id="prac_en-1">1. DEL &amp; GND Check (UAAA)</h2>
+<div class="tw"><table>
+<thead><tr><th class="n">№</th><th>Question or task</th><th>Expected answer <span class="th-note">click to reveal</span></th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td class="q">What connection parameters are required for UAAA_GND in EuroScope?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Callsign <code>UAAA_GND</code>, frequency <code>121.700</code>, Facility <code>Ground</code>, Range ≤ <code>20 NM</code>, real name.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.2</td><td class="q">Where do you download the current Almaty (UAAA) sector package?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">From Aero-Nav: <code>https://files.aero-nav.com/UAAA</code>.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.3</td><td class="q">Is engine start permitted on contact stands (jetbridges) at Almaty (UAAA)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t"><strong>Prohibited</strong> (if APU is inoperative, 1 engine may be started prior to pushback only with Ground approval).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">How soon after arrival at Terminal 2 contact stands must the APU be shut down?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Within <strong>10 minutes</strong> (FEGP/PCA take priority per eAIP AD 2.22).</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.5</td><td class="q">May UAAA_GND clear an aircraft to cross an active runway without TWR approval?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No — active runways belong to <code>UAAA_TWR (119.400)</code>; prior TWR approval is mandatory.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">1.6</td><td class="q">When and to what frequency does UAAA_GND transfer departing traffic?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">At the active runway holding point, to <strong>Almaty Tower 119.400</strong>.</span><span class="ans-hint">Show answer</span></button></td></tr>
+</tbody>
+</table></div>
+</article>
+</section>
   </main>
 
   <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
