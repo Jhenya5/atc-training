@@ -353,13 +353,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Равнинный рельеф:</strong> превышение аэродрома 1166 ft, вокруг степь без горных препятствий — удобное векторение со всех направлений на ВПП <strong>04 / 22</strong>.</li>
 <li><strong>Операции непрерывного снижения (CDO):</strong> по eAIP AD 2.22 выполняются в периоды низкой интенсивности по усмотрению диспетчера для ВС с <strong>RNAV 1 (GNSS)</strong>.</li>
 <li><strong>Разделение TMA1 / TMA2:</strong> когда работают обе позиции, <code>UACC_APP (124.6)</code> ведёт поток в слое 6500 ft – FL240 и передаёт прилёт на <code>UACC_R_APP (120.7)</code> к 7500 ft; при отсутствии Круга весь объём от границы CTR до FL240 обслуживает <code>UACC_APP</code>.</li>
-<li><strong>ILS CAT IIIA:</strong> оба направления ВПП 04 (`IMO 109.5`) и 22 (`IAK 111.7`) оборудованы по CAT IIIA. При LVP (`RVR &lt; 550 м`) увеличивайте интервалы на заходе, чтобы критическая зона ILS освобождалась до удаления <strong>15 км от TDZ</strong>.</li>
+<li><strong>ILS CAT IIIA:</strong> оба направления ВПП 04 (<code>IMO 109.5</code>) и 22 (<code>IAK 111.7</code>) оборудованы по CAT IIIA. При LVP (<code>RVR &lt; 550 м</code>) увеличивайте интервалы на заходе, чтобы критическая зона ILS освобождалась до удаления <strong>15 км от TDZ</strong>.</li>
 </ul>
 
 <h2 id="aloc_ru-3">3. Особенности Алматы (UAAA)</h2>
 <ul>
 <li><strong>Высокогорный рельеф к югу:</strong> сразу к югу от аэродрома возвышается хребет <strong>Заилийский Алатау</strong> (вершины свыше 13 000–16 000 ft). Поэтому <strong>ALMATY TMA2</strong> (дуга 27,2 NM) расположена преимущественно к северу от оси ВПП, а все схемы захода, векторение и уход на второй круг выполняются <strong>к северу</strong> от аэродрома.</li>
-<li><strong>Параллельные ВПП `05L/23R` и `05R/23L` (разнос ~215 м):</strong> независимые параллельные заходы не выполняются — <code>UAAA_APP / UAAA_R_APP</code> выстраивает прилетающие ВС в <strong>единую очередь</strong> с соблюдением интервалов как на одну ВПП.</li>
+<li><strong>Параллельные ВПП <code>05L/23R</code> и <code>05R/23L</code> (разнос ~215 м):</strong> независимые параллельные заходы не выполняются — <code>UAAA_APP / UAAA_R_APP</code> выстраивает прилетающие ВС в <strong>единую очередь</strong> с соблюдением интервалов как на одну ВПП.</li>
 <li><strong>Категории ILS:</strong> при низкой видимости (LVP, <code>RVR &lt; 550 м</code>) для точных заходов CAT II/IIIA/IIIB используется направление <strong>23L</strong> (<code>IAL 108.1</code>) и <strong>23R</strong> (<code>IAA 111.3</code>), тогда как 05L/05R имеют только CAT I.</li>
 <li><strong>Рубеж передачи на TWR:</strong> после выхода на курсовой луч ILS и снижения на высоту входа в глиссаду борт передаётся <code>Алматы-Вышка (119.400)</code> с фразой о завершении радиолокационного обслуживания.</li>
 </ul>
@@ -408,7 +408,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
 <tbody>
 <tr><td>Опознавание после взлёта (Астана)</td><td>KZR1521, Астана-Круг, опознаны, набирайте эшелон 240</td><td>KZR1521, Astana Radar, identified, climb flight level 240</td></tr>
-<tr><td>Передача в РДЦ</td><td>KZR1521, работайте с Астана-Контроль 132,3</td><td>KZR1521, contact Astana Control 132.3</td></tr>
+<tr><td>Передача в РДЦ</td><td>KZR1521, работайте с Астана-Контроль 132,5</td><td>KZR1521, contact Astana Control 132.5</td></tr>
 <tr><td>Снижение по QNH ниже TL (Алматы)</td><td>VSV312, Алматы-Подход, снижайтесь 8000 футов, QNH 1016, ожидайте ILS заход ВПП 23 левая</td><td>VSV312, Almaty Approach, descend altitude 8000 feet, QNH 1016, expect ILS approach runway 23 Left</td></tr>
 <tr><td>Спрямление (Direct)</td><td>VSV312, следуйте прямо на точку AKBOK</td><td>VSV312, proceed direct AKBOK</td></tr>
 <tr><td>Векторение и управление скоростью</td><td>KZR1521, левым курс 250, векторение к ILS ВПП 22, скорость 210 узлов</td><td>KZR1521, turn left heading 250, vectors for ILS runway 22, reduce speed 210 knots</td></tr>
@@ -422,38 +422,38 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
     <section class="pane wide" data-doc="aphr" data-lang="kk" hidden>
 <article class="doc">
-<p>Подход / Круг диспетчерінің үлгілік фразеологиясы (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) по ICAO Doc 4444.</p>
+<p>Подход / Круг диспетчерінің (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) ICAO Doc 4444 бойынша үлгілік фразеологиясы.</p>
 <div class="tw"><table>
-<thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
+<thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
 <tbody>
-<tr><td>Опознавание после взлёта (Астана)</td><td>KZR1521, Астана-Круг, опознаны, набирайте эшелон 240</td><td>KZR1521, Astana Radar, identified, climb flight level 240</td></tr>
-<tr><td>Передача в РДЦ</td><td>KZR1521, работайте с Астана-Контроль 132,3</td><td>KZR1521, contact Astana Control 132.3</td></tr>
-<tr><td>Снижение по QNH ниже TL (Алматы)</td><td>VSV312, Алматы-Подход, снижайтесь 8000 футов, QNH 1016, ожидайте ILS заход ВПП 23 левая</td><td>VSV312, Almaty Approach, descend altitude 8000 feet, QNH 1016, expect ILS approach runway 23 Left</td></tr>
-<tr><td>Спрямление (Direct)</td><td>VSV312, следуйте прямо на точку AKBOK</td><td>VSV312, proceed direct AKBOK</td></tr>
-<tr><td>Векторение и управление скоростью</td><td>KZR1521, левым курс 250, векторение к ILS ВПП 22, скорость 210 узлов</td><td>KZR1521, turn left heading 250, vectors for ILS runway 22, reduce speed 210 knots</td></tr>
-<tr><td>Разрешение захода ILS</td><td>KZR1521, правым курс 250, заход ILS ВПП 22 разрешаю, доложите захват курсового</td><td>KZR1521, turn right heading 250, cleared ILS approach runway 22, report established on localizer</td></tr>
-<tr><td>Передача на Вышку</td><td>KZR1521, обслуживание по локатору завершено, работайте с Астана-Вышка 135,5</td><td>KZR1521, radar service terminated, contact Astana Tower 135.5</td></tr>
-<tr><td>Направление в зону ожидания</td><td>VSV312, следуйте в зону ожидания над точкой …, эшелон 110, правые развороты, ожидаемое время захода 0845</td><td>VSV312, hold at …, flight level 110, right hand turns, expect approach time 0845</td></tr>
-<tr><td>Потеря опознавания</td><td>KZR1521, опознавание потеряно, проверьте код ответчика 7205</td><td>KZR1521, identification lost, recycle squawk 7205</td></tr>
+<tr><td>Ұшқаннан кейін тану (Астана)</td><td>KZR1521, Астана-Круг, опознаны, набирайте эшелон 240</td><td>KZR1521, Astana Radar, identified, climb flight level 240</td></tr>
+<tr><td>РДЦ-ға беру</td><td>KZR1521, работайте с Астана-Контроль 132,5</td><td>KZR1521, contact Astana Control 132.5</td></tr>
+<tr><td>TL-ден төмен QNH бойынша төмендеу (Алматы)</td><td>VSV312, Алматы-Подход, снижайтесь 8000 футов, QNH 1016, ожидайте ILS заход ВПП 23 левая</td><td>VSV312, Almaty Approach, descend altitude 8000 feet, QNH 1016, expect ILS approach runway 23 Left</td></tr>
+<tr><td>Тікелей бағыт (Direct)</td><td>VSV312, следуйте прямо на точку AKBOK</td><td>VSV312, proceed direct AKBOK</td></tr>
+<tr><td>Векторлау және жылдамдықты басқару</td><td>KZR1521, левым курс 250, векторение к ILS ВПП 22, скорость 210 узлов</td><td>KZR1521, turn left heading 250, vectors for ILS runway 22, reduce speed 210 knots</td></tr>
+<tr><td>ILS қонуға рұқсат</td><td>KZR1521, правым курс 250, заход ILS ВПП 22 разрешаю, доложите захват курсового</td><td>KZR1521, turn right heading 250, cleared ILS approach runway 22, report established on localizer</td></tr>
+<tr><td>Мұнараға беру</td><td>KZR1521, обслуживание по локатору завершено, работайте с Астана-Вышка 135,5</td><td>KZR1521, radar service terminated, contact Astana Tower 135.5</td></tr>
+<tr><td>Күту аймағына жіберу</td><td>VSV312, следуйте в зону ожидания над точкой …, эшелон 110, правые развороты, ожидаемое время захода 0845</td><td>VSV312, hold at …, flight level 110, right hand turns, expect approach time 0845</td></tr>
+<tr><td>Танудың жоғалуы</td><td>KZR1521, опознавание потеряно, проверьте код ответчика 7205</td><td>KZR1521, identification lost, recycle squawk 7205</td></tr>
 </tbody>
 </table></div>
 </article>
 </section>
     <section class="pane wide" data-doc="aphr" data-lang="en" hidden>
 <article class="doc">
-<p>Standard Approach / Radar phraseology (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) по ICAO Doc 4444.</p>
+<p>Standard Approach / Radar phraseology (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) per ICAO Doc 4444.</p>
 <div class="tw"><table>
-<thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
+<thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
 <tbody>
-<tr><td>Опознавание после взлёта (Астана)</td><td>KZR1521, Астана-Круг, опознаны, набирайте эшелон 240</td><td>KZR1521, Astana Radar, identified, climb flight level 240</td></tr>
-<tr><td>Передача в РДЦ</td><td>KZR1521, работайте с Астана-Контроль 132,3</td><td>KZR1521, contact Astana Control 132.3</td></tr>
-<tr><td>Снижение по QNH ниже TL (Алматы)</td><td>VSV312, Алматы-Подход, снижайтесь 8000 футов, QNH 1016, ожидайте ILS заход ВПП 23 левая</td><td>VSV312, Almaty Approach, descend altitude 8000 feet, QNH 1016, expect ILS approach runway 23 Left</td></tr>
-<tr><td>Спрямление (Direct)</td><td>VSV312, следуйте прямо на точку AKBOK</td><td>VSV312, proceed direct AKBOK</td></tr>
-<tr><td>Векторение и управление скоростью</td><td>KZR1521, левым курс 250, векторение к ILS ВПП 22, скорость 210 узлов</td><td>KZR1521, turn left heading 250, vectors for ILS runway 22, reduce speed 210 knots</td></tr>
-<tr><td>Разрешение захода ILS</td><td>KZR1521, правым курс 250, заход ILS ВПП 22 разрешаю, доложите захват курсового</td><td>KZR1521, turn right heading 250, cleared ILS approach runway 22, report established on localizer</td></tr>
-<tr><td>Передача на Вышку</td><td>KZR1521, обслуживание по локатору завершено, работайте с Астана-Вышка 135,5</td><td>KZR1521, radar service terminated, contact Astana Tower 135.5</td></tr>
-<tr><td>Направление в зону ожидания</td><td>VSV312, следуйте в зону ожидания над точкой …, эшелон 110, правые развороты, ожидаемое время захода 0845</td><td>VSV312, hold at …, flight level 110, right hand turns, expect approach time 0845</td></tr>
-<tr><td>Потеря опознавания</td><td>KZR1521, опознавание потеряно, проверьте код ответчика 7205</td><td>KZR1521, identification lost, recycle squawk 7205</td></tr>
+<tr><td>Identification after departure (Astana)</td><td>KZR1521, Астана-Круг, опознаны, набирайте эшелон 240</td><td>KZR1521, Astana Radar, identified, climb flight level 240</td></tr>
+<tr><td>Transfer to Area Control (ACC)</td><td>KZR1521, работайте с Астана-Контроль 132,5</td><td>KZR1521, contact Astana Control 132.5</td></tr>
+<tr><td>Descent on QNH below TL (Almaty)</td><td>VSV312, Алматы-Подход, снижайтесь 8000 футов, QNH 1016, ожидайте ILS заход ВПП 23 левая</td><td>VSV312, Almaty Approach, descend altitude 8000 feet, QNH 1016, expect ILS approach runway 23 Left</td></tr>
+<tr><td>Direct routing</td><td>VSV312, следуйте прямо на точку AKBOK</td><td>VSV312, proceed direct AKBOK</td></tr>
+<tr><td>Vectoring & speed control</td><td>KZR1521, левым курс 250, векторение к ILS ВПП 22, скорость 210 узлов</td><td>KZR1521, turn left heading 250, vectors for ILS runway 22, reduce speed 210 knots</td></tr>
+<tr><td>ILS approach clearance</td><td>KZR1521, правым курс 250, заход ILS ВПП 22 разрешаю, доложите захват курсового</td><td>KZR1521, turn right heading 250, cleared ILS approach runway 22, report established on localizer</td></tr>
+<tr><td>Transfer to Tower</td><td>KZR1521, обслуживание по локатору завершено, работайте с Астана-Вышка 135,5</td><td>KZR1521, radar service terminated, contact Astana Tower 135.5</td></tr>
+<tr><td>Holding instructions</td><td>VSV312, следуйте в зону ожидания над точкой …, эшелон 110, правые развороты, ожидаемое время захода 0845</td><td>VSV312, hold at …, flight level 110, right hand turns, expect approach time 0845</td></tr>
+<tr><td>Loss of identification</td><td>KZR1521, опознавание потеряно, проверьте код ответчика 7205</td><td>KZR1521, identification lost, recycle squawk 7205</td></tr>
 </tbody>
 </table></div>
 </article>
