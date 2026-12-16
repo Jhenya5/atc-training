@@ -1,6 +1,6 @@
 /* Чек-листы: превращает символ ☐ в отмечаемый флажок. Отметки хранятся в браузере студента (localStorage) и общие для RU/UZ/EN. */
 (function(){
-  var L={ru:['Повторено','из'],uz:['Takrorlandi','dan'],en:['Reviewed','of']};
+  var L={ru:['Повторено','из'],uz:['Takrorlandi','dan'],kk:['Қайталанды','ішінен'],en:['Reviewed','of']};
   var css='.chk{display:inline-flex;gap:.55em;align-items:flex-start;cursor:pointer}.chk input{margin:.3em 0 0;width:1.05em;height:1.05em;flex:none;cursor:pointer;accent-color:var(--accent,#1f6feb)}.chk input:checked+span{opacity:.6;text-decoration:line-through}li.chk-li{list-style:none;margin-left:-1.2em}.chk-count{margin:0 0 14px;font-size:.92em;opacity:.8}.chk-count b{font-variant-numeric:tabular-nums}@media print{.chk-count{display:none}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var base='chk:'+location.pathname.replace(/index\.html$/,'')+':';
@@ -52,7 +52,7 @@
   var starts=document.querySelectorAll('section.start');
   if(starts.length){
     var sk='start-hide:'+location.pathname.replace(/index\.html$/,'');
-    var SL={ru:['Свернуть','Показать шаги'],uz:['Yig‘ish','Qadamlarni ko‘rsatish'],en:['Hide','Show steps']};
+    var SL={ru:['Свернуть','Показать шаги'],uz:['Yig‘ish','Qadamlarni ko‘rsatish'],kk:['Жасыру','Қадамдарды көрсету'],en:['Hide','Show steps']};
     var sc=document.createElement('style');
     sc.textContent='.start-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.start-hd h2{margin:0}.start.is-collapsed .start-hd{margin:0}.start.is-collapsed ol,.start.is-collapsed .note{display:none}.start-tog{font:500 13px var(--sans,system-ui,sans-serif);padding:5px 11px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--muted);cursor:pointer;white-space:nowrap}.start-tog:hover{color:var(--accent);border-color:var(--accent)}';
     document.head.appendChild(sc);
