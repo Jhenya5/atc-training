@@ -43,10 +43,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="muted" style="margin:0 0 12px;font-size:14px">Если студент не доделал тест или нужно пересдать его в том же браузере, отправьте ему ссылку или код сброса. Код действует сегодня и завтра (UTC); пароль инструктора не раскрывается.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
 <label style="display:grid;gap:4px;font-size:14px;font-weight:500">Тест<select id="rstTest" style="padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--sans)">
-<option value="uztt-test-v1|../S1/test/">S1 — входной тест</option>
-<option value="uztt-test-s2v1|../S2/test/">S2 — тест TWR</option>
-<option value="uztt-test-s3v1|../S3/test/">S3 — тест APP</option>
-<option value="uztr-test-c1v1|../CTR/test/">C1 — тест CTR</option>
+<option value="uztt-test-v1|../uz/S1/test/">Узбекистан: S1 — входной тест</option>
+<option value="uztt-test-s2v1|../uz/S2/test/">Узбекистан: S2 — тест TWR</option>
+<option value="uztt-test-s3v1|../uz/S3/test/">Узбекистан: S3 — тест APP</option>
+<option value="uztr-test-c1v1|../uz/CTR/test/">Узбекистан: C1 — тест CTR</option>
+<option value="kz-s1-test-v1|../kz/S1/test/">Казахстан: S1 — входной тест (UACC / UAAA)</option>
 </select></label>
 <label style="display:grid;gap:4px;font-size:14px;font-weight:500">VATSIM CID <span class="muted" style="font-weight:400">(необязательно)</span><input id="rstCid" type="text" inputmode="numeric" placeholder="любой студент" style="padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:15px var(--mono);width:170px"></label>
 </div>
@@ -79,7 +80,7 @@ function init(ALL){
   document.getElementById("key").innerHTML="<tr><th>№</th><th>Вопрос (№ в банке)</th><th>Ответ</th></tr>"+D.q.map(function(q,i){return "<tr><td class=n>"+(i+1)+"</td><td>"+esc(q.ru.q)+" <span class=muted>("+q.bank+")</span></td><td class=mono>"+q.a+") "+esc(q.ru.o["ABCD".indexOf(q.a)])+"</td></tr>"}).join("")}
  function check(){var v=inp.value,o=document.getElementById("out");if(!v.trim()){o.innerHTML="";return}
   var parts=v.split("|").map(function(s){return s.trim()});var pre=(parts[0]||"").toUpperCase().replace(/\s+/g,"");
-  var auto=null;V.forEach(function(x){if(pre===x.prefix)auto=x});if(auto&&auto!==cur)pick(auto);
+  var auto=null;V.forEach(function(x){if(pre===x.prefix)auto=x});if(!auto&&pre==="KZ-S1V1")auto=V[0];if(auto&&auto!==cur)pick(auto);
   var D=cur.d,N=D.q.length,letters=(parts[parts.length-1]||"").replace(/\s+/g,"").toUpperCase();
   if(!new RegExp("^[A-D-]{"+N+"}$").test(letters)){o.innerHTML='<div class="res fail">Код не распознан: нужно '+N+' символов A–D или «-» в последней части кода.</div>';return}
   var ok=0,rows="",byT={};D.q.forEach(function(q,i){var g=letters[i],r=g===q.a;if(r)ok++;var t=D.topics[q.topic];byT[t]=byT[t]||[0,0];byT[t][1]++;if(r)byT[t][0]++;
