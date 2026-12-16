@@ -144,6 +144,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
 .wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
 </style>
 </head>
 <body>
@@ -181,7 +182,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   </nav>
 
   <main>
-    <article class="pane" data-doc="amat" data-lang="ru">
+    <section class="pane" data-doc="amat" data-lang="ru">
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#amat_ru-1">1. Подключение к VATSIM на позиции APP и RADAR</a></li><li><a href="#amat_ru-2">2. Назначение ДПП (APP) и ДПК (RADAR), правило top-down</a></li><li><a href="#amat_ru-3">3. Технология работы на Подходе и Круге</a></li><li><a href="#amat_ru-4">4. Радиолокационное опознавание</a></li><li><a href="#amat_ru-5">5. Интервалы эшелонирования в зоне APP</a></li><li><a href="#amat_ru-6">6. QNH, QFE, QNE. Высота и эшелон перехода</a></li><li><a href="#amat_ru-7">7. Векторение и минимальная высота векторения (MRVA)</a></li><li><a href="#amat_ru-8">8. Управление скоростью</a></li><li><a href="#amat_ru-9">9. Зона ожидания (Holding)</a></li><li><a href="#amat_ru-10">10. Аварийные ситуации и топливо</a></li></ol></nav>
+<article class="doc">
 <p>Учебные материалы этапа S3 (Approach / ДПП и ДПК — Подход и Круг) охватывают теорию радиолокационного управления в районе аэродрома (TMA): опознавание, эшелонирование, векторение, управление скоростью, зоны ожидания, QNH/QNE и аварийные ситуации. Местные процедуры Астаны (UACC) и Алматы (UAAA) вынесены во <a class="xref" href="#local" data-x="aloc">вкладку «Местные процедуры»</a>.</p>
 
 <h2 id="amat_ru-1">1. Подключение к VATSIM на позиции APP и RADAR</h2>
@@ -262,7 +265,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>MINIMUM FUEL vs MAYDAY FUEL:</strong> <code>MINIMUM FUEL</code> означает, что экипаж не может принять дополнительную задержку (не аварийная ситуация, но приоритет в очереди); <code>MAYDAY FUEL</code> — расчётный остаток топлива при посадке меньше окончательного резерва (бедствие, немедленный приоритет).</li>
 </ul>
 </article>
-    <article class="pane" data-doc="amat" data-lang="kk" hidden>
+</section>
+    <section class="pane" data-doc="amat" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#amat_kk-1">1. VATSIM желісінде APP және RADAR позициясына қосылу</a></li><li><a href="#amat_kk-2">2. Радарлық тану және эшелондау</a></li><li><a href="#amat_kk-3">3. QNH/QNE, векторлау, жылдамдық және күту аймағы</a></li></ol></nav>
+<article class="doc">
 <p>S3 кезеңінің (Approach / Жақындау және Круг) оқу материалдары TMA аймағында радарлық басқару теориясын қамтиды: тану (опознавание), эшелондау, векторлау, жылдамдықты басқару, күту аймақтары және төтенше жағдайлар. Астана мен Алматы деректері <a class="xref" href="#local" data-x="aloc">«Жергілікті ережелер»</a> бөлімінде.</p>
 
 <h2 id="amat_kk-1">1. VATSIM желісінде APP және RADAR позициясына қосылу</h2>
@@ -290,7 +296,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Апаттық кодтар:</strong> <code>7700</code> (MAYDAY), <code>7600</code> (байланыс жоғалуы), <code>7500</code>; <code>MAYDAY FUEL</code> — апаттық отын қалдығы.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="amat" data-lang="en" hidden>
+</section>
+    <section class="pane" data-doc="amat" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#amat_en-1">1. Connecting to VATSIM as APP / RADAR</a></li><li><a href="#amat_en-2">2. Identification, Separation &amp; Top-Down</a></li><li><a href="#amat_en-3">3. Vectoring, Speed, Holding &amp; Emergencies</a></li></ol></nav>
+<article class="doc">
 <p>Stage S3 (Approach &amp; Radar) materials cover terminal radar control theory: identification, separation, vectoring, speed control, holding, QNH/QNE and emergencies. Local TMA procedures for Astana (UACC) and Almaty (UAAA) are in the <a class="xref" href="#local" data-x="aloc">Local Procedures tab</a>.</p>
 
 <h2 id="amat_en-1">1. Connecting to VATSIM as APP / RADAR</h2>
@@ -319,8 +328,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Emergencies:</strong> <code>7700</code> (MAYDAY), <code>7600</code> (radio failure), <code>7500</code> (hijack). <code>MAYDAY FUEL</code> is a distress condition (landing fuel below final reserve).</li>
 </ul>
 </article>
+</section>
 
-    <article class="pane" data-doc="aloc" data-lang="ru" hidden>
+    <section class="pane" data-doc="aloc" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aloc_ru-1">1. Структура TMA и частоты (eAIP ENR 2.1)</a></li><li><a href="#aloc_ru-2">2. Особенности Астаны (UACC)</a></li><li><a href="#aloc_ru-3">3. Особенности Алматы (UAAA)</a></li></ol></nav>
+<article class="doc">
 <p>Данные приведены по официальному <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">eAIP РК (ENR 2.1 и AD 2, ans.kz)</a> для <strong>Астаны (UACC)</strong> и <strong>Алматы (UAAA)</strong>.</p>
 
 <h2 id="aloc_ru-1">1. Структура TMA и частоты (eAIP ENR 2.1)</h2>
@@ -352,7 +364,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Рубеж передачи на TWR:</strong> после выхода на курсовой луч ILS и снижения на высоту входа в глиссаду борт передаётся <code>Алматы-Вышка (119.400)</code> с фразой о завершении радиолокационного обслуживания.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="aloc" data-lang="kk" hidden>
+</section>
+    <section class="pane wide" data-doc="aloc" data-lang="kk" hidden>
+<article class="doc">
 <p>Деректер ресми <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">ҚР eAIP (ENR 2.1 және AD 2, ans.kz)</a> бойынша келтірілген.</p>
 <div class="tw"><table>
 <thead><tr><th>Аймақ</th><th>Астана (UACC)</th><th>Алматы (UAAA)</th></tr></thead>
@@ -367,7 +381,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Алматы (UAAA):</strong> оңтүстігінде биік Іле Алатауы таулары орналасқан — барлық векторлау және күту аймақтары әуеайлақтан <strong>солтүстікке</strong> қарай орындалады. Параллель <code>05L/23R</code> және <code>05R/23L</code> (~215 м) <strong>бір кезекпен</strong> қондырылады.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="aloc" data-lang="en" hidden>
+</section>
+    <section class="pane wide" data-doc="aloc" data-lang="en" hidden>
+<article class="doc">
 <p>Verified against official <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">Kazakhstan eAIP (ENR 2.1 &amp; AD 2, ans.kz)</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>Airspace</th><th>Astana (UACC)</th><th>Almaty (UAAA)</th></tr></thead>
@@ -383,8 +399,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Almaty (UAAA):</strong> Trans-Ili Alatau mountain range rises immediately south of the airport — all vectoring, holding and missed approaches stay <strong>north</strong> of the field and strictly above MRVA. Parallel runways <code>05L/23R</code> and <code>05R/23L</code> (~215 m spacing) are sequenced as a <strong>single arrival stream</strong>.</li>
 </ul>
 </article>
+</section>
 
-    <article class="pane" data-doc="aphr" data-lang="ru" hidden>
+    <section class="pane wide" data-doc="aphr" data-lang="ru" hidden>
+<article class="doc">
 <p>Типовая фразеология диспетчера Подхода / Круга (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) по ICAO Doc 4444.</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
@@ -401,7 +419,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
-    <article class="pane" data-doc="aphr" data-lang="kk" hidden>
+</section>
+    <section class="pane wide" data-doc="aphr" data-lang="kk" hidden>
+<article class="doc">
 <p>Подход / Круг диспетчерінің үлгілік фразеологиясы (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) по ICAO Doc 4444.</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
@@ -418,7 +438,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
-    <article class="pane" data-doc="aphr" data-lang="en" hidden>
+</section>
+    <section class="pane wide" data-doc="aphr" data-lang="en" hidden>
+<article class="doc">
 <p>Standard Approach / Radar phraseology (<code>UACC_APP 124.6</code>, <code>UACC_R_APP 120.7</code>, <code>UAAA_APP 118.3</code>, <code>UAAA_R_APP 126.8</code>) по ICAO Doc 4444.</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
@@ -435,8 +457,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
+</section>
 
-    <article class="pane" data-doc="aexam" data-lang="ru" hidden>
+    <section class="pane" data-doc="aexam" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aexam_ru-1">1. Путь к рейтингу S3 (Approach)</a></li><li><a href="#aexam_ru-2">2. Чек-лист готовности к экзамену S3</a></li></ol></nav>
+<article class="doc">
 <h2 id="aexam_ru-1">1. Путь к рейтингу S3 (Approach)</h2>
 <ol>
 <li><strong>Консолидация S2:</strong> отработка необходимых часов на <code>TWR</code> по программе VATRUS (отслеживайте в <a href="../../progress/">трекере прогресса</a>).</li>
@@ -457,7 +482,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Пройти тест S3 (KZ-S3V1) →</a></p>
 </article>
-    <article class="pane" data-doc="aexam" data-lang="kk" hidden>
+</section>
+    <section class="pane" data-doc="aexam" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#aexam_kk-1">1. S3 (Approach) рейтингіне дайындық</a></li></ol></nav>
+<article class="doc">
 <h2 id="aexam_kk-1">1. S3 (Approach) рейтингіне дайындық</h2>
 <ol>
 <li><strong>S2 тәжірибесін бекіту:</strong> TWR позициясында сағат жинау (<a href="../../progress/">прогресс трекері</a>).</li>
@@ -466,7 +494,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ol>
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">S3 тестін тапсыру (KZ-S3V1) →</a></p>
 </article>
-    <article class="pane" data-doc="aexam" data-lang="en" hidden>
+</section>
+    <section class="pane" data-doc="aexam" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#aexam_en-1">1. Path to S3 (Approach) Rating</a></li></ol></nav>
+<article class="doc">
 <h2 id="aexam_en-1">1. Path to S3 (Approach) Rating</h2>
 <ol>
 <li><strong>S2 consolidation:</strong> complete required Tower hours (<a href="../../progress/">Progress Tracker</a>).</li>
@@ -475,6 +506,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ol>
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take S3 Test (KZ-S3V1) →</a></p>
 </article>
+</section>
   </main>
 
   <footer class="foot">

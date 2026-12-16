@@ -144,6 +144,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
 .wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
 </style>
 </head>
 <body>
@@ -181,7 +182,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   </nav>
 
   <main>
-    <article class="pane" data-doc="tmat" data-lang="ru">
+    <section class="pane" data-doc="tmat" data-lang="ru">
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#tmat_ru-1">1. Подключение к VATSIM на позицию TWR</a></li><li><a href="#tmat_ru-2">2. Назначение ДП и роль в системе ОВД</a></li><li><a href="#tmat_ru-3">3. Технология работы на ДП</a></li><li><a href="#tmat_ru-4">4. Фразеология ДП</a></li><li><a href="#tmat_ru-5">5. Чтение аэродромных и посадочных карт eAIP РК</a></li><li><a href="#tmat_ru-6">6. Рабочая ВПП и параллельные ВПП</a></li><li><a href="#tmat_ru-7">7. Разрешения на взлёт и посадку</a></li><li><a href="#tmat_ru-8">8. Эшелонирование в зоне взлёта и посадки</a></li><li><a href="#tmat_ru-9">9. Классификация ВС по скорости захода (Vat)</a></li><li><a href="#tmat_ru-10">10. Полёты ПВП (VFR) в зоне CTR</a></li><li><a href="#tmat_ru-11">11. Метеорология для Вышки</a></li><li><a href="#tmat_ru-12">12. Нештатные и аварийные ситуации на ДП</a></li></ol></nav>
+<article class="doc">
 <p>Учебные материалы этапа S2 (Tower / Диспетчер посадки — ДП) охватывают теорию управления взлётом, посадкой и движением в диспетчерской зоне аэродрома (CTR). Местные процедуры Астаны (UACC) и Алматы (UAAA) вынесены во <a class="xref" href="#local" data-x="tloc">вкладку «Местные процедуры»</a>.</p>
 
 <h2 id="tmat_ru-1">1. Подключение к VATSIM на позицию TWR</h2>
@@ -307,7 +310,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Занятие ВПП без разрешения (Runway incursion):</strong> немедленно остановить заходящий борт (Go-around) или прервать разбег взлетающего (Stop take-off immediately), затем разобраться с нарушителем.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="tmat" data-lang="kk" hidden>
+</section>
+    <section class="pane" data-doc="tmat" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#tmat_kk-1">1. VATSIM желісінде TWR позициясына қосылу</a></li><li><a href="#tmat_kk-2">2. Мұнараның (TWR) мақсаты және ӘҚҚ жүйесіндегі рөлі</a></li><li><a href="#tmat_kk-3">3. TWR жұмыс технологиясы</a></li><li><a href="#tmat_kk-4">4. Фразеология негіздері</a></li><li><a href="#tmat_kk-5">5. ҚР eAIP карталарын оқу</a></li><li><a href="#tmat_kk-6">6. Жұмыс ҰҚЖ және параллель ҰҚЖ</a></li><li><a href="#tmat_kk-7">7. Ұшу және қону рұқсаттары</a></li><li><a href="#tmat_kk-8">8. Ұшу және қону аймағындағы эшелондау</a></li><li><a href="#tmat_kk-9">9. ӘК санаттары (Vat) және ПВП (VFR)</a></li><li><a href="#tmat_kk-10">10. Метеорология және төтенше жағдайлар</a></li></ol></nav>
+<article class="doc">
 <p>S2 кезеңінің (Tower / Мұнара диспетчері) оқу материалдары ұшу, қону және әуеайлақтың диспетчерлік аймағындағы (CTR) қозғалысты басқару теориясын қамтиды. Астана (UACC) мен Алматы (UAAA) әуежайларының жергілікті ережелері <a class="xref" href="#local" data-x="tloc">«Жергілікті ережелер»</a> бөлімінде берілген.</p>
 
 <h2 id="tmat_kk-1">1. VATSIM желісінде TWR позициясына қосылу</h2>
@@ -382,7 +388,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Сквок кодтары: <code>7700</code> — апат (MAYDAY), <code>7600</code> — байланыс жоғалуы, <code>7500</code> — заңсыз араласу.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="tmat" data-lang="en" hidden>
+</section>
+    <section class="pane" data-doc="tmat" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#tmat_en-1">1. Connecting to VATSIM as TWR</a></li><li><a href="#tmat_en-2">2. Role of Tower (TWR) in ATC</a></li><li><a href="#tmat_en-3">3. Tower Workflow</a></li><li><a href="#tmat_en-4">4. Tower Phraseology Rules</a></li><li><a href="#tmat_en-5">5. Reading Kazakhstan eAIP Charts</a></li><li><a href="#tmat_en-6">6. Active Runway &amp; Parallel Runways</a></li><li><a href="#tmat_en-7">7. Take-off &amp; Landing Clearances</a></li><li><a href="#tmat_en-8">8. Separation in the Take-off &amp; Landing Zone</a></li><li><a href="#tmat_en-9">9. Aircraft Approach Categories (Vat) &amp; VFR</a></li><li><a href="#tmat_en-10">10. Meteorology &amp; Emergencies</a></li></ol></nav>
+<article class="doc">
 <p>Stage S2 (Tower) training materials cover aerodrome control theory: runway operations, wake turbulence separation, phraseology, VFR traffic and meteorology. Local procedures for Astana (UACC) and Almaty (UAAA) are in the <a class="xref" href="#local" data-x="tloc">Local Procedures tab</a>.</p>
 
 <h2 id="tmat_en-1">1. Connecting to VATSIM as TWR</h2>
@@ -460,8 +469,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Emergency squawks: <code>7700</code> (MAYDAY / distress), <code>7600</code> (radio failure), <code>7500</code> (unlawful interference).</li>
 </ul>
 </article>
+</section>
 
-    <article class="pane" data-doc="tloc" data-lang="ru" hidden>
+    <section class="pane" data-doc="tloc" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#tloc_ru-1">1. Сводка позиций, частот и зон CTR</a></li><li><a href="#tloc_ru-2">2. Астана (UACC): ВПП, ILS и TORA от пересечений</a></li><li><a href="#tloc_ru-3">3. Алматы (UAAA): параллельные ВПП, ILS и TORA</a></li><li><a href="#tloc_ru-4">4. Рубежи передачи управления</a></li></ol></nav>
+<article class="doc">
 <p>Данные приведены по действующему <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> для двух базовых учебных аэродромов: <strong>Астана (UACC)</strong> и <strong>Алматы (UAAA)</strong>.</p>
 
 <h2 id="tloc_ru-1">1. Сводка позиций, частот и зон CTR</h2>
@@ -539,7 +551,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>От TWR к GND:</strong> после полного освобождения ВПП и пересечения линии ожидания ВПП (Астана: <code>119.600</code>; Алматы: <code>121.700</code>).</li>
 </ul>
 </article>
-    <article class="pane" data-doc="tloc" data-lang="kk" hidden>
+</section>
+    <section class="pane" data-doc="tloc" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#tloc_kk-1">1. Астана (UACC) және Алматы (UAAA) жиіліктері мен CTR</a></li><li><a href="#tloc_kk-2">2. Астана (UACC): ҰҚЖ 04/22, ILS және LVP</a></li><li><a href="#tloc_kk-3">3. Алматы (UAAA): параллель ҰҚЖ, ILS және LVP</a></li></ol></nav>
+<article class="doc">
 <p>Деректер ресми <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">ҚР eAIP (ans.kz)</a> бойынша келтірілген.</p>
 
 <h2 id="tloc_kk-1">1. Астана (UACC) және Алматы (UAAA) жиіліктері мен CTR</h2>
@@ -571,7 +586,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>LVP:</strong> RVR &lt; 550 м; CAT II/III қону үшін негізгі ҰҚЖ — <strong>23L</strong>; RVR &lt; 350 м кезінде 23R/23L басында 180° бұрылысқа тыйым салынады.</li>
 </ul>
 </article>
-    <article class="pane" data-doc="tloc" data-lang="en" hidden>
+</section>
+    <section class="pane" data-doc="tloc" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#tloc_en-1">1. Positions, Frequencies &amp; CTR Boundaries</a></li><li><a href="#tloc_en-2">2. Astana (UACC): Runway 04/22, ILS &amp; LVP</a></li><li><a href="#tloc_en-3">3. Almaty (UAAA): Parallel Runways, ILS &amp; LVP</a></li></ol></nav>
+<article class="doc">
 <p>All figures are verified against the current <a href="https://www.ans.kz/AIP/eAIP/2026-11-26-AIRAC/html/index-ru-RU.html" target="_blank" rel="noopener">Kazakhstan eAIP (ans.kz)</a> for <strong>Astana (UACC)</strong> and <strong>Almaty (UAAA)</strong>.</p>
 
 <h2 id="tloc_en-1">1. Positions, Frequencies &amp; CTR Boundaries</h2>
@@ -606,8 +624,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>High terrain to the south:</strong> Trans-Ili Alatau mountains lie immediately south of Almaty — circuits and missed approaches stay north of the field.</li>
 </ul>
 </article>
+</section>
 
-    <article class="pane" data-doc="tphr" data-lang="ru" hidden>
+    <section class="pane wide" data-doc="tphr" data-lang="ru" hidden>
+<article class="doc">
 <p>Ниже приведены типовые фразы диспетчера Вышки (<code>UACC_TWR 135.5</code> и <code>UAAA_TWR 119.4</code>) на русском и английском языках в соответствии с фразеологией ICAO Doc 4444 и правилами РК.</p>
 
 <div class="tw"><table>
@@ -627,7 +647,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
-    <article class="pane" data-doc="tphr" data-lang="kk" hidden>
+</section>
+    <section class="pane wide" data-doc="tphr" data-lang="kk" hidden>
+<article class="doc">
 <p>Төменде <code>UACC_TWR 135.5</code> және <code>UAAA_TWR 119.4</code> мұнара диспетчерінің ICAO Doc 4444 бойынша орыс және ағылшын тілдеріндегі үлгілік фразалары берілген.</p>
 
 <div class="tw"><table>
@@ -647,7 +669,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
-    <article class="pane" data-doc="tphr" data-lang="en" hidden>
+</section>
+    <section class="pane wide" data-doc="tphr" data-lang="en" hidden>
+<article class="doc">
 <p>Standard Tower phraseology examples for <code>UACC_TWR 135.5</code> and <code>UAAA_TWR 119.4</code> (ICAO Doc 4444).</p>
 
 <div class="tw"><table>
@@ -667,8 +691,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 </article>
+</section>
 
-    <article class="pane" data-doc="texam" data-lang="ru" hidden>
+    <section class="pane" data-doc="texam" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#texam_ru-1">1. Путь к рейтингу S2 (Tower)</a></li><li><a href="#texam_ru-2">2. Чек-лист готовности к экзамену S2</a></li></ol></nav>
+<article class="doc">
 <h2 id="texam_ru-1">1. Путь к рейтингу S2 (Tower)</h2>
 <ol>
 <li><strong>Консолидация S1:</strong> отработка практики на <code>DEL / GND</code> и соблюдение сроков/часов по программе VATRUS (проверь свой прогресс в <a href="../../progress/">трекере прогресса</a>).</li>
@@ -690,7 +717,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Пройти тест S2 (KZ-S2V1) →</a></p>
 </article>
-    <article class="pane" data-doc="texam" data-lang="kk" hidden>
+</section>
+    <section class="pane" data-doc="texam" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#texam_kk-1">1. S2 (Tower) рейтингіне дайындық қадамдары</a></li></ol></nav>
+<article class="doc">
 <h2 id="texam_kk-1">1. S2 (Tower) рейтингіне дайындық қадамдары</h2>
 <ol>
 <li><strong>S1 тәжірибесін бекіту:</strong> <code>DEL / GND</code> позицияларында тәжірибе жинау (<a href="../../progress/">прогресс трекері</a>).</li>
@@ -699,7 +729,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ol>
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">S2 тестін тапсыру (KZ-S2V1) →</a></p>
 </article>
-    <article class="pane" data-doc="texam" data-lang="en" hidden>
+</section>
+    <section class="pane" data-doc="texam" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#texam_en-1">1. Path to S2 (Tower) Rating</a></li></ol></nav>
+<article class="doc">
 <h2 id="texam_en-1">1. Path to S2 (Tower) Rating</h2>
 <ol>
 <li><strong>S1 consolidation:</strong> complete required DEL/GND hours and timeline per VATRUS policy (track your progress in the <a href="../../progress/">Progress Tracker</a>).</li>
@@ -708,6 +741,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ol>
 <p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take S2 Test (KZ-S2V1) →</a></p>
 </article>
+</section>
   </main>
 
   <footer class="foot">
