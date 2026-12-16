@@ -112,7 +112,7 @@ rules:["Practice version of the entrance test: 30 questions on 10 topics from th
 honest:"Try not to look at the materials, and test yourself honestly. The test shows what you already know and what to review before the training session.",name:"First and last name",cid:"VATSIM CID",start:"Start test",errName:"Enter your name and CID (digits only).",
 answered:"Answered",left:"Time left",finish:"Finish test",confirmText:"You have not answered all the questions. Finish the test?",yes:"Finish",no:"Back to the test",
 doneTitle:"Test finished",sending:"Sending your answers to the instructor…",sent:"Your answers have been sent to the instructor.",sendFail:"Your answers could not be sent automatically.",doneText:"Just in case, copy the code below and send it to the instructor on Discord (Central Asian FSS).",copy:"Copy code",copied:"Copied",doneNote:"The instructor will tell you the result. Correct answers are not shown on this page.",timeout:"Time is up."}};
-var FORM="https://docs.google.com/forms/d/e/1FAIpQLScTgzro5PusHZGac7WVo60BNTb9xA2sr4xNAs8X5dONZ76v0Q/formResponse",sendState="";
+var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdIYuH0kXAYSMpgrE7aVHHKSnV-U-V3CkKwJP2VhZ5xPvWB2A/formResponse",sendState="";
 var lang="ru",ans=new Array(D.q.length).fill(null),end=0,timer=null,finished=false,K="uaaa-s1-test-v1";
 function save(){try{localStorage.setItem(K,JSON.stringify({ans:ans,end:end,finished:finished,sendState:sendState,nm:nm.value,cid:cid.value,lang:lang}))}catch(e){}}
 var $=function(i){return document.getElementById(i)},nm=$("nm"),cid=$("cid");
