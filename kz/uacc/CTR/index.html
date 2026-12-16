@@ -143,8 +143,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
-.wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
+.pane.wide{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -166,25 +165,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     </div>
   </header>
 
-  <div class="metar" aria-live="polite">
-    <span class="wx-sw" role="group" aria-label="Airport METAR"><button type="button" data-icao="UACC" aria-pressed="true">UACC</button></span>
-    <span class="m-lbl">METAR</span>
-    <code id="metar">…</code>
-    <span class="m-age" id="metar-age"></span>
-  </div>
+  <div class="strip" aria-label="UACN"><div><b>UACN</b>Астана-Контроль / Astana Control</div><div><b>A1C</b>132.500</div><div><b>A2C</b>133.100</div><div><b>A3C</b>132.800</div><div><b>A4C</b>124.100</div><div><b>CLASS C</b>FL120–FL510</div><div><b>RVSM</b>FL290–FL410</div></div>
+  <div class="metar" aria-live="polite"><b>METAR UACC</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
+<section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Завершите консолидацию S3 (APP)</b><span>Проверьте часы и требования этапа в <a href="../../../progress/">трекере прогресса</a>.</span></li><li><b>Изучите теорию C1 (CTR)</b><span>Прочитайте <a href="#materials">Учебные материалы</a> и <a href="#local">местные процедуры Астаны (UACC)</a>.</span></li><li><b>Отработайте фразеологию и сдайте тест</b><span>Разберите <a href="#phraseology">фразеологию</a> и пройдите <a href="test/">тест UACC-C1V1</a> (от 80%).</span></li><li><b>Подготовьтесь к тренажёру и экзамену</b><span>Проверьте себя по чек-листу во вкладке <a href="#exam">К экзамену</a> и выходите на сессии Sweatbox.</span></li></ol></section>
+<section class="start" data-l="kk" hidden><h2>Неден бастау керек</h2><ol><li><b>S3 (APP) тәжірибесін бекітіңіз</b><span>Сағаттар мен талаптарды <a href="../../../progress/">прогресс трекерінде</a> тексеріңіз.</span></li><li><b>C1 (CTR) теориясын оқыңыз</b><span><a href="#materials">Оқу материалдары</a> мен <a href="#local">Астана (UACC) жергілікті ережелерін</a> меңгеріңіз.</span></li><li><b>Фразеология және тест</b><span><a href="#phraseology">Фразеологияны</a> қарап, <a href="test/">UACC-C1V1 тестін</a> тапсырыңыз (≥ 80%).</span></li><li><b>Емтиханға дайындалыңыз</b><span><a href="#exam">Емтиханға</a> бөліміндегі чек-парақ бойынша тексеріп, Sweatbox-қа шығыңыз.</span></li></ol></section>
+<section class="start" data-l="en" hidden><h2>Where to start</h2><ol><li><b>Complete S3 (APP) consolidation</b><span>Verify your hours and milestones in the <a href="../../../progress/">Progress Tracker</a>.</span></li><li><b>Study C1 (CTR) theory</b><span>Read <a href="#materials">Training materials</a> and <a href="#local">Astana (UACC) local procedures</a>.</span></li><li><b>Practice phraseology &amp; pass the test</b><span>Review <a href="#phraseology">phraseology</a> and pass <a href="test/">UACC-C1V1</a> (≥ 80%).</span></li><li><b>Prepare for Sweatbox &amp; CPT</b><span>Use the <a href="#exam">Exam prep</a> checklist before your instructor sessions.</span></li></ol></section>
+  <div id="tabs-anchor" aria-hidden="true"></div>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы курса CTR">
+  <div class="tabs" role="tablist" aria-label="Разделы курса CTR">
     <button type="button" role="tab" data-doc="cmat" aria-selected="true" data-ru="Учебные материалы" data-kk="Оқу материалдары" data-en="Training materials">Учебные материалы</button>
     <button type="button" role="tab" data-doc="cloc" aria-selected="false" data-ru="Местные процедуры" data-kk="Жергілікті ережелер" data-en="Local procedures">Местные процедуры</button>
     <button type="button" role="tab" data-doc="cphr" aria-selected="false" data-ru="Фразеология" data-kk="Фразеология" data-en="Phraseology">Фразеология</button>
     <button type="button" role="tab" data-doc="cexam" aria-selected="false" data-ru="К экзамену" data-kk="Емтиханға" data-en="Exam prep">К экзамену</button>
-    <a class="tab-link" href="test/" data-ru="Тест C1 →" data-kk="C1 тесті →" data-en="C1 Test →">Тест C1 →</a>
-  </nav>
+    <a class="tab-link" href="test/" data-ru="Тест ↗" data-kk="Тест ↗" data-en="Test ↗">Тест ↗</a>
+  </div>
 
   <main>
 <section class="pane" data-doc="cmat" data-lang="ru">
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Подключение и взаимодействие РДЦ</a></li><li><a href="#cmat_ru-2">2. RVSM, карты ENR и расчёт пересечения эшелона</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Учебные материалы этапа C1 (CTR / РДЦ — <code>UACC_CTR</code>, РПИ Астана (UACN)): структура РПИ, координация границ, RVSM, полукруговое правило, чтение карт ENR и расчёт интервала при пересечении встречного эшелона.</p>
 <h2 id="cmat_ru-1">1. Подключение и взаимодействие РДЦ</h2>
 <ul>
@@ -200,14 +199,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="cmat" data-lang="kk" hidden>
-<article class="doc"><h2 id='cmat_kk-1'>1. Астана РПИ (UACN) (C1) теориясы</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, Range <strong>600 NM</strong>.</li><li>RVSM (FL290–FL410): <code>W</code> (10-өріс), 1000 ft / 2000 ft. Формула: <code>D = МИН + V<sub>сбл</sub> × (t + t<sub>реакц</sub>)</code>.</li></ul></article>
+<article class="prose"><h2 id='cmat_kk-1'>1. Астана РПИ (UACN) (C1) теориясы</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, Range <strong>600 NM</strong>.</li><li>RVSM (FL290–FL410): <code>W</code> (10-өріс), 1000 ft / 2000 ft. Формула: <code>D = МИН + V<sub>сбл</sub> × (t + t<sub>реакц</sub>)</code>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="cmat" data-lang="en" hidden>
-<article class="doc"><h2 id='cmat_en-1'>1. Astana FIR (UACN) (C1) Theory</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, max Range <strong>600 NM</strong>, top-down over offline TMA/CTR, <code>RU-CEN_FSS</code> above.</li><li>RVSM (FL290–FL410): <code>W</code> in item 10, 1000 ft / 2000 ft. Crossing formula: <code>D = MIN + V<sub>close</sub> × (t + t<sub>react</sub>)</code>.</li></ul></article>
+<article class="prose"><h2 id='cmat_en-1'>1. Astana FIR (UACN) (C1) Theory</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, max Range <strong>600 NM</strong>, top-down over offline TMA/CTR, <code>RU-CEN_FSS</code> above.</li><li>RVSM (FL290–FL410): <code>W</code> in item 10, 1000 ft / 2000 ft. Crossing formula: <code>D = MIN + V<sub>close</sub> × (t + t<sub>react</sub>)</code>.</li></ul></article>
 </section>
 <section class="pane" data-doc="cloc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cloc_ru-1">1. РПИ Астана (UACN) — границы и классы (eAIP ENR 2.1)</a></li><li><a href="#cloc_ru-2">2. Секторы и частоты РПИ Астана (UACN)</a></li><li><a href="#cloc_ru-3">3. Смежные РПИ</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <h2 id="cloc_ru-1">1. РПИ Астана (UACN) — границы и классы (eAIP ENR 2.1)</h2>
 <ul>
 <li><strong>Вертикальные границы:</strong> <strong>GND – UNL</strong>.</li>
@@ -225,13 +224,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="cloc" data-lang="kk" hidden>
-<article class="doc"><h2 id='cloc_kk-1'>1. Астана РПИ (UACN) секторлары (eAIP ENR 2.1)</h2><p>C класы: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Сектор</th><th>Жиілік</th><th>Резерв</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
+<article class="prose"><h2 id='cloc_kk-1'>1. Астана РПИ (UACN) секторлары (eAIP ENR 2.1)</h2><p>C класы: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Сектор</th><th>Жиілік</th><th>Резерв</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
 </section>
 <section class="pane wide" data-doc="cloc" data-lang="en" hidden>
-<article class="doc"><h2 id='cloc_en-1'>1. Astana FIR (UACN) Sectors &amp; Borders (eAIP ENR 2.1)</h2><p>Class C: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Sector</th><th>Primary</th><th>Secondary</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
+<article class="prose"><h2 id='cloc_en-1'>1. Astana FIR (UACN) Sectors &amp; Borders (eAIP ENR 2.1)</h2><p>Class C: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Sector</th><th>Primary</th><th>Secondary</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
 </section>
 <section class="pane wide" data-doc="cphr" data-lang="ru" hidden>
-<article class="doc"><p>Фразеология <code>UACC_CTR</code> (РПИ Астана (UACN)).</p>
+<article class="prose"><p>Фразеология <code>UACC_CTR</code> (РПИ Астана (UACN)).</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
 <tbody>
@@ -244,7 +243,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="cphr" data-lang="kk" hidden>
-<article class="doc"><p><code>UACC_CTR</code> фразеологиясы (Астана РПИ (UACN)).</p>
+<article class="prose"><p><code>UACC_CTR</code> фразеологиясы (Астана РПИ (UACN)).</p>
 <div class="tw"><table>
 <thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
 <tbody>
@@ -257,7 +256,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="cphr" data-lang="en" hidden>
-<article class="doc"><p>ACC phraseology for <code>UACC_CTR</code> (Astana FIR (UACN)).</p>
+<article class="prose"><p>ACC phraseology for <code>UACC_CTR</code> (Astana FIR (UACN)).</p>
 <div class="tw"><table>
 <thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
 <tbody>
@@ -271,7 +270,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="cexam" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cexam_ru-1">Чек-лист готовности к C1 (РПИ Астана (UACN))</a></li></ol></nav>
-<article class="doc"><h2 id="cexam_ru-1">Чек-лист готовности к C1 (РПИ Астана (UACN))</h2>
+<article class="prose"><h2 id="cexam_ru-1">Чек-лист готовности к C1 (РПИ Астана (UACN))</h2>
 <ul class="checklist" data-k="kz-uacc-ctr-exam">
 <li><label><input type="checkbox"> Знаю секторы, частоты и границы РПИ Астана (UACN) (класс C: FL120–FL510).</label></li>
 <li><label><input type="checkbox"> Знаю смежные РПИ, правила пересечения границ и RVSM.</label></li>
@@ -281,17 +280,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="cexam" data-lang="kk" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#cexam_kk-1">C1 дайындық (Астана РПИ (UACN))</a></li></ol></nav>
-<article class="doc"><h2 id="cexam_kk-1">C1 дайындық (Астана РПИ (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UACC-C1V1 тестін тапсыру →</a></p></article>
+<article class="prose"><h2 id="cexam_kk-1">C1 дайындық (Астана РПИ (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UACC-C1V1 тестін тапсыру →</a></p></article>
 </section>
 <section class="pane" data-doc="cexam" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#cexam_en-1">C1 Readiness (Astana FIR (UACN))</a></li></ol></nav>
-<article class="doc"><h2 id="cexam_en-1">C1 Readiness (Astana FIR (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UACC-C1V1 Test →</a></p></article>
+<article class="prose"><h2 id="cexam_en-1">C1 Readiness (Astana FIR (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UACC-C1V1 Test →</a></p></article>
 </section>
   </main>
 
-  <footer class="foot">
-    <p data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды." data-en="For VATSIM simulation only. Not for real-world aviation.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации.</p>
-  </footer>
+  <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
+  <p class="instr"><a class="ibtn" href="../../../instructor/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-ru="Вход для инструктора" data-kk="Нұсқаушыға кіру" data-en="Instructor login">Вход для инструктора</span></a></p>
 </div>
 <script>
 (function(){

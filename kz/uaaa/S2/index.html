@@ -143,8 +143,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
-.wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
+.pane.wide{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -166,25 +165,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     </div>
   </header>
 
-  <div class="metar" aria-live="polite">
-    <span class="wx-sw" role="group" aria-label="Airport METAR"><button type="button" data-icao="UAAA" aria-pressed="true">UAAA</button></span>
-    <span class="m-lbl">METAR</span>
-    <code id="metar">…</code>
-    <span class="m-age" id="metar-age"></span>
-  </div>
+  <div class="strip" aria-label="UAAA"><div><b>UAAA</b>Алматы-Вышка / Almaty Tower</div><div><b>TWR</b>119.400</div><div><b>RADAR</b>126.800</div><div><b>APP</b>118.300</div><div><b>ATIS</b>129.800 / 135.100</div><div><b>RWY</b>05L/23R · 05R/23L</div><div><b>CTR</b>GND–5200 ft</div></div>
+  <div class="metar" aria-live="polite"><b>METAR UAAA</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
+<section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Завершите консолидацию S1 (DEL/GND)</b><span>Проверьте часы и требования этапа в <a href="../../../progress/">трекере прогресса</a>.</span></li><li><b>Изучите теорию S2 (Tower)</b><span>Прочитайте <a href="#materials">Учебные материалы</a> и <a href="#local">местные процедуры Алматы (UAAA)</a>.</span></li><li><b>Отработайте фразеологию и сдайте тест</b><span>Разберите <a href="#phraseology">фразеологию</a> и пройдите <a href="test/">тест UAAA-S2V1</a> (от 80%).</span></li><li><b>Подготовьтесь к тренажёру и экзамену</b><span>Проверьте себя по чек-листу во вкладке <a href="#exam">К экзамену</a> и выходите на сессии Sweatbox.</span></li></ol></section>
+<section class="start" data-l="kk" hidden><h2>Неден бастау керек</h2><ol><li><b>S1 (DEL/GND) тәжірибесін бекітіңіз</b><span>Сағаттар мен талаптарды <a href="../../../progress/">прогресс трекерінде</a> тексеріңіз.</span></li><li><b>S2 (Tower) теориясын оқыңыз</b><span><a href="#materials">Оқу материалдары</a> мен <a href="#local">Алматы (UAAA) жергілікті ережелерін</a> меңгеріңіз.</span></li><li><b>Фразеология және тест</b><span><a href="#phraseology">Фразеологияны</a> қарап, <a href="test/">UAAA-S2V1 тестін</a> тапсырыңыз (≥ 80%).</span></li><li><b>Емтиханға дайындалыңыз</b><span><a href="#exam">Емтиханға</a> бөліміндегі чек-парақ бойынша тексеріп, Sweatbox-қа шығыңыз.</span></li></ol></section>
+<section class="start" data-l="en" hidden><h2>Where to start</h2><ol><li><b>Complete S1 (DEL/GND) consolidation</b><span>Verify your hours and milestones in the <a href="../../../progress/">Progress Tracker</a>.</span></li><li><b>Study S2 (Tower) theory</b><span>Read <a href="#materials">Training materials</a> and <a href="#local">Almaty (UAAA) local procedures</a>.</span></li><li><b>Practice phraseology &amp; pass the test</b><span>Review <a href="#phraseology">phraseology</a> and pass <a href="test/">UAAA-S2V1</a> (≥ 80%).</span></li><li><b>Prepare for Sweatbox &amp; CPT</b><span>Use the <a href="#exam">Exam prep</a> checklist before your instructor sessions.</span></li></ol></section>
+  <div id="tabs-anchor" aria-hidden="true"></div>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы курса S2">
+  <div class="tabs" role="tablist" aria-label="Разделы курса S2">
     <button type="button" role="tab" data-doc="tmat" aria-selected="true" data-ru="Учебные материалы" data-kk="Оқу материалдары" data-en="Training materials">Учебные материалы</button>
     <button type="button" role="tab" data-doc="tloc" aria-selected="false" data-ru="Местные процедуры" data-kk="Жергілікті ережелер" data-en="Local procedures">Местные процедуры</button>
     <button type="button" role="tab" data-doc="tphr" aria-selected="false" data-ru="Фразеология" data-kk="Фразеология" data-en="Phraseology">Фразеология</button>
     <button type="button" role="tab" data-doc="texam" aria-selected="false" data-ru="К экзамену" data-kk="Емтиханға" data-en="Exam prep">К экзамену</button>
-    <a class="tab-link" href="test/" data-ru="Тест S2 →" data-kk="S2 тесті →" data-en="S2 Test →">Тест S2 →</a>
-  </nav>
+    <a class="tab-link" href="test/" data-ru="Тест ↗" data-kk="Тест ↗" data-en="Test ↗">Тест ↗</a>
+  </div>
 
   <main>
 <section class="pane" data-doc="tmat" data-lang="ru">
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#tmat_ru-1">1. Подключение и ответственность TWR</a></li><li><a href="#tmat_ru-2">2. Технология работы и фразеология ДП</a></li><li><a href="#tmat_ru-3">3. Эшелонирование по турбулентности и категории ВС</a></li><li><a href="#tmat_ru-4">4. ПВП, метеорология и LVP</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Учебные материалы этапа S2 (Tower / Вышка — <code>UAAA_TWR 119.400</code>) охватывают управление ВПП, зоной CTR, фразеологию, эшелонирование по турбулентности, ПВП и метеорологию.</p>
 <h2 id="tmat_ru-1">1. Подключение и ответственность TWR</h2>
 <ul>
@@ -216,14 +215,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="tmat" data-lang="kk" hidden>
-<article class="doc"><h2 id='tmat_kk-1'>1. Алматы (UAAA_TWR 119.400) теориясы</h2><ul><li>Facility <code>Tower</code>, Range <strong>50 NM</strong>, CTR <strong>5200 ft ALT</strong> (D класы).</li><li>Турбуленттілік интервалдары: H→M 2 мин (басынан) / 3 мин (қиылыстан); радарда J→H 5 NM, H→M 5 NM.</li><li>ПВП минимумы: бұлт ≥ 1500 ft, көріну ≥ 5 км; LVP — <strong>RVR &lt; 550 м</strong>.</li></ul></article>
+<article class="prose"><h2 id='tmat_kk-1'>1. Алматы (UAAA_TWR 119.400) теориясы</h2><ul><li>Facility <code>Tower</code>, Range <strong>50 NM</strong>, CTR <strong>5200 ft ALT</strong> (D класы).</li><li>Турбуленттілік интервалдары: H→M 2 мин (басынан) / 3 мин (қиылыстан); радарда J→H 5 NM, H→M 5 NM.</li><li>ПВП минимумы: бұлт ≥ 1500 ft, көріну ≥ 5 км; LVP — <strong>RVR &lt; 550 м</strong>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="tmat" data-lang="en" hidden>
-<article class="doc"><h2 id='tmat_en-1'>1. Almaty (UAAA_TWR 119.400) Tower Theory</h2><ul><li>Facility <code>Tower</code>, max Range <strong>50 NM</strong>, CTR <strong>5200 ft ALT</strong> (Class D), top-down covers offline DEL/GND.</li><li>'Take-off' is used only in take-off clearance/cancellation; conditional clearances never for take-off/landing; state TORA for intersection departures.</li><li>Wake turbulence: H→M 2 min (full) / 3 min (intersection); radar approach J→H 5 NM, H→H 4 NM, H→M 5 NM, H→L 6 NM, M→L 5 NM.</li><li>VMC in Class D CTR: ceiling ≥ 1500 ft, visibility ≥ 5 km. LVP activates at <strong>RVR &lt; 550 m</strong>.</li></ul></article>
+<article class="prose"><h2 id='tmat_en-1'>1. Almaty (UAAA_TWR 119.400) Tower Theory</h2><ul><li>Facility <code>Tower</code>, max Range <strong>50 NM</strong>, CTR <strong>5200 ft ALT</strong> (Class D), top-down covers offline DEL/GND.</li><li>'Take-off' is used only in take-off clearance/cancellation; conditional clearances never for take-off/landing; state TORA for intersection departures.</li><li>Wake turbulence: H→M 2 min (full) / 3 min (intersection); radar approach J→H 5 NM, H→H 4 NM, H→M 5 NM, H→L 6 NM, M→L 5 NM.</li><li>VMC in Class D CTR: ceiling ≥ 1500 ft, visibility ≥ 5 km. LVP activates at <strong>RVR &lt; 550 m</strong>.</li></ul></article>
 </section>
 <section class="pane" data-doc="tloc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#tloc_ru-1">1. Позиции, частоты и ALMATY CTR (eAIP AD 2.17 / 2.18)</a></li><li><a href="#tloc_ru-2">2. Параллельные ВПП, ILS и TORA (AD 2.12 / 2.13 / 2.19)</a></li><li><a href="#tloc_ru-3">3. LVP и горный рельеф Алматы (AD 2.22)</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <h2 id="tloc_ru-1">1. Позиции, частоты и ALMATY CTR (eAIP AD 2.17 / 2.18)</h2>
 <div class="tw"><table>
 <thead><tr><th>Позиция</th><th>Позывной</th><th>Частота</th><th>Границы / примечание</th></tr></thead>
@@ -250,13 +249,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="tloc" data-lang="kk" hidden>
-<article class="doc"><h2 id='tloc_kk-1'>1. Алматы (UAAA) TWR жергілікті ережелері</h2><ul><li><code>UAAA_TWR</code> <strong>119.400</strong> · CTR <strong>5200 ft ALT</strong> · Круг <code>126.800</code> · Подход <code>118.300</code> · Руление <code>121.700</code>.</li><li>ҰҚЖ: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong> · LVP <strong>RVR &lt; 550 м</strong>.</li></ul></article>
+<article class="prose"><h2 id='tloc_kk-1'>1. Алматы (UAAA) TWR жергілікті ережелері</h2><ul><li><code>UAAA_TWR</code> <strong>119.400</strong> · CTR <strong>5200 ft ALT</strong> · Круг <code>126.800</code> · Подход <code>118.300</code> · Руление <code>121.700</code>.</li><li>ҰҚЖ: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong> · LVP <strong>RVR &lt; 550 м</strong>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="tloc" data-lang="en" hidden>
-<article class="doc"><h2 id='tloc_en-1'>1. Almaty (UAAA) Local Tower Procedures</h2><ul><li><code>UAAA_TWR</code> <strong>119.400</strong> · CTR <strong>5200 ft ALT</strong> (Class D) · Radar <code>126.800</code> · Approach <code>118.300</code> · Ground <code>121.700</code>.</li><li>Runways: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong> · LVP activates below <strong>550 m RVR</strong>.</li></ul></article>
+<article class="prose"><h2 id='tloc_en-1'>1. Almaty (UAAA) Local Tower Procedures</h2><ul><li><code>UAAA_TWR</code> <strong>119.400</strong> · CTR <strong>5200 ft ALT</strong> (Class D) · Radar <code>126.800</code> · Approach <code>118.300</code> · Ground <code>121.700</code>.</li><li>Runways: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong> · LVP activates below <strong>550 m RVR</strong>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="tphr" data-lang="ru" hidden>
-<article class="doc"><p>Фразеология <code>UAAA_TWR 119.400</code> (Алматы).</p>
+<article class="prose"><p>Фразеология <code>UAAA_TWR 119.400</code> (Алматы).</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
 <tbody>
@@ -272,7 +271,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="tphr" data-lang="kk" hidden>
-<article class="doc"><p><code>UAAA_TWR 119.400</code> фразеологиясы (Алматы).</p>
+<article class="prose"><p><code>UAAA_TWR 119.400</code> фразеологиясы (Алматы).</p>
 <div class="tw"><table>
 <thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
 <tbody>
@@ -288,7 +287,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="tphr" data-lang="en" hidden>
-<article class="doc"><p>Tower phraseology for <code>UAAA_TWR 119.400</code> (Almaty).</p>
+<article class="prose"><p>Tower phraseology for <code>UAAA_TWR 119.400</code> (Almaty).</p>
 <div class="tw"><table>
 <thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
 <tbody>
@@ -305,7 +304,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="texam" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#texam_ru-1">Чек-лист готовности к S2 (Алматы, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="texam_ru-1">Чек-лист готовности к S2 (Алматы, UAAA)</h2>
+<article class="prose"><h2 id="texam_ru-1">Чек-лист готовности к S2 (Алматы, UAAA)</h2>
 <ul class="checklist" data-k="kz-uaaa-s2-exam">
 <li><label><input type="checkbox"> Знаю частоту <code>UAAA_TWR 119.400</code>, границы CTR (5200 ft ALT) и смежные частоты.</label></li>
 <li><label><input type="checkbox"> Знаю ILS, TORA от пересечений РД и процедуры LVP (&lt; 550 м RVR) Алматы.</label></li>
@@ -315,17 +314,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="texam" data-lang="kk" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#texam_kk-1">S2 дайындық (Алматы, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="texam_kk-1">S2 дайындық (Алматы, UAAA)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UAAA-S2V1 тестін тапсыру →</a></p></article>
+<article class="prose"><h2 id="texam_kk-1">S2 дайындық (Алматы, UAAA)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UAAA-S2V1 тестін тапсыру →</a></p></article>
 </section>
 <section class="pane" data-doc="texam" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#texam_en-1">S2 Readiness (Almaty, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="texam_en-1">S2 Readiness (Almaty, UAAA)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UAAA-S2V1 Test →</a></p></article>
+<article class="prose"><h2 id="texam_en-1">S2 Readiness (Almaty, UAAA)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UAAA-S2V1 Test →</a></p></article>
 </section>
   </main>
 
-  <footer class="foot">
-    <p data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды." data-en="For VATSIM simulation only. Not for real-world aviation.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации.</p>
-  </footer>
+  <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
+  <p class="instr"><a class="ibtn" href="../../../instructor/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-ru="Вход для инструктора" data-kk="Нұсқаушыға кіру" data-en="Instructor login">Вход для инструктора</span></a></p>
 </div>
 <script>
 (function(){

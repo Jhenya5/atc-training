@@ -143,8 +143,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
-.wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
+.pane.wide{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -166,25 +165,27 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     </div>
   </header>
 
-  <div class="metar" aria-live="polite">
-    <span class="wx-sw" role="group" aria-label="Airport METAR"><button type="button" data-icao="UAAA" aria-pressed="true">UAAA</button></span>
-    <span class="m-lbl">METAR</span>
-    <code id="metar">…</code>
-    <span class="m-age" id="metar-age"></span>
-  </div>
+  <div class="strip" aria-label="UAAA"><div><b>UAAA</b>Алматы / Almaty</div><div><b>DEL</b>120.800</div><div><b>GND</b>121.700</div><div><b>TWR</b>119.400</div><div><b>SQUAWK</b>7221–7237</div><div><b>TA</b>10000 ft</div></div>
+  <div class="metar" aria-live="polite"><b>METAR UAAA</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
+<section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Подготовьте аккаунт и подайте заявку</b><span>Вам нужны аккаунт VATSIM (регион <b>EMEA</b>, дивизион <b>Russia</b>), Discord VATRUS и заявка на обучение.</span></li><li><b>Изучите теорию и пройдите входной тест</b><span>Прочитайте <a href="#materials">Учебные материалы</a> и пройдите <a href="test/">входной тест UAAA-S1V1</a> (от 80%).</span></li><li><b>Разберите процедуры и настройте EuroScope</b><span>Изучите <a href="#local">местные процедуры Алматы (UAAA)</a>, <a href="#phraseology">фразеологию</a> и установите сборку во вкладке <a href="#setup">Настройка EuroScope</a>.</span></li><li><b>Проверьте готовность перед тренажёром</b><span>Пройдите чек-лист <a href="#exam">Готовность к тренажёру</a> и самопроверку <a href="#practice">Проверка DEL и GND</a>.</span></li></ol></section>
+<section class="start" data-l="kk" hidden><h2>Неден бастау керек</h2><ol><li><b>Аккаунтты дайындап, өтінім беріңіз</b><span><b>EMEA</b> аймағының <b>Russia</b> дивизионындағы VATSIM аккаунты және VATRUS Discord қажет.</span></li><li><b>Теорияны оқып, кіріс тестін тапсырыңыз</b><span><a href="#materials">Оқу материалдарын</a> оқып, <a href="test/">UAAA-S1V1 тестін</a> тапсырыңыз (≥ 80%).</span></li><li><b>Жергілікті ережелер және EuroScope</b><span><a href="#local">Алматы (UAAA) жергілікті ережелерін</a>, <a href="#phraseology">фразеологияны</a> оқып, <a href="#setup">EuroScope</a> баптаңыз.</span></li><li><b>Тренажёрға дайындықты тексеріңіз</b><span><a href="#exam">Дайындық чек-парағын</a> және <a href="#practice">DEL/GND тексеруін</a> өтіңіз.</span></li></ol></section>
+<section class="start" data-l="en" hidden><h2>Where to start</h2><ol><li><b>Prepare your account and apply</b><span>You need a VATSIM account (<b>EMEA</b> region, <b>Russia</b> division) and VATRUS Discord.</span></li><li><b>Study theory and pass the entrance test</b><span>Read <a href="#materials">Training materials</a> and pass the <a href="test/">UAAA-S1V1 test</a> (≥ 80%).</span></li><li><b>Review local procedures &amp; EuroScope</b><span>Study <a href="#local">Almaty (UAAA) local procedures</a>, <a href="#phraseology">phraseology</a> and <a href="#setup">EuroScope setup</a>.</span></li><li><b>Verify readiness before Sweatbox</b><span>Complete the <a href="#exam">Readiness check</a> and <a href="#practice">DEL &amp; GND self-check</a>.</span></li></ol></section>
+  <div id="tabs-anchor" aria-hidden="true"></div>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы курса S1">
-    <button type="button" role="tab" data-doc="mat" aria-selected="true" data-ru="Учебные материалы" data-kk="Оқу материалдары" data-en="Training materials">Учебные материалы</button>
-    <button type="button" role="tab" data-doc="loc" aria-selected="false" data-ru="Местные процедуры" data-kk="Жергілікті ережелер" data-en="Local procedures">Местные процедуры</button>
-    <button type="button" role="tab" data-doc="phr" aria-selected="false" data-ru="Фразеология" data-kk="Фразеология" data-en="Phraseology">Фразеология</button>
-    <button type="button" role="tab" data-doc="exam" aria-selected="false" data-ru="К экзамену" data-kk="Емтиханға" data-en="Exam prep">К экзамену</button>
-    <a class="tab-link" href="test/" data-ru="Тест S1 →" data-kk="S1 тесті →" data-en="S1 Test →">Тест S1 →</a>
-  </nav>
+    <div class="tabs" role="tablist">
+    <button id="tab-mat" type="button" role="tab" data-doc="mat" aria-selected="true" data-ru="Учебные материалы" data-kk="Оқу материалдары" data-en="Training materials">Учебные материалы</button>
+    <a class="tab-link" href="test/" data-ru="Входной тест ↗" data-kk="Кіріс тесті ↗" data-en="Entrance test ↗">Входной тест ↗</a>
+    <button id="tab-loc" type="button" role="tab" data-doc="loc" aria-selected="false" data-ru="Местные процедуры" data-kk="Жергілікті ережелер" data-en="Local procedures">Местные процедуры</button>
+    <button id="tab-phr" type="button" role="tab" data-doc="phr" aria-selected="false" data-ru="Фразеология" data-kk="Фразеология" data-en="Phraseology">Фразеология</button>
+    <button id="tab-set" type="button" role="tab" data-doc="set" aria-selected="false" data-ru="Настройка EuroScope" data-kk="EuroScope баптау" data-en="EuroScope setup">Настройка EuroScope</button>
+    <button id="tab-exam" type="button" role="tab" data-doc="exam" aria-selected="false" data-ru="Готовность к тренажёру" data-kk="Тренажёрға дайындық" data-en="Readiness check">Готовность к тренажёру</button>
+    <button id="tab-prac" type="button" role="tab" data-doc="prac" aria-selected="false" data-ru="Проверка DEL и GND" data-kk="DEL және GND тексеру" data-en="DEL and GND check">Проверка DEL и GND</button>
+  </div>
 
   <main>
 <section class="pane" data-doc="mat" data-lang="ru">
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#mat_ru-1">1. Подключение к VATSIM</a></li><li><a href="#mat_ru-2">2. Документы и приоритет правил</a></li><li><a href="#mat_ru-3">3. Роли DEL и GND, технология работы и top-down</a></li><li><a href="#mat_ru-4">4. Воздушное пространство, высота перехода и METAR</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Учебные материалы этапа S1 (Алматы, <code>UAAA</code>) охватывают подключение к VATSIM, документы, чтение eAIP РК, работу на позициях <code>UAAA_DEL</code> и <code>UAAA_GND</code>, планы полёта, METAR и выбор рабочей ВПП.</p>
 <h2 id="mat_ru-1">1. Подключение к VATSIM</h2>
 <ul>
@@ -212,7 +213,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="mat" data-lang="kk" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#mat_kk-1">1. VATSIM желісіне қосылу және құжаттар</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Алматы (<code>UAAA</code>) S1 кезеңінің оқу материалдары: VATSIM қосылу, ҚР eAIP, <code>UAAA_DEL</code> (120.800) және <code>UAAA_GND</code> (121.700) жұмыс технологиясы, ұшу жоспарлары және METAR.</p>
 <h2 id="mat_kk-1">1. VATSIM желісіне қосылу және құжаттар</h2>
 <ul>
@@ -225,7 +226,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="mat" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#mat_en-1">1. Connecting, Documents &amp; DEL/GND Workflow</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Stage S1 training materials for <strong>Almaty (UAAA)</strong>: VATSIM connection, Kazakhstan eAIP, <code>UAAA_DEL</code> (120.800) &amp; <code>UAAA_GND</code> (121.700) workflow, flight plans and METAR.</p>
 <h2 id="mat_en-1">1. Connecting, Documents &amp; DEL/GND Workflow</h2>
 <ul>
@@ -238,7 +239,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="loc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#loc_ru-1">1. Позиции и частоты Алматы (UAAA, eAIP AD 2.18)</a></li><li><a href="#loc_ru-2">2. Аэродром, запуск и ограничения ВСУ (AD 2.20 / 2.22)</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <h2 id="loc_ru-1">1. Позиции и частоты Алматы (UAAA, eAIP AD 2.18)</h2>
 <div class="tw"><table>
 <thead><tr><th>Позиция</th><th>Позывной (RU / EN)</th><th>Частота</th><th>Зона ответственности</th></tr></thead>
@@ -258,13 +259,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="loc" data-lang="kk" hidden>
-<article class="doc"><h2 id='loc_kk-1'>1. Алматы (UAAA) жиіліктері және жергілікті ережелері</h2><ul><li><code>UAAA_DEL</code> <strong>120.800</strong> · <code>UAAA_GND</code> <strong>121.700</strong> · <code>UAAA_TWR</code> <strong>119.400</strong> · ATIS <strong>129.800 (EN) / 135.100 (RU)</strong>.</li><li>ҰҚЖ: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong>, биіктік <strong>2238 ft</strong>, өту биіктігі <strong>10 000 ft</strong>.</li><li>Деливеримен байланыс ұшуға <strong>5–25 минут</strong> қалғанда орнатылады (eAIP AD 2.22).</li></ul></article>
+<article class="prose"><h2 id='loc_kk-1'>1. Алматы (UAAA) жиіліктері және жергілікті ережелері</h2><ul><li><code>UAAA_DEL</code> <strong>120.800</strong> · <code>UAAA_GND</code> <strong>121.700</strong> · <code>UAAA_TWR</code> <strong>119.400</strong> · ATIS <strong>129.800 (EN) / 135.100 (RU)</strong>.</li><li>ҰҚЖ: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong>, биіктік <strong>2238 ft</strong>, өту биіктігі <strong>10 000 ft</strong>.</li><li>Деливеримен байланыс ұшуға <strong>5–25 минут</strong> қалғанда орнатылады (eAIP AD 2.22).</li></ul></article>
 </section>
 <section class="pane wide" data-doc="loc" data-lang="en" hidden>
-<article class="doc"><h2 id='loc_en-1'>1. Almaty (UAAA) Frequencies &amp; Local Procedures</h2><ul><li><code>UAAA_DEL</code> <strong>120.800</strong> · <code>UAAA_GND</code> <strong>121.700</strong> · <code>UAAA_TWR</code> <strong>119.400</strong> · ATIS <strong>129.800 (EN) / 135.100 (RU)</strong>.</li><li>Runways: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong>, elevation <strong>2238 ft</strong>, Transition Altitude <strong>10,000 ft</strong>.</li><li>Crews contact Delivery <strong>5 to 25 minutes</strong> before departure (eAIP AD 2.22). Hand-off to TWR at runway holding point (<code>119.400</code>).</li></ul></article>
+<article class="prose"><h2 id='loc_en-1'>1. Almaty (UAAA) Frequencies &amp; Local Procedures</h2><ul><li><code>UAAA_DEL</code> <strong>120.800</strong> · <code>UAAA_GND</code> <strong>121.700</strong> · <code>UAAA_TWR</code> <strong>119.400</strong> · ATIS <strong>129.800 (EN) / 135.100 (RU)</strong>.</li><li>Runways: <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong>, elevation <strong>2238 ft</strong>, Transition Altitude <strong>10,000 ft</strong>.</li><li>Crews contact Delivery <strong>5 to 25 minutes</strong> before departure (eAIP AD 2.22). Hand-off to TWR at runway holding point (<code>119.400</code>).</li></ul></article>
 </section>
 <section class="pane wide" data-doc="phr" data-lang="ru" hidden>
-<article class="doc"><p>Фразеология <code>UAAA_DEL</code> и <code>UAAA_GND</code> (Алматы).</p>
+<article class="prose"><p>Фразеология <code>UAAA_DEL</code> и <code>UAAA_GND</code> (Алматы).</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
 <tbody>
@@ -277,7 +278,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="phr" data-lang="kk" hidden>
-<article class="doc"><p><code>UAAA_DEL</code> және <code>UAAA_GND</code> фразеологиясы (Алматы).</p>
+<article class="prose"><p><code>UAAA_DEL</code> және <code>UAAA_GND</code> фразеологиясы (Алматы).</p>
 <div class="tw"><table>
 <thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
 <tbody>
@@ -290,7 +291,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="phr" data-lang="en" hidden>
-<article class="doc"><p>Phraseology for <code>UAAA_DEL</code> and <code>UAAA_GND</code> (Almaty).</p>
+<article class="prose"><p>Phraseology for <code>UAAA_DEL</code> and <code>UAAA_GND</code> (Almaty).</p>
 <div class="tw"><table>
 <thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
 <tbody>
@@ -304,7 +305,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="exam" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#exam_ru-1">Чек-лист готовности к S1 (Алматы, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="exam_ru-1">Чек-лист готовности к S1 (Алматы, UAAA)</h2>
+<article class="prose"><h2 id="exam_ru-1">Чек-лист готовности к S1 (Алматы, UAAA)</h2>
 <ul class="checklist" data-k="kz-uaaa-s1-exam">
 <li><label><input type="checkbox"> Знаю частоты Алматы: DEL <code>120.800</code>, GND <code>121.700</code>, TWR <code>119.400</code>, ATIS.</label></li>
 <li><label><input type="checkbox"> Знаю ВПП <strong>05L/23R (4500 м) и 05R/23L (4400 м)</strong>, превышение 2238 ft и TA 10 000 ft.</label></li>
@@ -315,19 +316,85 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="exam" data-lang="kk" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#exam_kk-1">S1 дайындық чек-парағы (Алматы, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="exam_kk-1">S1 дайындық чек-парағы (Алматы, UAAA)</h2>
+<article class="prose"><h2 id="exam_kk-1">S1 дайындық чек-парағы (Алматы, UAAA)</h2>
 <p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UAAA-S1V1 тестін тапсыру →</a></p></article>
 </section>
 <section class="pane" data-doc="exam" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#exam_en-1">S1 Readiness Checklist (Almaty, UAAA)</a></li></ol></nav>
-<article class="doc"><h2 id="exam_en-1">S1 Readiness Checklist (Almaty, UAAA)</h2>
+<article class="prose"><h2 id="exam_en-1">S1 Readiness Checklist (Almaty, UAAA)</h2>
 <p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UAAA-S1V1 Test →</a></p></article>
 </section>
+<section class="pane" data-doc="set" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#set_ru-1">1. Сборка сектор-файла (Aero-Nav)</a></li><li><a href="#set_ru-2">2. Подключение и профиль EuroScope</a></li></ol></nav>
+<article class="prose">
+<h2 id="set_ru-1">1. Сборка сектор-файла (Aero-Nav)</h2>
+<p>Актуальная сборка сектор-файлов для <strong>Алматы (UAAA)</strong> публикуется на Aero-Nav:</p>
+<p><a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener"><strong>https://files.aero-nav.com/UAAA</strong></a></p>
+<ol>
+<li>Установите клиент <strong>EuroScope</strong> и голосовой клиент (<strong>Audio for VATSIM</strong> или <strong>TrackAudio</strong>).</li>
+<li>Скачайте и распакуйте актуальную сборку <code>UAAA</code> с Aero-Nav; обновите сектор через <em>Open SCT → Download Sector Files</em> при новом цикле AIRAC.</li>
+<li>Откройте профиль <code>UAAA</code> и выберите нужный ASR для руления / аэродрома.</li>
+</ol>
+<h2 id="set_ru-2">2. Подключение наблюдателем и на Sweatbox</h2>
+<ul>
+<li>До получения S1 в основной сети VATSIM подключайтесь <strong>только</strong> с позывным <code>XX_OBS</code> (Facility: <code>Observer</code>, Range: 20–50 NM), без выхода в эфир.</li>
+<li>На тренировочном сервере Sweatbox: позывной <code>UAAA_DEL</code> (<code>120.800</code>) или <code>UAAA_GND</code> (<code>121.700</code>), Range <strong>20 NM</strong>.</li>
+</ul>
+</article></section>
+<section class="pane" data-doc="set" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#set_kk-1">1. EuroScope және Aero-Nav</a></li></ol></nav>
+<article class="prose">
+<h2 id="set_kk-1">1. EuroScope және Aero-Nav (UAAA)</h2>
+<p>Өзекті сектор-файлдар жинағы: <a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener"><strong>https://files.aero-nav.com/UAAA</strong></a></p>
+<ul>
+<li>EuroScope және дауыс клиентін (Audio for VATSIM / TrackAudio) орнатыңыз.</li>
+<li>S1 алғанға дейін негізгі желіде тек <code>XX_OBS</code> (Observer) ретінде қосылыңыз. Sweatbox-та: <code>UAAA_DEL</code> (120.800) / <code>UAAA_GND</code> (121.700), Range <strong>20 NM</strong>.</li>
+</ul>
+</article></section>
+<section class="pane" data-doc="set" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#set_en-1">1. Aero-Nav Sector Package &amp; EuroScope</a></li></ol></nav>
+<article class="prose">
+<h2 id="set_en-1">1. Aero-Nav Sector Package &amp; EuroScope (UAAA)</h2>
+<p>Download the official current sector package for <strong>UAAA</strong> on Aero-Nav: <a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener"><strong>https://files.aero-nav.com/UAAA</strong></a></p>
+<ul>
+<li>Install <strong>EuroScope</strong> and <strong>Audio for VATSIM</strong> (or <strong>TrackAudio</strong>).</li>
+<li>Before obtaining S1, connect on the live network only as <code>XX_OBS</code> (Facility: <code>Observer</code>). On Sweatbox: <code>UAAA_DEL</code> (120.800) or <code>UAAA_GND</code> (121.700), Range <strong>20 NM</strong>.</li>
+</ul>
+</article></section>
+<section class="pane wide" data-doc="prac" data-lang="ru" hidden>
+<article class="prose prac">
+<h2 id="prac_ru-1">Самопроверка DEL и GND (Алматы (UAAA))</h2>
+<p>Попробуйте ответить самостоятельно, затем нажмите на карточку, чтобы свериться. <span class="p-count" data-t="Открыто {n} из {m}"></span> · <button type="button" class="p-show">Показать все</button> · <button type="button" class="p-hide">Скрыть все</button></p>
+<div class="prac-list">
+<button type="button" class="ans" aria-expanded="false"><b>1. Пилот запрашивает разрешение на вылет на частоте UAAA_DEL (120.800), но в плане указан код ответчика или отсутствует буква W при FL350. Ваши действия?</b><span class="a-body">Уточнить допуск к RVSM (для FL290–FL410 нужна буква <code>W</code> в поле 10), при необходимости скорректировать эшелон ниже FL290, выдать разрешение CRAFT (назначение, SID AKBOK 1A, ВПП 23R, набор по схеме, сквок 7221) и после верного readback передать на <code>UAAA_GND 121.700</code>.</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>2. На UAAA_GND (121.700) борт просит пересечь действующую ВПП по пути к предварительному. ВПП на экране свободна. Можно разрешить сразу?</b><span class="a-body">Нет! Действующая ВПП принадлежит Вышке (<code>UAAA_TWR 119.400</code>). GND обязан сначала запросить и получить разрешение у TWR (или передать борт на TWR).</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>3. Когда UAAA_GND передаёт вылетающий борт на UAAA_TWR (119.400)?</b><span class="a-body">Когда борт подходит к линии предварительного старта ВПП и готов к вылету, не создавая помех другим рулящим ВС.</span></button>
+</div>
+</article></section>
+<section class="pane wide" data-doc="prac" data-lang="kk" hidden>
+<article class="prose prac">
+<h2 id="prac_kk-1">DEL және GND өзін-өзі тексеру (Алматы (UAAA))</h2>
+<p>Попробуйте ответить самостоятельно, затем нажмите на карточку, чтобы свериться. <span class="p-count" data-t="Открыто {n} из {m}"></span> · <button type="button" class="p-show">Показать все</button> · <button type="button" class="p-hide">Скрыть все</button></p>
+<div class="prac-list">
+<button type="button" class="ans" aria-expanded="false"><b>1. Пилот запрашивает разрешение на вылет на частоте UAAA_DEL (120.800), но в плане указан код ответчика или отсутствует буква W при FL350. Ваши действия?</b><span class="a-body">Уточнить допуск к RVSM (для FL290–FL410 нужна буква <code>W</code> в поле 10), при необходимости скорректировать эшелон ниже FL290, выдать разрешение CRAFT (назначение, SID AKBOK 1A, ВПП 23R, набор по схеме, сквок 7221) и после верного readback передать на <code>UAAA_GND 121.700</code>.</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>2. На UAAA_GND (121.700) борт просит пересечь действующую ВПП по пути к предварительному. ВПП на экране свободна. Можно разрешить сразу?</b><span class="a-body">Нет! Действующая ВПП принадлежит Вышке (<code>UAAA_TWR 119.400</code>). GND обязан сначала запросить и получить разрешение у TWR (или передать борт на TWR).</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>3. Когда UAAA_GND передаёт вылетающий борт на UAAA_TWR (119.400)?</b><span class="a-body">Когда борт подходит к линии предварительного старта ВПП и готов к вылету, не создавая помех другим рулящим ВС.</span></button>
+</div>
+</article></section>
+<section class="pane wide" data-doc="prac" data-lang="en" hidden>
+<article class="prose prac">
+<h2 id="prac_en-1">DEL &amp; GND Self-Check (UAAA)</h2>
+<p>Try answering before clicking each card. <span class="p-count" data-t="Revealed {n} of {m}"></span> · <button type="button" class="p-show">Show all</button> · <button type="button" class="p-hide">Hide all</button></p>
+<div class="prac-list">
+<button type="button" class="ans" aria-expanded="false"><b>1. A pilot requests IFR clearance on UAAA_DEL (120.800) at FL350 without W in FPL item 10. What do you do?</b><span class="a-body">Verify RVSM capability (W required in item 10 for FL290–FL410), adjust level below FL290 if non-RVSM, issue CRAFT clearance (destination, SID AKBOK 1A, RWY 23R, climb via SID, squawk 7221) and transfer to <code>UAAA_GND 121.700</code> after correct readback.</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>2. On UAAA_GND (121.700), an aircraft needs to cross the active runway. It looks empty on radar. May you clear the crossing immediately?</b><span class="a-body">No! Active runways belong to Tower (<code>UAAA_TWR 119.400</code>). GND must coordinate and obtain explicit TWR approval first.</span></button>
+<button type="button" class="ans" aria-expanded="false"><b>3. When does UAAA_GND hand off a departing aircraft to UAAA_TWR (119.400)?</b><span class="a-body">Approaching/at the runway holding point, clear of taxi conflicts.</span></button>
+</div>
+</article></section>
   </main>
 
-  <footer class="foot">
-    <p data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды." data-en="For VATSIM simulation only. Not for real-world aviation.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации.</p>
-  </footer>
+  <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
+  <p class="instr"><a class="ibtn" href="../../../instructor/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-ru="Вход для инструктора" data-kk="Нұсқаушыға кіру" data-en="Instructor login">Вход для инструктора</span></a></p>
 </div>
 <script>
 (function(){

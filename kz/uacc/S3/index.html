@@ -143,8 +143,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../../docs/img/chart-kz-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
-.wx-sw{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-right:6px}.wx-sw button{border:0;background:var(--surface);color:var(--muted);font:600 12px var(--mono);padding:3px 8px;cursor:pointer}.wx-sw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
-.pane.wide{grid-template-columns:minmax(0,1fr)}.doc .tw{overflow-x:auto;margin:16px 0}.doc table{width:100%;min-width:520px;border-collapse:collapse}.doc th,.doc td{padding:9px 12px;vertical-align:top;line-height:1.45}
+.pane.wide{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -166,25 +165,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     </div>
   </header>
 
-  <div class="metar" aria-live="polite">
-    <span class="wx-sw" role="group" aria-label="Airport METAR"><button type="button" data-icao="UACC" aria-pressed="true">UACC</button></span>
-    <span class="m-lbl">METAR</span>
-    <code id="metar">…</code>
-    <span class="m-age" id="metar-age"></span>
-  </div>
+  <div class="strip" aria-label="UACC"><div><b>UACC</b>Астана-Подход / Astana Approach</div><div><b>APP</b>124.600</div><div><b>RADAR</b>120.700</div><div><b>TWR</b>135.500</div><div><b>TA</b>10000 ft</div><div><b>TMA1</b>6500 ft–FL240</div><div><b>TMA2</b>3500–7500 ft</div></div>
+  <div class="metar" aria-live="polite"><b>METAR UACC</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
+<section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Завершите консолидацию S2 (TWR)</b><span>Проверьте часы и требования этапа в <a href="../../../progress/">трекере прогресса</a>.</span></li><li><b>Изучите теорию S3 (Approach)</b><span>Прочитайте <a href="#materials">Учебные материалы</a> и <a href="#local">местные процедуры Астаны (UACC)</a>.</span></li><li><b>Отработайте фразеологию и сдайте тест</b><span>Разберите <a href="#phraseology">фразеологию</a> и пройдите <a href="test/">тест UACC-S3V1</a> (от 80%).</span></li><li><b>Подготовьтесь к тренажёру и экзамену</b><span>Проверьте себя по чек-листу во вкладке <a href="#exam">К экзамену</a> и выходите на сессии Sweatbox.</span></li></ol></section>
+<section class="start" data-l="kk" hidden><h2>Неден бастау керек</h2><ol><li><b>S2 (TWR) тәжірибесін бекітіңіз</b><span>Сағаттар мен талаптарды <a href="../../../progress/">прогресс трекерінде</a> тексеріңіз.</span></li><li><b>S3 (Approach) теориясын оқыңыз</b><span><a href="#materials">Оқу материалдары</a> мен <a href="#local">Астана (UACC) жергілікті ережелерін</a> меңгеріңіз.</span></li><li><b>Фразеология және тест</b><span><a href="#phraseology">Фразеологияны</a> қарап, <a href="test/">UACC-S3V1 тестін</a> тапсырыңыз (≥ 80%).</span></li><li><b>Емтиханға дайындалыңыз</b><span><a href="#exam">Емтиханға</a> бөліміндегі чек-парақ бойынша тексеріп, Sweatbox-қа шығыңыз.</span></li></ol></section>
+<section class="start" data-l="en" hidden><h2>Where to start</h2><ol><li><b>Complete S2 (TWR) consolidation</b><span>Verify your hours and milestones in the <a href="../../../progress/">Progress Tracker</a>.</span></li><li><b>Study S3 (Approach) theory</b><span>Read <a href="#materials">Training materials</a> and <a href="#local">Astana (UACC) local procedures</a>.</span></li><li><b>Practice phraseology &amp; pass the test</b><span>Review <a href="#phraseology">phraseology</a> and pass <a href="test/">UACC-S3V1</a> (≥ 80%).</span></li><li><b>Prepare for Sweatbox &amp; CPT</b><span>Use the <a href="#exam">Exam prep</a> checklist before your instructor sessions.</span></li></ol></section>
+  <div id="tabs-anchor" aria-hidden="true"></div>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы курса S3">
+  <div class="tabs" role="tablist" aria-label="Разделы курса S3">
     <button type="button" role="tab" data-doc="amat" aria-selected="true" data-ru="Учебные материалы" data-kk="Оқу материалдары" data-en="Training materials">Учебные материалы</button>
     <button type="button" role="tab" data-doc="aloc" aria-selected="false" data-ru="Местные процедуры" data-kk="Жергілікті ережелер" data-en="Local procedures">Местные процедуры</button>
     <button type="button" role="tab" data-doc="aphr" aria-selected="false" data-ru="Фразеология" data-kk="Фразеология" data-en="Phraseology">Фразеология</button>
     <button type="button" role="tab" data-doc="aexam" aria-selected="false" data-ru="К экзамену" data-kk="Емтиханға" data-en="Exam prep">К экзамену</button>
-    <a class="tab-link" href="test/" data-ru="Тест S3 →" data-kk="S3 тесті →" data-en="S3 Test →">Тест S3 →</a>
-  </nav>
+    <a class="tab-link" href="test/" data-ru="Тест ↗" data-kk="Тест ↗" data-en="Test ↗">Тест ↗</a>
+  </div>
 
   <main>
 <section class="pane" data-doc="amat" data-lang="ru">
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#amat_ru-1">1. Подключение, top-down и опознавание</a></li><li><a href="#amat_ru-2">2. Интервалы, векторение, скорость и ожидание</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <p>Учебные материалы этапа S3 (Approach / Подход и Круг — <code>UACC_APP 124.600</code> и <code>UACC_R_APP 120.700</code>): опознавание, эшелонирование в TMA, векторение, управление скоростью, зоны ожидания и аварийные ситуации.</p>
 <h2 id="amat_ru-1">1. Подключение, top-down и опознавание</h2>
 <ul>
@@ -201,14 +200,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="amat" data-lang="kk" hidden>
-<article class="doc"><h2 id='amat_kk-1'>1. Астана (UACC_APP 124.600) теориясы</h2><ul><li>TMA1 <strong>6500 ft ALT – FL240</strong>, TMA2 <strong>3500–7500 ft ALT (круг R 27 NM)</strong>, Range <strong>150 NM</strong>.</li><li>Тану бұрылысы ≥ 30°, TMA интервалы 5 NM (тура сызықта 3 NM), ILS бұрышы ≤ 30°, 4 NM жақын жылдамдық берілмейді.</li></ul></article>
+<article class="prose"><h2 id='amat_kk-1'>1. Астана (UACC_APP 124.600) теориясы</h2><ul><li>TMA1 <strong>6500 ft ALT – FL240</strong>, TMA2 <strong>3500–7500 ft ALT (круг R 27 NM)</strong>, Range <strong>150 NM</strong>.</li><li>Тану бұрылысы ≥ 30°, TMA интервалы 5 NM (тура сызықта 3 NM), ILS бұрышы ≤ 30°, 4 NM жақын жылдамдық берілмейді.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="amat" data-lang="en" hidden>
-<article class="doc"><h2 id='amat_en-1'>1. Astana (UACC_APP 124.600) Approach Theory</h2><ul><li>TMA1 <code>UACC_APP 124.600</code> (6500 ft ALT – FL240), TMA2 <code>UACC_R_APP 120.700</code> (3500–7500 ft ALT (круг R 27 NM)), Range <strong>150 NM</strong>.</li><li>Identifying turn ≥ 30°, horizontal 5 NM (3 NM final), ILS intercept ≤ 30°, never below MRVA, no speed inside 4 NM, holding ≤ 14,000 ft: 1 min / 230 kt.</li></ul></article>
+<article class="prose"><h2 id='amat_en-1'>1. Astana (UACC_APP 124.600) Approach Theory</h2><ul><li>TMA1 <code>UACC_APP 124.600</code> (6500 ft ALT – FL240), TMA2 <code>UACC_R_APP 120.700</code> (3500–7500 ft ALT (круг R 27 NM)), Range <strong>150 NM</strong>.</li><li>Identifying turn ≥ 30°, horizontal 5 NM (3 NM final), ILS intercept ≤ 30°, never below MRVA, no speed inside 4 NM, holding ≤ 14,000 ft: 1 min / 230 kt.</li></ul></article>
 </section>
 <section class="pane" data-doc="aloc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aloc_ru-1">1. Структура ASTANA TMA 1 и TMA 2 (eAIP ENR 2.1)</a></li><li><a href="#aloc_ru-2">2. Особенности работы в Астане (UACC)</a></li></ol></nav>
-<article class="doc">
+<article class="prose">
 <h2 id="aloc_ru-1">1. Структура ASTANA TMA 1 и TMA 2 (eAIP ENR 2.1)</h2>
 <div class="tw"><table>
 <thead><tr><th>Зона</th><th>Позиция / частота</th><th>Вертикальные границы</th><th>Боковые границы / класс</th></tr></thead>
@@ -225,13 +224,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article>
 </section>
 <section class="pane wide" data-doc="aloc" data-lang="kk" hidden>
-<article class="doc"><h2 id='aloc_kk-1'>1. Астана TMA 1 және TMA 2 (eAIP ENR 2.1)</h2><ul><li><code>UACC_APP</code> <strong>124.600</strong> (6500 ft ALT – FL240, C класы) · <code>UACC_R_APP</code> <strong>120.700</strong> (3500–7500 ft ALT (круг R 27 NM), C класы) · резерв <code>129.000</code>.</li></ul></article>
+<article class="prose"><h2 id='aloc_kk-1'>1. Астана TMA 1 және TMA 2 (eAIP ENR 2.1)</h2><ul><li><code>UACC_APP</code> <strong>124.600</strong> (6500 ft ALT – FL240, C класы) · <code>UACC_R_APP</code> <strong>120.700</strong> (3500–7500 ft ALT (круг R 27 NM), C класы) · резерв <code>129.000</code>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="aloc" data-lang="en" hidden>
-<article class="doc"><h2 id='aloc_en-1'>1. Astana TMA 1 &amp; TMA 2 (eAIP ENR 2.1)</h2><ul><li><code>UACC_APP</code> <strong>124.600</strong> (6500 ft ALT – FL240, Class C) · <code>UACC_R_APP</code> <strong>120.700</strong> (3500–7500 ft ALT (круг R 27 NM), Class C) · secondary <code>129.000</code> · TA <strong>10,000 ft</strong>.</li></ul></article>
+<article class="prose"><h2 id='aloc_en-1'>1. Astana TMA 1 &amp; TMA 2 (eAIP ENR 2.1)</h2><ul><li><code>UACC_APP</code> <strong>124.600</strong> (6500 ft ALT – FL240, Class C) · <code>UACC_R_APP</code> <strong>120.700</strong> (3500–7500 ft ALT (круг R 27 NM), Class C) · secondary <code>129.000</code> · TA <strong>10,000 ft</strong>.</li></ul></article>
 </section>
 <section class="pane wide" data-doc="aphr" data-lang="ru" hidden>
-<article class="doc"><p>Фразеология <code>UACC_APP 124.600</code> и <code>UACC_R_APP 120.700</code>.</p>
+<article class="prose"><p>Фразеология <code>UACC_APP 124.600</code> и <code>UACC_R_APP 120.700</code>.</p>
 <div class="tw"><table>
 <thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
 <tbody>
@@ -245,7 +244,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="aphr" data-lang="kk" hidden>
-<article class="doc"><p><code>UACC_APP 124.600</code> және <code>UACC_R_APP 120.700</code> фразеологиясы.</p>
+<article class="prose"><p><code>UACC_APP 124.600</code> және <code>UACC_R_APP 120.700</code> фразеологиясы.</p>
 <div class="tw"><table>
 <thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
 <tbody>
@@ -259,7 +258,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div></article>
 </section>
 <section class="pane wide" data-doc="aphr" data-lang="en" hidden>
-<article class="doc"><p>Approach / Radar phraseology for <code>UACC_APP</code> and <code>UACC_R_APP</code>.</p>
+<article class="prose"><p>Approach / Radar phraseology for <code>UACC_APP</code> and <code>UACC_R_APP</code>.</p>
 <div class="tw"><table>
 <thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
 <tbody>
@@ -274,7 +273,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="aexam" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aexam_ru-1">Чек-лист готовности к S3 (Астана, UACC)</a></li></ol></nav>
-<article class="doc"><h2 id="aexam_ru-1">Чек-лист готовности к S3 (Астана, UACC)</h2>
+<article class="prose"><h2 id="aexam_ru-1">Чек-лист готовности к S3 (Астана, UACC)</h2>
 <ul class="checklist" data-k="kz-uacc-s3-exam">
 <li><label><input type="checkbox"> Знаю границы TMA1 (6500 ft ALT – FL240) и TMA2 (3500–7500 ft ALT (круг R 27 NM)), частоты <code>124.600</code> и <code>120.700</code>.</label></li>
 <li><label><input type="checkbox"> Знаю радиолокационные минимумы, MRVA, угол выхода на ILS ≤ 30° и зоны ожидания.</label></li>
@@ -284,17 +283,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="pane" data-doc="aexam" data-lang="kk" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#aexam_kk-1">S3 дайындық (Астана, UACC)</a></li></ol></nav>
-<article class="doc"><h2 id="aexam_kk-1">S3 дайындық (Астана, UACC)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UACC-S3V1 тестін тапсыру →</a></p></article>
+<article class="prose"><h2 id="aexam_kk-1">S3 дайындық (Астана, UACC)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UACC-S3V1 тестін тапсыру →</a></p></article>
 </section>
 <section class="pane" data-doc="aexam" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#aexam_en-1">S3 Readiness (Astana, UACC)</a></li></ol></nav>
-<article class="doc"><h2 id="aexam_en-1">S3 Readiness (Astana, UACC)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UACC-S3V1 Test →</a></p></article>
+<article class="prose"><h2 id="aexam_en-1">S3 Readiness (Astana, UACC)</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UACC-S3V1 Test →</a></p></article>
 </section>
   </main>
 
-  <footer class="foot">
-    <p data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды." data-en="For VATSIM simulation only. Not for real-world aviation.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации.</p>
-  </footer>
+  <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
+  <p class="instr"><a class="ibtn" href="../../../instructor/" rel="nofollow"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-ru="Вход для инструктора" data-kk="Нұсқаушыға кіру" data-en="Instructor login">Вход для инструктора</span></a></p>
 </div>
 <script>
 (function(){
