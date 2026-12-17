@@ -262,7 +262,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Текстовая версия ATIS всегда на английском языке.</li>
 <li>Новичку следует сначала понаблюдать за работой и изучить местные процедуры.</li>
 </ul>
-<p>Позывные и частоты Алматы даны во <a class="xref" href="#local" data-x="loc">вкладке «Местные процедуры»</a>. С 02.10.2025 аэродром имеет код UAAA (прежний UTTT), а РПИ — UAAA.</p>
+<p>Позывные и частоты Алматы даны во <a class="xref" href="#local" data-x="loc">вкладке «Местные процедуры»</a>. Аэродром имеет код UAAA, а РПИ — UAAA.</p>
 <h2 id="mat_ru-2">2. Документы VATSIM и реальной авиации</h2>
 <p>В сети действуют документы трёх уровней. При противоречии применяется документ более высокого уровня.</p>
 <div class="tw"><table>
@@ -327,7 +327,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Правила полётов ГА РК «Обслуживание воздушного движения» AR-ANS-001 (ред. 03/02, с 26.11.2026) — виды ОВД, классы пространства, органы ОВД (аналог Приложения 11 ИКАО);</li>
 <li>Руководство по организации воздушного движения eAIP РК (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» AR-ANS-016 — фразеология, на которой построен курс;</li>
-<li>Руководство по ОрВД «Узаэронавигации» (РОВД, с 02.10.2025) и Инструкция по производству полётов аэродрома Алматы (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
+<li>eAIP Республики Казахстан (ans.kz) и Инструкция по производству полётов аэродрома Алматы (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
 </ul>
 <h2 id="mat_ru-3">3. Диспетчерские позиции и границы ответственности</h2>
 <p>DEL и GND работают до того, как самолёт занял ВПП: взлётно-посадочная полоса всегда принадлежит вышке.</p>
@@ -470,7 +470,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Алматы-Деливери закрывается, работайте с Алматы-Руление 121,7»), и только потом отключайтесь.</li>
 </ul>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
-<p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">Узаэронавигации</a> и состоит из трёх частей.</p>
+<p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -589,7 +589,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Эшелон выбирается по направлению полёта (по таблице крейсерских эшелонов в AIP, ENR 1.7). DEL проверяет, что эшелон в плане ей соответствует.</li>
 </ul>
 <p><strong>Пример проверки эшелона.</strong> В таблице ИКАО для магнитных путевых углов 000–179° используются нечётные эшелоны (FL290, FL310, FL330…), для 180–359° — чётные (FL300, FL320, FL340…). Рейс UAAA → UUEE уходит на северо-запад, значит ему нужен чётный эшелон; FL330 в плане — ошибка, DEL предлагает FL320 или FL340. Рейс на восток, например в Алматы, — наоборот, нечётный. Направление определяйте по первому участку маршрута после выхода, а действующую таблицу Казахстана сверяйте в ENR 1.7.</p>
-<p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане с 02.10.2025 действуют единая высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
+<p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане действуют высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
 <p>На земле DEL и GND интервалы в воздухе не обеспечивают, но GND не допускает конфликтов на РД и перроне.</p>
 <h2 id="mat_ru-7">7. План полёта и разрешение на вылет</h2>
 <p>Пилот подаёт план полёта по форме ИКАО. DEL видит его в клиенте и проверяет до выдачи разрешения.</p>
@@ -878,7 +878,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/GCAP%20v2.0%20Release%2008152026r1.pdf" target="_blank" rel="noopener">GCAP v2.0</a></li>
 <li><a href="https://vatrus.info/airport/UAAA" target="_blank" rel="noopener">Аэродром UAAA, VATRUS</a></li>
-<li><a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP Казахстана</a></li>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">AIP Казахстана</a></li>
 <li><a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener">Новые коды ИКАО и высота перехода в Казахстане, OPSGROUP</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/User%20Agreement%20v1.5.pdf" target="_blank" rel="noopener">VATSIM User Agreement v1.5</a></li>
 <li><a href="https://backend.new.vatrus.info/upload/iblock/32b/bfm2nkgd1700f5k9ttu09nny1nm2qay7.pdf" target="_blank" rel="noopener">Кодекс поведения VATSIM на русском, ВАТРУС</a></li>
@@ -970,7 +970,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Текстовая версия ATIS всегда на английском языке.</li>
 <li>Новичку следует сначала понаблюдать за работой и изучить местные процедуры.</li>
 </ul>
-<p>Позывные и частоты Алматы даны во <a class="xref" href="#local" data-x="loc">вкладке «Местные процедуры»</a>. С 02.10.2025 аэродром имеет код UAAA (прежний UTTT), а РПИ — UAAA.</p>
+<p>Позывные и частоты Алматы даны во <a class="xref" href="#local" data-x="loc">вкладке «Местные процедуры»</a>. Аэродром имеет код UAAA, а РПИ — UAAA.</p>
 <h2 id="mat_ru-2">2. Документы VATSIM и реальной авиации</h2>
 <p>В сети действуют документы трёх уровней. При противоречии применяется документ более высокого уровня.</p>
 <div class="tw"><table>
@@ -1035,7 +1035,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Правила полётов ГА РК «Обслуживание воздушного движения» AR-ANS-001 (ред. 03/02, с 26.11.2026) — виды ОВД, классы пространства, органы ОВД (аналог Приложения 11 ИКАО);</li>
 <li>Руководство по организации воздушного движения eAIP РК (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» AR-ANS-016 — фразеология, на которой построен курс;</li>
-<li>Руководство по ОрВД «Узаэронавигации» (РОВД, с 02.10.2025) и Инструкция по производству полётов аэродрома Алматы (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
+<li>eAIP Республики Казахстан (ans.kz) и Инструкция по производству полётов аэродрома Алматы (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
 </ul>
 <h2 id="mat_ru-3">3. Диспетчерские позиции и границы ответственности</h2>
 <p>DEL и GND работают до того, как самолёт занял ВПП: взлётно-посадочная полоса всегда принадлежит вышке.</p>
@@ -1178,7 +1178,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Алматы-Деливери закрывается, работайте с Алматы-Руление 121,7»), и только потом отключайтесь.</li>
 </ul>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
-<p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">Узаэронавигации</a> и состоит из трёх частей.</p>
+<p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1297,7 +1297,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Эшелон выбирается по направлению полёта (по таблице крейсерских эшелонов в AIP, ENR 1.7). DEL проверяет, что эшелон в плане ей соответствует.</li>
 </ul>
 <p><strong>Пример проверки эшелона.</strong> В таблице ИКАО для магнитных путевых углов 000–179° используются нечётные эшелоны (FL290, FL310, FL330…), для 180–359° — чётные (FL300, FL320, FL340…). Рейс UAAA → UUEE уходит на северо-запад, значит ему нужен чётный эшелон; FL330 в плане — ошибка, DEL предлагает FL320 или FL340. Рейс на восток, например в Алматы, — наоборот, нечётный. Направление определяйте по первому участку маршрута после выхода, а действующую таблицу Казахстана сверяйте в ENR 1.7.</p>
-<p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане с 02.10.2025 действуют единая высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
+<p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане действуют высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
 <p>На земле DEL и GND интервалы в воздухе не обеспечивают, но GND не допускает конфликтов на РД и перроне.</p>
 <h2 id="mat_ru-7">7. План полёта и разрешение на вылет</h2>
 <p>Пилот подаёт план полёта по форме ИКАО. DEL видит его в клиенте и проверяет до выдачи разрешения.</p>
@@ -1586,7 +1586,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/GCAP%20v2.0%20Release%2008152026r1.pdf" target="_blank" rel="noopener">GCAP v2.0</a></li>
 <li><a href="https://vatrus.info/airport/UAAA" target="_blank" rel="noopener">Аэродром UAAA, VATRUS</a></li>
-<li><a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP Казахстана</a></li>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">AIP Казахстана</a></li>
 <li><a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener">Новые коды ИКАО и высота перехода в Казахстане, OPSGROUP</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/User%20Agreement%20v1.5.pdf" target="_blank" rel="noopener">VATSIM User Agreement v1.5</a></li>
 <li><a href="https://backend.new.vatrus.info/upload/iblock/32b/bfm2nkgd1700f5k9ttu09nny1nm2qay7.pdf" target="_blank" rel="noopener">Кодекс поведения VATSIM на русском, ВАТРУС</a></li>
@@ -1678,7 +1678,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>The text ATIS is always in English.</li>
 <li>A newcomer should first observe and study the local procedures.</li>
 </ul>
-<p>Almaty callsigns and frequencies are on the <a class="xref" href="#local" data-x="loc">"Local procedures" tab</a>. Since 02.10.2025 the aerodrome code is UAAA (formerly UTTT), and the FIR is UAAA.</p>
+<p>Almaty callsigns and frequencies are on the <a class="xref" href="#local" data-x="loc">"Local procedures" tab</a>. The aerodrome code is UAAA, and the FIR is UAAA.</p>
 <h2 id="mat_en-2">2. VATSIM and real-world aviation documents</h2>
 <p>Three levels of documents apply on the network. If they conflict, the higher-level document applies.</p>
 <div class="tw"><table>
@@ -1743,7 +1743,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>AP RUz «Air traffic services» AR-ANS-001 (revision 03/02, from 26.11.2026) — types of ATS, airspace classes, ATS units (the counterpart of ICAO Annex 11);</li>
 <li>Air Traffic Management Manual eAIP РК (edition 02/01, from 25.11.2025) — ATS procedures, separation and phraseology in Russian and English (the counterpart of ICAO Doc 4444, with the same paragraph numbers);</li>
 <li>AP RUz «Radiotelephony communications in civil aviation» AR-ANS-016 — the phraseology the course is built on;</li>
-<li>the Uzaeronavigation ATM manual (РОВД, from 02.10.2025) and the Almaty aerodrome flight operations instruction (ИПП) — separation, transponder codes, hand-off points and local rules.</li>
+<li>the eAIP Republic of Kazakhstan (ans.kz) and the Almaty aerodrome flight operations instruction (ИПП) — separation, transponder codes, hand-off points and local rules.</li>
 </ul>
 <h2 id="mat_en-3">3. Controller positions and areas of responsibility</h2>
 <p>DEL and GND work before the aircraft enters the runway: the runway always belongs to the tower.</p>
@@ -1886,7 +1886,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>When handing over, brief your relief on the same points. If nobody relieves you, warn the position above you in advance, tell the pilots on frequency whom to contact next ("Almaty Delivery closing, contact Almaty Ground 121.7"), and only then disconnect.</li>
 </ul>
 <h2 id="mat_en-5">5. Reading the AIP and aerodrome charts</h2>
-<p>The AIP (Aeronautical Information Publication) of Kazakhstan is published on the <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">Uzaeronavigation</a> website and has three parts.</p>
+<p>The AIP (Aeronautical Information Publication) of Kazakhstan is published on the <a href="https://ans.kz/" target="_blank" rel="noopener">Kazaeronavigation</a> website and has three parts.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2005,7 +2005,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>The flight level is chosen by direction of flight (from the cruising level table in the AIP, ENR 1.7). DEL checks that the level in the plan matches it.</li>
 </ul>
 <p><strong>Level check example.</strong> In the ICAO table, magnetic tracks 000–179° use odd levels (FL290, FL310, FL330…), and 180–359° use even levels (FL300, FL320, FL340…). A flight UAAA → UUEE heads north-west, so it needs an even level; FL330 in the plan is wrong, and DEL offers FL320 or FL340. A flight east, for example to Almaty, is the opposite: an odd level. Judge the direction by the first route segment after departure, and check the current table for Kazakhstan in ENR 1.7.</p>
-<p><strong>Transition altitude and level.</strong> Below the transition altitude, climb and descent are flown on QNH (altitudes); above it, on standard pressure 1013 hPa (flight levels). Since 02.10.2025 Kazakhstan uses a single transition altitude of 13,000 feet and transition level FL120 (previously 6000 feet and FL080).</p>
+<p><strong>Transition altitude and level.</strong> Below the transition altitude, climb and descent are flown on QNH (altitudes); above it, on standard pressure 1013 hPa (flight levels). At this aerodrome the transition altitude of 13,000 feet and transition level FL120 (previously 6000 feet and FL080).</p>
 <p>On the ground DEL and GND do not separate aircraft in the air, but GND prevents conflicts on taxiways and the apron.</p>
 <h2 id="mat_en-7">7. Flight plan and departure clearance</h2>
 <p>The pilot files a flight plan in ICAO format. DEL sees it in the client and checks it before issuing a clearance.</p>
@@ -2294,7 +2294,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="https://vatsim.net/docs/policy/code-of-conduct" target="_blank" rel="noopener">VATSIM Code of Conduct</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/GCAP%20v2.0%20Release%2008152026r1.pdf" target="_blank" rel="noopener">GCAP v2.0</a></li>
 <li><a href="https://vatrus.info/airport/UAAA" target="_blank" rel="noopener">UAAA aerodrome, VATRUS</a></li>
-<li><a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP of Kazakhstan</a></li>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">AIP of Kazakhstan</a></li>
 <li><a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener">Kazakhstan new ICAO codes and transition levels, OPSGROUP</a></li>
 <li><a href="https://cdn.vatsim.net/policy-documents/User%20Agreement%20v1.5.pdf" target="_blank" rel="noopener">VATSIM User Agreement v1.5</a></li>
 <li><a href="https://backend.new.vatrus.info/upload/iblock/32b/bfm2nkgd1700f5k9ttu09nny1nm2qay7.pdf" target="_blank" rel="noopener">VATSIM Code of Conduct in Russian, VATRUS</a></li>
@@ -3362,7 +3362,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, раздел <a class="xref" href="#materials" data-x="mat:9">9</a>.</p>
 <h2 id="exam_ru-6">6. Правила чтения карт AIP</h2>
 <ul>
-<li>☐  Найти в <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP</a> раздел AD 2 UAAA и знать, где что лежит: AD 2.12 — характеристики ВПП, AD 2.18 — связь и частоты ОВД, AD 2.20 — местные правила (стандартные маршруты руления и процедуры при низкой видимости), AD 2.24 — карты аэродрома.</li>
+<li>☐  Найти в <a href="https://ans.kz/" target="_blank" rel="noopener">AIP</a> раздел AD 2 UAAA и знать, где что лежит: AD 2.12 — характеристики ВПП, AD 2.18 — связь и частоты ОВД, AD 2.20 — местные правила (стандартные маршруты руления и процедуры при низкой видимости), AD 2.24 — карты аэродрома.</li>
 <li>☐  По карте аэродрома назвать ВПП, РД, места ожидания и горячие точки HS1–HS3.</li>
 <li>☐  По карте стоянок и маршрутов руления назначить стоянку и маршрут.</li>
 <li>☐  Прочитать название SID (например, BAMUT 2C: точка выхода, номер версии, серия) и найти на карте начальный набор и ограничения.</li>
@@ -3485,7 +3485,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="mat">Учебные материалы</a>, раздел <a class="xref" href="#materials" data-x="mat:9">9</a>.</p>
 <h2 id="exam_ru-6">6. Правила чтения карт AIP</h2>
 <ul>
-<li>☐  Найти в <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP</a> раздел AD 2 UAAA и знать, где что лежит: AD 2.12 — характеристики ВПП, AD 2.18 — связь и частоты ОВД, AD 2.20 — местные правила (стандартные маршруты руления и процедуры при низкой видимости), AD 2.24 — карты аэродрома.</li>
+<li>☐  Найти в <a href="https://ans.kz/" target="_blank" rel="noopener">AIP</a> раздел AD 2 UAAA и знать, где что лежит: AD 2.12 — характеристики ВПП, AD 2.18 — связь и частоты ОВД, AD 2.20 — местные правила (стандартные маршруты руления и процедуры при низкой видимости), AD 2.24 — карты аэродрома.</li>
 <li>☐  По карте аэродрома назвать ВПП, РД, места ожидания и горячие точки HS1–HS3.</li>
 <li>☐  По карте стоянок и маршрутов руления назначить стоянку и маршрут.</li>
 <li>☐  Прочитать название SID (например, BAMUT 2C: точка выхода, номер версии, серия) и найти на карте начальный набор и ограничения.</li>
@@ -3608,7 +3608,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="where">Where to read: <a class="xref" href="#materials" data-x="mat">Training materials</a>, section <a class="xref" href="#materials" data-x="mat:9">9</a>.</p>
 <h2 id="exam_en-6">6. Reading AIP charts</h2>
 <ul>
-<li>☐  Find section AD 2 UAAA in the <a href="https://uzaeronavigation.com/ais/" target="_blank" rel="noopener">AIP</a> and know where to find what: AD 2.12 — runway characteristics, AD 2.18 — ATS communication and frequencies, AD 2.20 — local rules (standard taxi routes and low visibility procedures), AD 2.24 — aerodrome charts.</li>
+<li>☐  Find section AD 2 UAAA in the <a href="https://ans.kz/" target="_blank" rel="noopener">AIP</a> and know where to find what: AD 2.12 — runway characteristics, AD 2.18 — ATS communication and frequencies, AD 2.20 — local rules (standard taxi routes and low visibility procedures), AD 2.24 — aerodrome charts.</li>
 <li>☐  Use the aerodrome chart to name runways, taxiways, holding points and hot spots HS1–HS3.</li>
 <li>☐  Use the stand and taxi route charts to assign a stand and a route.</li>
 <li>☐  Read a SID name (for example BAMUT 2C: exit point, version number, series) and find the initial climb and restrictions on the chart.</li>
@@ -4365,7 +4365,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UAAA_TWR одновременно с указанием «работайте с Алматы-Тауэр 120,4».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Алматы 2040–2047, 2050–2057, 2060–2063 (РОВД, Прил. 6), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Алматы 5101–5177 (ППП) / 5201–5277 (ПВП), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Покажите, как в метке задать начальный набор (временный эшелон) и чем он отличается от эшелона в плане.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Временная высота (CFL) — 8000 футов или FL120 для TISIB 2E/2F; подписанный эшелон (RFL) — крейсерский из плана. Скорость и курс на S1 обычно не назначаются, но студент знает, где эти поля.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">Как отметить в метке, что разрешение выдано, и сменить статус борта (буксировка, руление)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отметка Clearance received после верного повторения; статусы в списке вылета (PUSH, TAXI) меняют по ходу работы, чтобы следующая позиция видела состояние.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4593,7 +4593,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UAAA_TWR одновременно с указанием «работайте с Алматы-Тауэр 120,4».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Алматы 2040–2047, 2050–2057, 2060–2063 (РОВД, Прил. 6), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Алматы 5101–5177 (ППП) / 5201–5277 (ПВП), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Покажите, как в метке задать начальный набор (временный эшелон) и чем он отличается от эшелона в плане.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Временная высота (CFL) — 8000 футов или FL120 для TISIB 2E/2F; подписанный эшелон (RFL) — крейсерский из плана. Скорость и курс на S1 обычно не назначаются, но студент знает, где эти поля.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">Как отметить в метке, что разрешение выдано, и сменить статус борта (буксировка, руление)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отметка Clearance received после верного повторения; статусы в списке вылета (PUSH, TAXI) меняют по ходу работы, чтобы следующая позиция видела состояние.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4821,7 +4821,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
 <tbody>
 <tr><td class="n">5.1</td><td class="q">Show how to assume a tag and hand it over to TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Assume through the callsign menu or a hotkey; hand over — Transfer to UAAA_TWR together with the instruction «работайте с Алматы-Тауэр 120,4» / "contact Almaty Tower 120.4".</span><span class="ans-hint">Show answer</span></button></td></tr>
-<tr><td class="n">5.2</td><td class="q">Assign a squawk. From which range, and which code comes after 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Almaty codes 2040–2047, 2050–2057, 2060–2063 (РОВД, App. 6), in order and without duplicates; there are no digits 8 and 9, so after 2047 comes 2050. The code is assigned in the tag through the ASSR field or automatically.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">5.2</td><td class="q">Assign a squawk. From which range, and which code comes after 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Almaty codes 5101–5177 (IFR) / 5201–5277 (VFR), in order and without duplicates; there are no digits 8 and 9, so after 2047 comes 2050. The code is assigned in the tag through the ASSR field or automatically.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Show how to set the initial climb (temporary level) in the tag and how it differs from the level in the flight plan.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The temporary altitude (CFL) is 8000 ft, or FL120 for TISIB 2E/2F; the requested level (RFL) is the cruise level from the plan. Speed and heading are not usually assigned at S1, but the student knows where these fields are.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">How do you mark in the tag that the clearance has been issued, and change the aircraft's status (pushback, taxi)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Mark Clearance received after a correct readback; statuses in the departure list (PUSH, TAXI) are changed as work goes on, so the next position sees the state.</span><span class="ans-hint">Show answer</span></button></td></tr>
 </tbody>
