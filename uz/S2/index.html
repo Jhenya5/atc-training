@@ -594,7 +594,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>o‘z zonasidagi VFR parvozlari;</li>
 <li>UQYning ishchi konfiguratsiyasini tanlash (APP bilan birgalikda).</li>
 </ul>
-<p><strong>HHXK tizimidagi o‘rni.</strong> DEL → GND → TWR → APP → CTR. Top-down tamoyiliga ko‘ra DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini bajaradi: uchib ketishga ruxsat beradi, dvigatellarni ishga tushirish va rulejkaga ruxsat beradi. S2 amaliy imtihonida quyi pozitsiyalar ulanmaydi: talaba DEL, GND va TWR uchun ishlaydi (2-ilova, 2.7.10-band).</p>
+<p><strong>HHXK tizimidagi o‘rni.</strong> DEL → GND → TWR → APP → CTR. Top-down tamoyiliga ko‘ra DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini bajaradi: uchib ketishga ruxsat beradi, dvigatellarni ishga tushirish va rulda yurishga ruxsat beradi. S2 amaliy imtihonida quyi pozitsiyalar ulanmaydi: talaba DEL, GND va TWR uchun ishlaydi (2-ilova, 2.7.10-band).</p>
 <h2 id="tmat_uz-3">3. TWR ish texnologiyasi</h2>
 <p><strong>Pozitsiyani ochishdan oldin:</strong> METAR, TAF va ATIS, UQYning ishchi konfiguratsiyasi, NOTAM, qo‘shni dispetcherlardan kim tarmoqda, qaysi bortlar allaqachon chastotada va zonada.</p>
 <p><strong>Uchib ketayotgan bort:</strong></p>
@@ -1626,7 +1626,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>mustaqil parallel yaqinlashishlar bajarilmaydi;</li>
 <li>odatiy sxema — bitta UQY qo‘nish uchun, ikkinchisi uchish uchun yoki hamma narsa uchun bitta UQY.</li>
 </ul>
-<p><strong>Konfiguratsiya.</strong> Yo‘nalish — shamol bo‘yicha; kuchsiz shamolda 08L/08R ustuvor (Jeppesen 10-1P: «RWYs 08L/R are priority RWYs for landing»). 26 yo‘nalishida qo‘nish uchun 26R qulay (ILS bor), 26L da ILS yo‘q. Uchish va qo‘nish uchun qaysi UQYlardan foydalanishni TWR APP bilan kelishadi; mashg‘ulotlarda konfiguratsiyani instruktor belgilaydi. Konfiguratsiya o‘zgargach DEL va GND ni ogohlantiring: SID va rulejka marshrutlari o‘zgaradi.</p>
+<p><strong>Konfiguratsiya.</strong> Yo‘nalish — shamol bo‘yicha; kuchsiz shamolda 08L/08R ustuvor (Jeppesen 10-1P: «RWYs 08L/R are priority RWYs for landing»). 26 yo‘nalishida qo‘nish uchun 26R qulay (ILS bor), 26L da ILS yo‘q. Uchish va qo‘nish uchun qaysi UQYlardan foydalanishni TWR APP bilan kelishadi; mashg‘ulotlarda konfiguratsiyani instruktor belgilaydi. Konfiguratsiya o‘zgargach DEL va GND ni ogohlantiring: SID va rulda yurish marshrutlari o‘zgaradi.</p>
 <p><strong>Qarama-qarshi kurslar</strong> — qo‘nish oqimiga qarshi uchish (ИПП, 5.9-band). Faqat kuzatuv tizimi ishlayotganda va aerodrom hududida avariya holatidagi bortlar bo‘lmaganda ruxsat etiladi:</p>
 <ul>
 <li>08 UQY ga qo‘nishlar paytida 26 UQY dan uchish — eng yaqin kelayotgan bort IAF dan kamida 40 NM uzoqda;</li>
@@ -1688,7 +1688,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>APP bortni yaqinlashishning yakuniy bosqichida topshiradi; ekipaj kurs signalini ushlaganini va UQYni ma’lum qiladi (153-band). ИПП bo‘yicha chegaralar (5.2.2-band): 08 UQY da — kurs signali ushlangandan keyin, FAF gacha, lekin IAF dan uzoq emas, 4000–3000 futda; 26 UQY da — FAF gacha, aerodrom nazorat nuqtasidan 13,5 NM dan uzoq emas va 3300 futdan yuqori emas.</li>
 <li>TWR qo‘nishga ruxsat beradi yoki navbatni aytadi; to‘g‘ri chiziqda qaysi RY orqali bo‘shatishni aytish mumkin (154¹-band). IFR yaqinlashishda qo‘nishga ruxsat qaror balandligidan o‘tishdan oldin beriladi; vizual yaqinlashishda — UQY bilan vizual aloqa haqidagi xabardan keyin, bo‘sag‘adan 0,5 NM dan yaqin bo‘lmagan masofada (РОВД, 8.3.11-band).</li>
 <li>Ekipajlar UQYni imkon qadar tezroq, birinchi mavjud RY orqali bo‘shatadi, LVP sharoitlari bundan mustasno (Jeppesen 10-1P2, 2.2.1).</li>
-<li>UQY bo‘shatilgach TWR bortni Toshkent-Rulejka 121.7 ga topshiradi: 08L/26R UQY dan — 1, 2, 2A, 3, 4, 5-RY orqali, 08R/26L UQY dan — 7, 8-RY orqali (ИПП, 5.2.2-band). GND bo‘lmasa, TWR o‘zi turar joyga rulejka beradi (A01–A08 marshrutlari — <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblarida</a>).</li>
+<li>UQY bo‘shatilgach TWR bortni «Ташкент-Руление» (GND) 121.7 ga topshiradi: 08L/26R UQY dan — 1, 2, 2A, 3, 4, 5-RY orqali, 08R/26L UQY dan — 7, 8-RY orqali (ИПП, 5.2.2-band). GND bo‘lmasa, TWR o‘zi turar joyga rulda yurish beradi (A01–A08 marshrutlari — <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblarida</a>).</li>
 </ol>
 <h2 id="tloc_uz-5">5. Cheklangan ko‘rinish (LVP)</h2>
 <ul>
@@ -1696,7 +1696,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Efirda va ATIS da ibora: «Применяются процедуры ограниченной видимости» / «Low visibility procedures in progress».</li>
 <li>Qo‘ngandan keyin ekipaj TWR ga qo‘nish tugagani va UQY bo‘shatilgani haqida ma’lum qiladi: bort to‘liq RYda va UQY o‘qidan kamida 120 m uzoqda. Keyin — 8, 7, 5, 4, 3, 2, 2A yoki 1-RY dan turar joygacha kuzatuvchi mashina ortidan (ИПП, 5.13.6-band).</li>
 <li>Uchib ketishda — turar joydan dastlabki start chizig‘igacha kuzatuvchi mashina ortidan.</li>
-<li>Uchishga ruxsat faqat oldingi bort yaqinlashish dispetcheriga uchganini ma’lum qilgandan keyin beriladi. Bort yaqinlashishning yakuniy bosqichiga chiqqanda UQY ga rulejka, UQYni kesib o‘tish va egallash taqiqlanadi (ИПП, 5.13.7-band).</li>
+<li>Uchishga ruxsat faqat oldingi bort yaqinlashish dispetcheriga uchganini ma’lum qilgandan keyin beriladi. Bort yaqinlashishning yakuniy bosqichiga chiqqanda UQY ga rulda yurish, UQYni kesib o‘tish va egallash taqiqlanadi (ИПП, 5.13.7-band).</li>
 <li>08L UQY CAT II uchun ma’qullangan. LVP da intervallarni oshiring va oldingi bort UQY bo‘shatilgani haqida ma’lum qilmaguncha qo‘nishga ruxsat bermang.</li>
 </ul>
 <h2 id="tloc_uz-6">6. O‘zaro hamkorlik</h2>
@@ -1724,7 +1724,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p><strong>UQYni kesib o‘tish</strong> (ИПП, 5.5-band). RY juftlari: 08L/26R UQY orqali — 1↔11, 2↔12, 3↔13, 4↔14, 5↔15; 08R/26L UQY orqali — 11↔7, 13↔8. Kesib o‘tishga ruxsat faqat shu UQYga yaqinlashayotgan bort bo‘sag‘adan kamida 5 NM uzoqda bo‘lsa beriladi. Glissadadagi bortga qo‘nishga ruxsat berilgan bo‘lsa, kesib o‘tish har qanday masofada taqiqlanadi.</p>
 <p><strong>Aloqa uzilishi.</strong> Radioaloqani yo‘qotgan bortga TWR buyruqlarni VOR TKT 113.2 kanali orqali ovoz bilan uzatishi mumkin (ИПП, 7.4.2-band).</p>
-<p><strong>Top-down.</strong> DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblari</a> bo‘yicha bajaradi: uchib ketishga ruxsatlar, Toshkent kodlari 2040–2047, 2050–2057, 2060–2063, itarib chiqarish, ishga tushirish, rulejka.</p>
+<p><strong>Top-down.</strong> DEL va GND tarmoqda bo‘lmasa, TWR ularning vazifalarini <a class="xref" href="../S1/#x=loc">1-bosqich mahalliy tartiblari</a> bo‘yicha bajaradi: uchib ketishga ruxsatlar, Toshkent kodlari 2040–2047, 2050–2057, 2060–2063, itarib chiqarish, ishga tushirish, rulda yurish.</p>
 <h2 id="tloc_uz-7">7. Taqiqlangan zonalar va VFR</h2>
 <p>Aerodrom atrofida UZ(P)-101…106 taqiqlangan zonalari joylashgan (Jeppesen 10-1R, 13-2 xaritalari). UZTT CTR dagi VFR parvozlarini va aylana yo‘nalishini instruktor belgilaydi: mavjud xaritalarda e’lon qilingan VFR sxemasi yo‘q.</p>
 <h2 id="tloc_uz-8">Manbalar</h2>
@@ -2483,7 +2483,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
-<p>1591-bandga ko‘ra, yaxshi ko‘rinishda va GND bilan kelishilgandan keyin bortni RYga yaqinlashayotganda bo‘shatish haqidagi ma’lumotdan oldin rulejkaga topshirish mumkin. LVP da bo‘shatish haqida ma’lum qilish majburiy.</p>
+<p>1591-bandga ko‘ra, yaxshi ko‘rinishda va GND bilan kelishilgandan keyin bortni RYga yaqinlashayotganda bo‘shatish haqidagi ma’lumotdan oldin GND (yerda harakatlanish) ga topshirish mumkin. LVP da bo‘shatish haqida ma’lum qilish majburiy.</p>
 <p><strong>Kelishdagi boshqa holatlar:</strong></p>
 <div class="tw"><table>
 <thead>
@@ -3208,7 +3208,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p class="where">Qayerda o‘qish: <a class="xref" href="#materials" data-x="tmat">TWR o‘quv materiallari</a>, <a class="xref" href="#materials" data-x="tmat:3">3</a>-bo‘lim; <a class="xref" href="#local" data-x="tloc">TWR mahalliy tartiblari</a>, <a class="xref" href="#local" data-x="tloc:3">3</a>, <a class="xref" href="#local" data-x="tloc:4">4</a>, <a class="xref" href="#local" data-x="tloc:6">6</a>-bo‘limlar.</p>
 <h2 id="texam_uz-4">4. Rus va ingliz tillaridagi frazeologiya</h2>
 <ul>
-<li>☐  Ijro startiga chiqish, uchish va qo‘nishga ruxsat, UQYni bo‘shatish, APP va rulejkaga topshirish — ikkala tilda.</li>
+<li>☐  Ijro startiga chiqish, uchish va qo‘nishga ruxsat, UQYni bo‘shatish, APP va GND (yerda harakatlanish) ga topshirish — ikkala tilda.</li>
 <li>☐  Uchishni bekor qilish va to‘xtatish, ikkinchi aylanaga ketish, UQYni kesib o‘tish.</li>
 <li>☐  Shartli ruxsatlar va turbulentlik haqida ogohlantirish (VATSIM varianti).</li>
 <li>☐  Uchuvchi nimani takrorlashi shart va noto‘g‘ri takrorlashda nima qilish kerak.</li>
