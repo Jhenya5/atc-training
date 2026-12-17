@@ -325,7 +325,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Изучайте их по действующим редакциям и в той части, которая касается диспетчера ОВД. В воздушном пространстве Казахстана действуют свои воздушный кодекс и правила; для работы на UACC напрямую применяются AIP Казахстана и национальные документы:</p>
 <ul>
 <li>Правила полётов ГА РК «Обслуживание воздушного движения» AR-ANS-001 (ред. 03/02, с 26.11.2026) — виды ОВД, классы пространства, органы ОВД (аналог Приложения 11 ИКАО);</li>
-<li>Руководство по организации воздушного движения eAIP РК (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
+<li>Руководство по организации воздушного движения eAIP RK (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» AR-ANS-016 — фразеология, на которой построен курс;</li>
 <li>eAIP Республики Казахстан (ans.kz) и Инструкция по производству полётов аэродрома Астана (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
 </ul>
@@ -404,21 +404,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>проверку плана, разрешение на вылет, код</td>
 <td>GND</td>
 <td>после верного повторения разрешения</td>
-<td>121,7</td>
+<td>119,6</td>
 </tr>
 <tr>
 <td>GND (вылет)</td>
 <td>буксировку, запуск, руление по перрону и РД</td>
 <td>TWR</td>
 <td>у линии предварительного старта</td>
-<td>120,4</td>
+<td>135,5</td>
 </tr>
 <tr>
 <td>TWR</td>
 <td>ВПП, взлёт, посадку, пересечение ВПП</td>
 <td>GND</td>
 <td>после освобождения ВПП прилетающим бортом</td>
-<td>121,7</td>
+<td>119,6</td>
 </tr>
 <tr>
 <td>GND (прилёт)</td>
@@ -448,7 +448,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr>
 <td>Указание</td>
 <td>требование выполнить действие</td>
-<td>«ждите перед ВПП 22», «работайте с Астана-Тауэр 120,4»</td>
+<td>«ждите перед ВПП 22», «работайте с Астана-Вышка 135,5»</td>
 </tr>
 <tr>
 <td>Рекомендация</td>
@@ -467,7 +467,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li>Принимая позицию, узнайте у сменяемого диспетчера рабочую ВПП и букву ATIS, борта на частоте и их статус (кому выдано разрешение, кто ждёт), ограничения и особые случаи. Подключайтесь сразу после отключения сменяемого, чтобы частота не оставалась без диспетчера.</li>
 <li>Заполните текст ATIS своей позиции в EuroScope: название позиции и частоту ATIS (в пакете UACC он заполнен в профилях входа).</li>
-<li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Астана-Деливери закрывается, работайте с Астана-Руление 121,7»), и только потом отключайтесь.</li>
+<li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Астана-Деливери закрывается, работайте с Астана-Руление 119,6»), и только потом отключайтесь.</li>
 </ul>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
 <p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
@@ -776,7 +776,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>гроза (TS, CB) может привести к запросам изменить маршрут выхода.</li>
 </ul>
 <p><strong>Как определяется рабочая ВПП.</strong> Самолёты взлетают и садятся против ветра. Выбирается направление с встречной составляющей; при слабом ветре может оставаться предпочтительная ВПП по местным правилам. Учитываются также наличие ILS, состояние ВПП и NOTAM. Рабочую ВПП определяет вышка (вместе с подходом), а если их нет — старшая позиция в сети. DEL и GND при работе в одиночку выбирают её сами.</p>
-<p><strong>Пример.</strong> В Астане ВПП 08/26 (магнитные курсы 076° и 256°). При ветре 290° 10 узлов встречная составляющая есть у направления 26, поэтому рабочие ВПП — 22 и 22. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
+<p><strong>Пример.</strong> В Астане одна ВПП 04/22 (магнитные курсы 039° и 219°). При ветре 290° 10 узлов встречная составляющая есть у направления 22, поэтому рабочая ВПП — 22. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
 <p>Подробнее о кодах METAR/TAF, опасных явлениях и метеообеспечении — в <a href="../../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Руководство по авиационной метеорологии (9-е изд., 2011, PDF)</a>, а также в <a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочнике по авиационным метеорологическим кодам (METAR, TAF, SIGMET, AIREP, AIRMET, PDF)</a>.</p>
 <h2 id="mat_ru-9">9. Фразеология, метки и листы</h2>
 <p>Радиообмен ведётся на русском и английском языках, диспетчер отвечает на языке пилота. В примерах SID, набор и РД условные; действующие значения даны в <a class="xref" href="#local" data-x="loc">местных процедурах</a> и AIP.</p>
@@ -796,7 +796,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Повторение верное</td>
-<td>KZR123, правильно, работайте с Астана-Руление 121,7</td>
+<td>KZR123, правильно, работайте с Астана-Руление 119,6</td>
 <td>KZR123, readback correct, contact Astana Ground 119.6</td>
 </tr>
 <tr>
@@ -816,8 +816,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Передача на вышку</td>
-<td>KZR123, работайте с Астана-Тауэр 120,4</td>
-<td>KZR123, contact Astana Tower 120.4</td>
+<td>KZR123, работайте с Астана-Вышка 135,5</td>
+<td>KZR123, contact Astana Tower 135.5</td>
 </tr>
 <tr>
 <td>Руление на стоянку</td>
@@ -871,7 +871,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>намеренные помехи другим участникам: самолёт стоит на ВПП и не отвечает, кто-то занимает частоту посторонними разговорами;</li>
 <li>оскорбления и неадекватное поведение в эфире или в чате.</li>
 </ul>
-<p><strong>Как вызвать.</strong> В EuroScope наберите команду <code>.wallop</code> и короткое сообщение на английском: позывной нарушителя, где он находится и что происходит. Пример: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 120.4 or text</code>. Супервайзер свяжется с вами в личном чате: отвечайте кратко и по фактам.</p>
+<p><strong>Как вызвать.</strong> В EuroScope наберите команду <code>.wallop</code> и короткое сообщение на английском: позывной нарушителя, где он находится и что происходит. Пример: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 135.5 or text</code>. Супервайзер свяжется с вами в личном чате: отвечайте кратко и по фактам.</p>
 <p><strong>Когда не нужно.</strong> Супервайзера не вызывают по техническим проблемам своего клиента, вопросам обучения и расписания.</p>
 <h2 id="mat_ru-11">Источники</h2>
 <ul>
@@ -1036,7 +1036,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Изучайте их по действующим редакциям и в той части, которая касается диспетчера ОВД. В воздушном пространстве Казахстана действуют свои воздушный кодекс и правила; для работы на UACC напрямую применяются AIP Казахстана и национальные документы:</p>
 <ul>
 <li>Правила полётов ГА РК «Обслуживание воздушного движения» AR-ANS-001 (ред. 03/02, с 26.11.2026) — виды ОВД, классы пространства, органы ОВД (аналог Приложения 11 ИКАО);</li>
-<li>Руководство по организации воздушного движения eAIP РК (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
+<li>Руководство по организации воздушного движения eAIP RK (изд. 02/01, с 25.11.2025) — правила ОВД, интервалы и фразеология на русском и английском (аналог ICAO Doc 4444, нумерация пунктов совпадает);</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» AR-ANS-016 — фразеология, на которой построен курс;</li>
 <li>eAIP Республики Казахстан (ans.kz) и Инструкция по производству полётов аэродрома Астана (ИПП) — интервалы, коды ответчика, рубежи передачи и местные правила.</li>
 </ul>
@@ -1115,21 +1115,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>проверку плана, разрешение на вылет, код</td>
 <td>GND</td>
 <td>после верного повторения разрешения</td>
-<td>121,7</td>
+<td>119,6</td>
 </tr>
 <tr>
 <td>GND (вылет)</td>
 <td>буксировку, запуск, руление по перрону и РД</td>
 <td>TWR</td>
 <td>у линии предварительного старта</td>
-<td>120,4</td>
+<td>135,5</td>
 </tr>
 <tr>
 <td>TWR</td>
 <td>ВПП, взлёт, посадку, пересечение ВПП</td>
 <td>GND</td>
 <td>после освобождения ВПП прилетающим бортом</td>
-<td>121,7</td>
+<td>119,6</td>
 </tr>
 <tr>
 <td>GND (прилёт)</td>
@@ -1159,7 +1159,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr>
 <td>Указание</td>
 <td>требование выполнить действие</td>
-<td>«ждите перед ВПП 22», «работайте с Астана-Тауэр 120,4»</td>
+<td>«ждите перед ВПП 22», «работайте с Астана-Вышка 135,5»</td>
 </tr>
 <tr>
 <td>Рекомендация</td>
@@ -1178,7 +1178,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li>Принимая позицию, узнайте у сменяемого диспетчера рабочую ВПП и букву ATIS, борта на частоте и их статус (кому выдано разрешение, кто ждёт), ограничения и особые случаи. Подключайтесь сразу после отключения сменяемого, чтобы частота не оставалась без диспетчера.</li>
 <li>Заполните текст ATIS своей позиции в EuroScope: название позиции и частоту ATIS (в пакете UACC он заполнен в профилях входа).</li>
-<li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Астана-Деливери закрывается, работайте с Астана-Руление 121,7»), и только потом отключайтесь.</li>
+<li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Астана-Деливери закрывается, работайте с Астана-Руление 119,6»), и только потом отключайтесь.</li>
 </ul>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
 <p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
@@ -1487,7 +1487,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>гроза (TS, CB) может привести к запросам изменить маршрут выхода.</li>
 </ul>
 <p><strong>Как определяется рабочая ВПП.</strong> Самолёты взлетают и садятся против ветра. Выбирается направление с встречной составляющей; при слабом ветре может оставаться предпочтительная ВПП по местным правилам. Учитываются также наличие ILS, состояние ВПП и NOTAM. Рабочую ВПП определяет вышка (вместе с подходом), а если их нет — старшая позиция в сети. DEL и GND при работе в одиночку выбирают её сами.</p>
-<p><strong>Пример.</strong> В Астане ВПП 08/26 (магнитные курсы 076° и 256°). При ветре 290° 10 узлов встречная составляющая есть у направления 26, поэтому рабочие ВПП — 22 и 22. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
+<p><strong>Пример.</strong> В Астане одна ВПП 04/22 (магнитные курсы 039° и 219°). При ветре 290° 10 узлов встречная составляющая есть у направления 22, поэтому рабочая ВПП — 22. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
 <p>Подробнее о кодах METAR/TAF, опасных явлениях и метеообеспечении — в <a href="../../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Руководство по авиационной метеорологии (9-е изд., 2011, PDF)</a>, а также в <a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочнике по авиационным метеорологическим кодам (METAR, TAF, SIGMET, AIREP, AIRMET, PDF)</a>.</p>
 <h2 id="mat_ru-9">9. Фразеология, метки и листы</h2>
 <p>Радиообмен ведётся на русском и английском языках, диспетчер отвечает на языке пилота. В примерах SID, набор и РД условные; действующие значения даны в <a class="xref" href="#local" data-x="loc">местных процедурах</a> и AIP.</p>
@@ -1507,7 +1507,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Повторение верное</td>
-<td>KZR123, правильно, работайте с Астана-Руление 121,7</td>
+<td>KZR123, правильно, работайте с Астана-Руление 119,6</td>
 <td>KZR123, readback correct, contact Astana Ground 119.6</td>
 </tr>
 <tr>
@@ -1527,8 +1527,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Передача на вышку</td>
-<td>KZR123, работайте с Астана-Тауэр 120,4</td>
-<td>KZR123, contact Astana Tower 120.4</td>
+<td>KZR123, работайте с Астана-Вышка 135,5</td>
+<td>KZR123, contact Astana Tower 135.5</td>
 </tr>
 <tr>
 <td>Руление на стоянку</td>
@@ -1582,7 +1582,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>намеренные помехи другим участникам: самолёт стоит на ВПП и не отвечает, кто-то занимает частоту посторонними разговорами;</li>
 <li>оскорбления и неадекватное поведение в эфире или в чате.</li>
 </ul>
-<p><strong>Как вызвать.</strong> В EuroScope наберите команду <code>.wallop</code> и короткое сообщение на английском: позывной нарушителя, где он находится и что происходит. Пример: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 120.4 or text</code>. Супервайзер свяжется с вами в личном чате: отвечайте кратко и по фактам.</p>
+<p><strong>Как вызвать.</strong> В EuroScope наберите команду <code>.wallop</code> и короткое сообщение на английском: позывной нарушителя, где он находится и что происходит. Пример: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 135.5 or text</code>. Супервайзер свяжется с вами в личном чате: отвечайте кратко и по фактам.</p>
 <p><strong>Когда не нужно.</strong> Супервайзера не вызывают по техническим проблемам своего клиента, вопросам обучения и расписания.</p>
 <h2 id="mat_ru-11">Источники</h2>
 <ul>
@@ -1746,9 +1746,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul>
 <p>Study their current editions, in the parts that concern an ATS controller. The airspace of Kazakhstan has its own air code and rules; for work at UACC the AIP of Kazakhstan and the national documents apply directly:</p>
 <ul>
-<li>AP RUz «Air traffic services» AR-ANS-001 (revision 03/02, from 26.11.2026) — types of ATS, airspace classes, ATS units (the counterpart of ICAO Annex 11);</li>
-<li>Air Traffic Management Manual eAIP РК (edition 02/01, from 25.11.2025) — ATS procedures, separation and phraseology in Russian and English (the counterpart of ICAO Doc 4444, with the same paragraph numbers);</li>
-<li>AP RUz «Radiotelephony communications in civil aviation» AR-ANS-016 — the phraseology the course is built on;</li>
+<li>Aviation Rules of RK «Air traffic services» AR-ANS-001 (revision 03/02, from 26.11.2026) — types of ATS, airspace classes, ATS units (the counterpart of ICAO Annex 11);</li>
+<li>Air Traffic Management Manual eAIP RK (edition 02/01, from 25.11.2025) — ATS procedures, separation and phraseology in Russian and English (the counterpart of ICAO Doc 4444, with the same paragraph numbers);</li>
+<li>Aviation Rules of RK «Radiotelephony communications in civil aviation» AR-ANS-016 — the phraseology the course is built on;</li>
 <li>the eAIP Republic of Kazakhstan (ans.kz) and the Astana aerodrome flight operations instruction (ИПП) — separation, transponder codes, hand-off points and local rules.</li>
 </ul>
 <h2 id="mat_en-3">3. Controller positions and areas of responsibility</h2>
@@ -1833,7 +1833,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>pushback, start-up, taxi on apron and taxiways</td>
 <td>TWR</td>
 <td>at the runway-holding line</td>
-<td>120.4</td>
+<td>135.5</td>
 </tr>
 <tr>
 <td>TWR</td>
@@ -1870,7 +1870,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr>
 <td>Instruction</td>
 <td>a requirement to do something</td>
-<td>"hold short of runway 22", "contact Astana Tower 120.4"</td>
+<td>"hold short of runway 22", "contact Astana Tower 135.5"</td>
 </tr>
 <tr>
 <td>Advisory</td>
@@ -2198,7 +2198,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>thunderstorms (TS, CB) may lead to requests for a different departure route.</li>
 </ul>
 <p><strong>How the runway in use is chosen.</strong> Aircraft take off and land into the wind. The direction with a headwind component is chosen; in light wind a preferred runway set by local rules may stay in use. ILS availability, runway condition and NOTAMs also count. The runway in use is set by the tower (together with approach), or, if they are offline, by the senior position online. DEL and GND working alone choose it themselves.</p>
-<p><strong>Example.</strong> Astana has runways 08/26 (magnetic headings 076° and 256°). With wind 290° at 10 knots, direction 26 has the headwind component, so the runways in use are 22 and 22. Remember: the METAR wind is true, runway headings are magnetic.</p>
+<p><strong>Example.</strong> Astana has a single runway 04/22 (magnetic headings 039° and 219°). With wind 290° at 10 knots, direction 22 has the headwind component, so the runway in use is 22. Remember: the METAR wind is true, runway headings are magnetic.</p>
 <p>For full details on METAR/TAF coding, hazardous weather and meteorological service, see <a href="../../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Manual of Aeronautical Meteorological Practice (9th ed., 2011, PDF, in Russian)</a>, and in the <a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Aviation Meteorological Codes Guide (METAR, TAF, SIGMET, AIREP, AIRMET, PDF, in Russian)</a>.</p>
 <h2 id="mat_en-9">9. Phraseology, tags and lists</h2>
 <p>Radiotelephony is in Russian and English; the controller answers in the pilot's language. In the examples the SID, climb and taxiways are illustrative; the current values are in the <a class="xref" href="#local" data-x="loc">local procedures</a> and the AIP.</p>
@@ -2218,7 +2218,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Correct readback</td>
-<td>KZR123, правильно, работайте с Астана-Руление 121,7</td>
+<td>KZR123, правильно, работайте с Астана-Руление 119,6</td>
 <td>KZR123, readback correct, contact Astana Ground 119.6</td>
 </tr>
 <tr>
@@ -2238,8 +2238,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Hand-off to the tower</td>
-<td>KZR123, работайте с Астана-Тауэр 120,4</td>
-<td>KZR123, contact Astana Tower 120.4</td>
+<td>KZR123, работайте с Астана-Вышка 135,5</td>
+<td>KZR123, contact Astana Tower 135.5</td>
 </tr>
 <tr>
 <td>Taxi to the stand</td>
@@ -2293,7 +2293,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>deliberate disruption of other members: an aircraft sitting on the runway and not answering, someone blocking the frequency with unrelated talk;</li>
 <li>insults and abusive behaviour on frequency or in chat.</li>
 </ul>
-<p><strong>How to call.</strong> In EuroScope type <code>.wallop</code> and a short message in English: the offender's callsign, where they are and what is happening. Example: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 120.4 or text</code>. The supervisor will contact you in a private chat: answer briefly and stick to the facts.</p>
+<p><strong>How to call.</strong> In EuroScope type <code>.wallop</code> and a short message in English: the offender's callsign, where they are and what is happening. Example: <code>.wallop KZR777 blocking runway 22 at UACC, not responding on 135.5 or text</code>. The supervisor will contact you in a private chat: answer briefly and stick to the facts.</p>
 <p><strong>When not to.</strong> Supervisors are not called for technical problems with your own client, or about training and scheduling.</p>
 <h2 id="mat_en-11">Sources</h2>
 <ul>
@@ -2345,7 +2345,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>Позиция:</strong> <code>UACC_DEL</code> (Астана-Деливери, <strong>129.800 МГц</strong>). Включается в работу за 5–25 мин до расчётного времени вылета (EOBT).</li>
 <li><strong>Состав разрешения:</strong> аэродром назначения, схема выхода (SID) по рабочей ВПП <strong>04 / 22</strong>, первоначальный набор (по SID / 6000 ft), код ответчика (<code>4601–4677</code> ППП / <code>4201–4277</code> ПВП), проверка ATIS.</li>
-<li><strong>Переходный слой:</strong> высота перехода <strong>10 000 ft</strong>, эшелон перехода <strong>FL120</strong> (eAIP РК AD 2.17).</li>
+<li><strong>Переходный слой:</strong> высота перехода <strong>10 000 ft</strong>, эшелон перехода <strong>FL120</strong> (eAIP RK AD 2.17).</li>
 <li><strong>Давление:</strong> в Казахстане применяется QNH (футы / гПа).</li>
 </ul>
 <h2 id="loc-gnd">4. Работа GND — местные процедуры (UACC)</h2>
@@ -2368,7 +2368,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>Позиция:</strong> <code>UACC_DEL</code> (Астана-Деливери, <strong>129.800 МГц</strong>). Включается в работу за 5–25 мин до расчётного времени вылета (EOBT).</li>
 <li><strong>Состав разрешения:</strong> аэродром назначения, схема выхода (SID) по рабочей ВПП <strong>04 / 22</strong>, первоначальный набор (по SID / 6000 ft), код ответчика (<code>4601–4677</code> ППП / <code>4201–4277</code> ПВП), проверка ATIS.</li>
-<li><strong>Переходный слой:</strong> высота перехода <strong>10 000 ft</strong>, эшелон перехода <strong>FL120</strong> (eAIP РК AD 2.17).</li>
+<li><strong>Переходный слой:</strong> высота перехода <strong>10 000 ft</strong>, эшелон перехода <strong>FL120</strong> (eAIP RK AD 2.17).</li>
 <li><strong>Давление:</strong> в Казахстане применяется QNH (футы / гПа).</li>
 </ul>
 <h2 id="loc-gnd">4. Работа GND — местные процедуры (UACC)</h2>
@@ -2419,7 +2419,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Нет повторения — диспетчер его требует (п. 76). Неверное повторение — слово «неверно» / «negative» и правильное содержание ещё раз (п. 77). Верное — «правильно» / «correct» (§5).</li>
 <li>Разрешение на полёт по маршруту не даёт права на взлёт, занятие или пересечение ВПП. Слово «взлёт» / «take off» — только в разрешении на взлёт и его отмене; в остальных случаях — «вылет» / «departure» (п. 71).</li>
 <li>На другую частоту борт переходит только по указанию диспетчера: «работайте с …» / «contact …» (п. 65).</li>
-<li>В примерах Правила полётов ГА РК частота пишется с запятой и в английском тексте: 121,7. Позывной борта в примерах — «Казах 411» / «Kazakh 411».</li>
+<li>В примерах Правила полётов ГА РК частота пишется с запятой и в английском тексте: 119,6. Позывной борта в примерах — «Казах 411» / «Kazakh 411».</li>
 </ul>
 <h2 id="phr_ru-2">Clearance delivery: Астана-Деливери</h2>
 <p>Разрешение на вылет даётся в двух вариантах. По Правила полётов ГА РК номер ВПП сообщает Руление; на VATSIM его обычно даёт сам DEL.</p>
@@ -2460,13 +2460,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 <tr>
 <td>Пилот</td>
-<td>Казах 411, с Астана-Руление 121,7</td>
-<td>Kazakh 411, contact Astana-Ground 121,7</td>
+<td>Казах 411, с Астана-Руление 119,6</td>
+<td>Kazakh 411, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -2497,8 +2497,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -2520,8 +2520,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Частота после взлёта (п. 122е)</td>
-<td>…код ответчика 2041, после взлёта работайте с «Подходом» 119,4</td>
-<td>…squawk 2041, after airborne contact Approach 119,4</td>
+<td>…код ответчика 2041, после взлёта работайте с «Подходом» 124,6</td>
+<td>…squawk 2041, after airborne contact Approach 124,6</td>
 </tr>
 <tr>
 <td>Нет RNAV 1 или отказ GNSS: серия 2H</td>
@@ -2595,13 +2595,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>GND</td>
-<td>Казах 411, работайте с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, работайте с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 <tr>
 <td>Пилот</td>
-<td>Казах 411, с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 </tbody>
 </table></div>
@@ -2710,7 +2710,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Направление буксировки и установки на стоянке, РД 13 для пересечения и время запуска — учебные примеры.</p>
 <h2 id="phr_ru-4">Источники</h2>
 <ul>
-<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00, утв. директором Агентства «Узавиация», в силе с 20.04.2023: п. 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
+<li>Правила радиотелефонной связи в гражданской авиации РК (eAIP RK): п. 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
 <li><a class="xref" href="#local" data-x="loc">Местные процедуры UACC</a> (DEL и GND): частоты, SID, коды ответчика, маршруты EAST 01 и A04</li>
 </ul>
 <p>Фразы пилота построены по образцам Правила полётов ГА РК; борта, стоянки и коды — учебные примеры.</p></article></section>
@@ -2725,7 +2725,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Нет повторения — диспетчер его требует (п. 76). Неверное повторение — слово «неверно» / «negative» и правильное содержание ещё раз (п. 77). Верное — «правильно» / «correct» (§5).</li>
 <li>Разрешение на полёт по маршруту не даёт права на взлёт, занятие или пересечение ВПП. Слово «взлёт» / «take off» — только в разрешении на взлёт и его отмене; в остальных случаях — «вылет» / «departure» (п. 71).</li>
 <li>На другую частоту борт переходит только по указанию диспетчера: «работайте с …» / «contact …» (п. 65).</li>
-<li>В примерах Правила полётов ГА РК частота пишется с запятой и в английском тексте: 121,7. Позывной борта в примерах — «Казах 411» / «Kazakh 411».</li>
+<li>В примерах Правила полётов ГА РК частота пишется с запятой и в английском тексте: 119,6. Позывной борта в примерах — «Казах 411» / «Kazakh 411».</li>
 </ul>
 <h2 id="phr_ru-2">Clearance delivery: Астана-Деливери</h2>
 <p>Разрешение на вылет даётся в двух вариантах. По Правила полётов ГА РК номер ВПП сообщает Руление; на VATSIM его обычно даёт сам DEL.</p>
@@ -2766,13 +2766,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 <tr>
 <td>Пилот</td>
-<td>Казах 411, с Астана-Руление 121,7</td>
-<td>Kazakh 411, contact Astana-Ground 121,7</td>
+<td>Казах 411, с Астана-Руление 119,6</td>
+<td>Kazakh 411, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -2803,8 +2803,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -2826,8 +2826,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Частота после взлёта (п. 122е)</td>
-<td>…код ответчика 2041, после взлёта работайте с «Подходом» 119,4</td>
-<td>…squawk 2041, after airborne contact Approach 119,4</td>
+<td>…код ответчика 2041, после взлёта работайте с «Подходом» 124,6</td>
+<td>…squawk 2041, after airborne contact Approach 124,6</td>
 </tr>
 <tr>
 <td>Нет RNAV 1 или отказ GNSS: серия 2H</td>
@@ -2901,13 +2901,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>GND</td>
-<td>Казах 411, работайте с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, работайте с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 <tr>
 <td>Пилот</td>
-<td>Казах 411, с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 </tbody>
 </table></div>
@@ -3016,7 +3016,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Направление буксировки и установки на стоянке, РД 13 для пересечения и время запуска — учебные примеры.</p>
 <h2 id="phr_ru-4">Источники</h2>
 <ul>
-<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00, утв. директором Агентства «Узавиация», в силе с 20.04.2023: п. 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
+<li>Правила радиотелефонной связи в гражданской авиации РК (eAIP RK): п. 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
 <li><a class="xref" href="#local" data-x="loc">Местные процедуры UACC</a> (DEL и GND): частоты, SID, коды ответчика, маршруты EAST 01 и A04</li>
 </ul>
 <p>Фразы пилота построены по образцам Правила полётов ГА РК; борта, стоянки и коды — учебные примеры.</p></article></section>
@@ -3031,11 +3031,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>No readback: the controller asks for it (item 76). Wrong readback: «неверно» / «negative» followed by the correct content again (item 77). Correct readback: «правильно» / «correct» (§5).</li>
 <li>An en-route clearance is not a clearance to take off, enter or cross a runway. The word «взлёт» / «take off» is used only in a take-off clearance and its cancellation; otherwise «вылет» / «departure» (item 71).</li>
 <li>An aircraft changes frequency only when the controller says so: «работайте с …» / «contact …» (item 65).</li>
-<li>In the AP RUz examples the frequency is written with a comma in English too: 121,7. The aircraft callsign in the examples is «Казах 411» / «Kazakh 411».</li>
+<li>In the Aviation Rules of RK examples the frequency is written with a comma in English too: 119,6. The aircraft callsign in the examples is «Казах 411» / «Kazakh 411».</li>
 </ul>
 <h2 id="phr_en-2">Clearance delivery: Astana-Delivery</h2>
-<p>The departure clearance comes in two variants. Under AP RUz the runway is given by Ground; on VATSIM it is usually given by DEL itself.</p>
-<p><strong>AP RUz variant.</strong> The en-route clearance (item 122) contains these elements in this order:</p>
+<p>The departure clearance comes in two variants. Under Aviation Rules of RK the runway is given by Ground; on VATSIM it is usually given by DEL itself.</p>
+<p><strong>Aviation Rules of RK variant.</strong> The en-route clearance (item 122) contains these elements in this order:</p>
 <ol>
 <li>Aircraft callsign.</li>
 <li>Destination aerodrome.</li>
@@ -3072,13 +3072,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 <tr>
 <td>Pilot</td>
-<td>Казах 411, с Астана-Руление 121,7</td>
-<td>Kazakh 411, contact Astana-Ground 121,7</td>
+<td>Казах 411, с Астана-Руление 119,6</td>
+<td>Kazakh 411, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -3109,8 +3109,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>DEL</td>
-<td>Казах 411, правильно, работайте с Астана-Руление 121,7</td>
-<td>Kazakh 411, correct, contact Astana-Ground 121,7</td>
+<td>Казах 411, правильно, работайте с Астана-Руление 119,6</td>
+<td>Kazakh 411, correct, contact Astana-Ground 119,6</td>
 </tr>
 </tbody>
 </table></div>
@@ -3132,8 +3132,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>Frequency after take-off (item 122e)</td>
-<td>…код ответчика 2041, после взлёта работайте с «Подходом» 119,4</td>
-<td>…squawk 2041, after airborne contact Approach 119,4</td>
+<td>…код ответчика 2041, после взлёта работайте с «Подходом» 124,6</td>
+<td>…squawk 2041, after airborne contact Approach 124,6</td>
 </tr>
 <tr>
 <td>No RNAV 1 or GNSS failure: series 2H</td>
@@ -3207,17 +3207,17 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 <tr>
 <td>GND</td>
-<td>Казах 411, работайте с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, работайте с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 <tr>
 <td>Pilot</td>
-<td>Казах 411, с Астана-Тауэр 120,4</td>
-<td>Kazakh 411, contact Astana-Tower 120,4</td>
+<td>Казах 411, с Астана-Вышка 135,5</td>
+<td>Kazakh 411, contact Astana-Tower 135,5</td>
 </tr>
 </tbody>
 </table></div>
-<p>In the AP RUz variant Ground gives the runway with the start-up approval (item 125), as in the table. In the VATSIM variant the runway was already given in the DEL clearance, so it need not be repeated at start-up: «Казах 411, буксировку назад разрешаю на РД H, запуск по готовности» / «Kazakh 411, cleared push-back to taxiway H, start-up when ready». The taxi instruction contains the runway in both variants (item 132).</p>
+<p>In the Aviation Rules of RK variant Ground gives the runway with the start-up approval (item 125), as in the table. In the VATSIM variant the runway was already given in the DEL clearance, so it need not be repeated at start-up: «Казах 411, буксировку назад разрешаю на РД H, запуск по готовности» / «Kazakh 411, cleared push-back to taxiway H, start-up when ready». The taxi instruction contains the runway in both variants (item 132).</p>
 <p>If no stop at the holding point is needed (good visibility, no obstacles or conflicts), Ground may hand the aircraft over before its report, after coordinating with Tower (item 1341).</p>
 <p><strong>Arrival</strong> (items 135–136). The instruction is given after the crew reports its position: route, conditions, stand and how to park. Example: Kazakh 321 vacated runway 22 via taxiway 5, stand C25, route A04.</p>
 <div class="tw"><table>
@@ -3322,10 +3322,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>The push-back and parking directions, taxiway 13 for the crossing and the start-up time are training examples.</p>
 <h2 id="phr_en-4">Sources</h2>
 <ul>
-<li>AP RUz «Radiotelephony communication in civil aviation», AR-ANS-016, ed. 01/00, approved by the Director of the Uzaviatsiya Agency, in force since 20.04.2023: items 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
+<li>Aviation Rules of RK «Radiotelephony communication in civil aviation», AR-ANS-016, ed. 01/00, approved by the Director of the Uzaviatsiya Agency, in force since 20.04.2023: items 41–43, 65, 71, 74–78, 120–136, 142, 151, §5, §20</li>
 <li><a class="xref" href="#local" data-x="loc">UACC local procedures</a> (DEL and GND): frequencies, SIDs, squawk codes, routes EAST 01 and A04</li>
 </ul>
-<p>Pilot phrases follow the AP RUz examples; aircraft, stands and codes are training examples.</p></article></section>
+<p>Pilot phrases follow the Aviation Rules of RK examples; aircraft, stands and codes are training examples.</p></article></section>
 <section class="pane" data-doc="exam" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#exam_ru-1">1. Правила подключения к сети VATSIM</a></li><li><a href="#exam_ru-2">2. Назначение диспетчерского пункта</a></li><li><a href="#exam_ru-3">3. Обслуживание воздушного движения по технологии работы</a></li><li><a href="#exam_ru-4">4. Правила и фразеология радиообмена на русском языке</a></li><li><a href="#exam_ru-5">5. Правила и фразеология радиообмена на английском языке</a></li><li><a href="#exam_ru-6">6. Правила чтения карт AIP</a></li><li><a href="#exam_ru-7">7. Особенности ОВД в аэропорту Астана</a></li><li><a href="#exam_ru-8">8. Авиационное законодательство и документы VATSIM и ВАТРУС</a></li><li><a href="#exam_ru-9">9. Подготовка к дежурству, приём и сдача дежурства</a></li><li><a href="#exam_ru-10">10. Указание, рекомендация, информация и разрешение</a></li><li><a href="#exam_ru-11">11. Правила полётов ППП и ПВП</a></li><li><a href="#exam_ru-12">12. Эшелоны и правило направления полёта</a></li><li><a href="#exam_ru-13">13. Диспетчерское разрешение на вылет</a></li><li><a href="#exam_ru-14">14. Расшифровка METAR</a></li><li><a href="#exam_ru-15">15. Разрешение конфликтных ситуаций</a></li></ol></nav>
 <article class="prose"><p>Пятнадцать тем для самопроверки перед вводным тренажёром и то, к чему нужно быть готовым по каждой из них на позициях UACC_DEL и UACC_GND. Это не экзамен: S1 присваивается после входного теста и вводного тренажёра. Отмечайте пункты, которые уже можете объяснить своими словами и показать на примере. В конце каждого вопроса указано, где читать.</p>
@@ -3348,7 +3348,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_ru-3">3. Обслуживание воздушного движения по технологии работы</h2>
 <ul>
 <li>☐  Описать зону ответственности: DEL — до выдачи разрешения; GND — перрон и РД, за исключением ВПП.</li>
-<li>☐  Назвать рубежи передачи: DEL → GND после верного повторения разрешения (121,7); GND → TWR у линии предварительного старта (120,4); TWR → GND после освобождения ВПП.</li>
+<li>☐  Назвать рубежи передачи: DEL → GND после верного повторения разрешения (119,6); GND → TWR у линии предварительного старта (135,5); TWR → GND после освобождения ВПП.</li>
 <li>☐  Объяснить, что согласуется с вышкой (пересечение ВПП, вылет не от торца) и что — с подходом или районом (маршрут без SID, иной начальный набор, вылет по ПВП).</li>
 <li>☐  Пройти по шагам технологию работы DEL (5 шагов) и GND (стоянки, буксировка, стандартные маршруты руления).</li>
 </ul>
@@ -3381,7 +3381,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_ru-7">7. Особенности ОВД в аэропорту Астана</h2>
 <ul>
 <li>☐  ВПП 04 / 22 (основная) и 04 / 22, приоритет при слабом ветре — 04 или 04; ILS: 04 — CAT II, 04 и 22 — CAT I, на 22 ILS нет.</li>
-<li>☐  Частоты: DEL 129,4; GND 121,7; TWR 120,4; APP 119,4 (запасная 122,9); ATIS 126,8 — только на английском.</li>
+<li>☐  Частоты: DEL 129,8; GND 119,6; TWR 135,5; R_APP 120,7; APP 124,6; ATIS 129,5 / 128,3 — только на английском.</li>
 <li>☐  Высота перехода 10 000 футов, эшелон перехода FL120.</li>
 <li>☐  Коды ответчика Астаны 4601–4677 (ППП) / 4201–4277 (ПВП) </li>
 <li>☐  SID: серии 2A и 2C (RNAV), 2E и 2F (TISIB), 2H (DVOR/DME); начальный набор 8000 футов, для TISIB 2E и 2F — FL120.</li>
@@ -3471,7 +3471,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_ru-3">3. Обслуживание воздушного движения по технологии работы</h2>
 <ul>
 <li>☐  Описать зону ответственности: DEL — до выдачи разрешения; GND — перрон и РД, за исключением ВПП.</li>
-<li>☐  Назвать рубежи передачи: DEL → GND после верного повторения разрешения (121,7); GND → TWR у линии предварительного старта (120,4); TWR → GND после освобождения ВПП.</li>
+<li>☐  Назвать рубежи передачи: DEL → GND после верного повторения разрешения (119,6); GND → TWR у линии предварительного старта (135,5); TWR → GND после освобождения ВПП.</li>
 <li>☐  Объяснить, что согласуется с вышкой (пересечение ВПП, вылет не от торца) и что — с подходом или районом (маршрут без SID, иной начальный набор, вылет по ПВП).</li>
 <li>☐  Пройти по шагам технологию работы DEL (5 шагов) и GND (стоянки, буксировка, стандартные маршруты руления).</li>
 </ul>
@@ -3504,7 +3504,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_ru-7">7. Особенности ОВД в аэропорту Астана</h2>
 <ul>
 <li>☐  ВПП 04 / 22 (основная) и 04 / 22, приоритет при слабом ветре — 04 или 04; ILS: 04 — CAT II, 04 и 22 — CAT I, на 22 ILS нет.</li>
-<li>☐  Частоты: DEL 129,4; GND 121,7; TWR 120,4; APP 119,4 (запасная 122,9); ATIS 126,8 — только на английском.</li>
+<li>☐  Частоты: DEL 129,8; GND 119,6; TWR 135,5; R_APP 120,7; APP 124,6; ATIS 129,5 / 128,3 — только на английском.</li>
 <li>☐  Высота перехода 10 000 футов, эшелон перехода FL120.</li>
 <li>☐  Коды ответчика Астаны 4601–4677 (ППП) / 4201–4277 (ПВП) </li>
 <li>☐  SID: серии 2A и 2C (RNAV), 2E и 2F (TISIB), 2H (DVOR/DME); начальный набор 8000 футов, для TISIB 2E и 2F — FL120.</li>
@@ -3594,7 +3594,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_en-3">3. Providing air traffic services according to the operating procedure</h2>
 <ul>
 <li>☐  Describe the area of responsibility: DEL — until the clearance is issued; GND — apron and taxiways, excluding the runway.</li>
-<li>☐  Name the hand-off points: DEL → GND after a correct readback of the clearance (119.6); GND → TWR at the runway-holding line (120.4); TWR → GND after vacating the runway.</li>
+<li>☐  Name the hand-off points: DEL → GND after a correct readback of the clearance (119.6); GND → TWR at the runway-holding line (135.5); TWR → GND after vacating the runway.</li>
 <li>☐  Explain what is coordinated with the tower (runway crossing, intersection departure) and what with approach or area control (route without a SID, a different initial climb, a VFR departure).</li>
 <li>☐  Walk through the DEL operating procedure step by step (5 steps) and the GND one (stands, pushback, standard taxi routes).</li>
 </ul>
@@ -3627,7 +3627,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_en-7">7. ATS specifics at Astana airport</h2>
 <ul>
 <li>☐  Runways 04 / 22 (main) and 04 / 22; in light wind, 04 or 04 is preferred; ILS: 04 — CAT II, 04 and 22 — CAT I, no ILS on 22.</li>
-<li>☐  Frequencies: DEL 129.4; GND 119.6; TWR 120.4; APP 119.4 (standby 122.9); ATIS 126.8 — English only.</li>
+<li>☐  Frequencies: DEL 129.8; GND 119.6; TWR 135.5; R_APP 120.7; APP 124.6; ATIS 129.5 / 128.3 — English only.</li>
 <li>☐  Transition altitude 13,000 feet, transition level FL120.</li>
 <li>☐  Astana transponder codes 4601–4677 (ППП) / 4201–4277 (ПВП) </li>
 <li>☐  SID: series 2A and 2C (RNAV), 2E and 2F (TISIB), 2H (DVOR/DME); initial climb 8000 feet, FL120 for TISIB 2E and 2F.</li>
@@ -4335,7 +4335,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td class="n">1.1</td><td class="q">Покажите окно подключения и назовите, что в каждом поле для UACC_GND.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной UACC_GND; имя — полное или имя и первая буква фамилии; Facility — Ground; Rating — свой; Range — не более 20 NM; для тренажёра — сервер Sweatbox.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.2</td><td class="q">Зачем нужен радиус видимости и что будет, если поставить 300 NM на GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Радиус определяет, какие борта клиент получает и кто видит диспетчера. Лишний радиус нагружает сеть и нарушает правила: для DEL и GND — не более 20 NM.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.3</td><td class="q">Покажите, где заданы центр видимости, рабочий аэродром и ВПП (окно Runway / Active Airport).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Центр на UACC; в Active Airport/Runway отмечены UACC и рабочая ВПП для вылета и посадки. Без этого не подставляются SID.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">1.4</td><td class="q">Настройте голосовой канал и покажите, что частота активна.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В EuroScope у частоты 121,700 стоит Prim; в AFV или TrackAudio нажат Connect, станция в режиме передачи и приёма. Сначала подключают EuroScope, потом голосовой клиент.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Настройте голосовой канал и покажите, что частота активна.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В EuroScope у частоты 119,600 стоит Prim; в AFV или TrackAudio нажат Connect, станция в режиме передачи и приёма. Сначала подключают EuroScope, потом голосовой клиент.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.5</td><td class="q">Как получить METAR в клиенте?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В окне Metars добавить UACC (в профиле пакета оно уже есть) и проверить, что METAR обновляется.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.6</td><td class="q">Что пишут в информации позиции (ATIS / Controller Info)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной в эфире, частоту, предположительное время работы, ссылку на карты или местные процедуры. Строки проверяют до подключения.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4356,7 +4356,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tbody>
 <tr><td class="n">3.1</td><td class="q">За что отвечает DEL и за что — GND? Где граница между GND и TWR?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — проверка плана, разрешение на вылет, код. GND — буксировка, запуск, руление по перрону и РД до места ожидания. ВПП и её пересечение — зона TWR.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">3.2</td><td class="q">В сети только вы на GND. Кто выдаёт разрешение на вылет?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Вы, по принципу top-down: DEL → GND → TWR → APP → UACN_CTR → RU-CEN_FSS.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">3.3</td><td class="q">Какие позиции и частоты есть в Астане?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,400; GND 121,700; TWR 120,400; APP 119,400; UACN_CTR 134,600; ATIS 126,800.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">Какие позиции и частоты есть в Астане?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,800; GND 119,600; TWR 135,500; R_APP 120,700; APP 124,600; ATIS 129,500 / 128,300.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">3.4</td><td class="q">Может ли GND сам изменить начальный набор или дать вылет без SID?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: отклонения от стандарта согласуют с подходом или районом до выдачи разрешения; если выше никого нет — по стандарту или по указанию инструктора.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
 </table></div>
@@ -4373,7 +4373,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="tw"><table>
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
-<tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UACC_TWR одновременно с указанием «работайте с Астана-Тауэр 120,4».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UACC_TWR одновременно с указанием «работайте с Астана-Вышка 135,5».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Астаны 4601–4677 (ППП) / 4201–4277 (ПВП), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Покажите, как в метке задать начальный набор (временный эшелон) и чем он отличается от эшелона в плане.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Временная высота (CFL) — 8000 футов или FL120 для TISIB 2E/2F; подписанный эшелон (RFL) — крейсерский из плана. Скорость и курс на S1 обычно не назначаются, но студент знает, где эти поля.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">Как отметить в метке, что разрешение выдано, и сменить статус борта (буксировка, руление)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отметка Clearance received после верного повторения; статусы в списке вылета (PUSH, TAXI) меняют по ходу работы, чтобы следующая позиция видела состояние.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
@@ -4393,7 +4393,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">7.1</td><td class="q">Выдайте разрешение Казах 411 на Шереметьево, ВПП 22, есть RNAV 1.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, Астана-Деливери, разрешено на Шереметьево, выход BAMUT 2C, ВПП 26 правая, набор 8000 футов, код ответчика 2041».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">7.2</td><td class="q">Пилот повторил код неверно. Что вы скажете? А если верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, неверно, код ответчика 2041» (п. 77). Верно — «правильно» и передача на Астана-Руление 121,7.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">7.2</td><td class="q">Пилот повторил код неверно. Что вы скажете? А если верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, неверно, код ответчика 2041» (п. 77). Верно — «правильно» и передача на Астана-Руление 119,6.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">7.3</td><td class="q">Что экипаж обязан повторить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Маршрут руления, разрешение или запрет на занятие и пересечение ВПП, номер ВПП, давление, частоту, код; разрешение на полёт — дословно (п. 74).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">7.4</td><td class="q">Почему DEL и GND не произносят слово «взлёт»?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Взлёт» — только в разрешении на взлёт и его отмене; в остальных случаях — «вылет» (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4504,7 +4504,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">19.1</td><td class="q">Назовите элементы разрешения по Правила полётов ГА РК и в варианте VATSIM.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Правила полётов ГА РК (п. 122): позывной, аэродром назначения, SID, эшелон (если отличается от SID), код. VATSIM: плюс ВПП и начальный набор.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">19.2</td><td class="q">Вариант: ВПП 04, выход через TISIB, есть RNAV 1. Выдайте разрешение.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Схема TISIB 2E или 2F, набор FL120, код Астаны (2040–2063), ВПП 08 левая.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Вариант: ВПП 04, выход через TISIB, есть RNAV 1. Выдайте разрешение.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Схема TISIB 2E или 2F, набор FL120, код Астаны (2040–2063), ВПП 22.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">19.3</td><td class="q">Пилот просит разрешение за 40 минут до вылета. Что ответить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Запрашивают не раньше чем за 15 минут до запуска; на VATSIM можно выдать сразу, если частота свободна. Главное — студент знает правило.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">19.4</td><td class="q">Даёт ли разрешение на вылет право занять ВПП?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: оно не даёт права на взлёт, занятие или пересечение ВПП (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4563,7 +4563,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td class="n">1.1</td><td class="q">Покажите окно подключения и назовите, что в каждом поле для UACC_GND.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной UACC_GND; имя — полное или имя и первая буква фамилии; Facility — Ground; Rating — свой; Range — не более 20 NM; для тренажёра — сервер Sweatbox.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.2</td><td class="q">Зачем нужен радиус видимости и что будет, если поставить 300 NM на GND?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Радиус определяет, какие борта клиент получает и кто видит диспетчера. Лишний радиус нагружает сеть и нарушает правила: для DEL и GND — не более 20 NM.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.3</td><td class="q">Покажите, где заданы центр видимости, рабочий аэродром и ВПП (окно Runway / Active Airport).</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Центр на UACC; в Active Airport/Runway отмечены UACC и рабочая ВПП для вылета и посадки. Без этого не подставляются SID.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">1.4</td><td class="q">Настройте голосовой канал и покажите, что частота активна.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В EuroScope у частоты 121,700 стоит Prim; в AFV или TrackAudio нажат Connect, станция в режиме передачи и приёма. Сначала подключают EuroScope, потом голосовой клиент.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">1.4</td><td class="q">Настройте голосовой канал и покажите, что частота активна.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В EuroScope у частоты 119,600 стоит Prim; в AFV или TrackAudio нажат Connect, станция в режиме передачи и приёма. Сначала подключают EuroScope, потом голосовой клиент.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.5</td><td class="q">Как получить METAR в клиенте?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">В окне Metars добавить UACC (в профиле пакета оно уже есть) и проверить, что METAR обновляется.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">1.6</td><td class="q">Что пишут в информации позиции (ATIS / Controller Info)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Позывной в эфире, частоту, предположительное время работы, ссылку на карты или местные процедуры. Строки проверяют до подключения.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4584,7 +4584,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tbody>
 <tr><td class="n">3.1</td><td class="q">За что отвечает DEL и за что — GND? Где граница между GND и TWR?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — проверка плана, разрешение на вылет, код. GND — буксировка, запуск, руление по перрону и РД до места ожидания. ВПП и её пересечение — зона TWR.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">3.2</td><td class="q">В сети только вы на GND. Кто выдаёт разрешение на вылет?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Вы, по принципу top-down: DEL → GND → TWR → APP → UACN_CTR → RU-CEN_FSS.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">3.3</td><td class="q">Какие позиции и частоты есть в Астане?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,400; GND 121,700; TWR 120,400; APP 119,400; UACN_CTR 134,600; ATIS 126,800.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">Какие позиции и частоты есть в Астане?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129,800; GND 119,600; TWR 135,500; R_APP 120,700; APP 124,600; ATIS 129,500 / 128,300.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">3.4</td><td class="q">Может ли GND сам изменить начальный набор или дать вылет без SID?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: отклонения от стандарта согласуют с подходом или районом до выдачи разрешения; если выше никого нет — по стандарту или по указанию инструктора.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
 </table></div>
@@ -4601,7 +4601,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="tw"><table>
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
-<tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UACC_TWR одновременно с указанием «работайте с Астана-Тауэр 120,4».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">5.1</td><td class="q">Покажите, как взять метку под своё управление и передать её TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Взять через меню позывного (Assume) или горячей клавишей; передать — Transfer на UACC_TWR одновременно с указанием «работайте с Астана-Вышка 135,5».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.2</td><td class="q">Назначьте код ответчика. Из какого диапазона и какой идёт после 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Коды Астаны 4601–4677 (ППП) / 4201–4277 (ПВП), по порядку и без повторов; цифр 8 и 9 нет, поэтому после 2047 — 2050. В метке код назначают через поле ASSR или автоматически.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Покажите, как в метке задать начальный набор (временный эшелон) и чем он отличается от эшелона в плане.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Временная высота (CFL) — 8000 футов или FL120 для TISIB 2E/2F; подписанный эшелон (RFL) — крейсерский из плана. Скорость и курс на S1 обычно не назначаются, но студент знает, где эти поля.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">Как отметить в метке, что разрешение выдано, и сменить статус борта (буксировка, руление)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Отметка Clearance received после верного повторения; статусы в списке вылета (PUSH, TAXI) меняют по ходу работы, чтобы следующая позиция видела состояние.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
@@ -4621,7 +4621,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">7.1</td><td class="q">Выдайте разрешение Казах 411 на Шереметьево, ВПП 22, есть RNAV 1.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, Астана-Деливери, разрешено на Шереметьево, выход BAMUT 2C, ВПП 26 правая, набор 8000 футов, код ответчика 2041».</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">7.2</td><td class="q">Пилот повторил код неверно. Что вы скажете? А если верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, неверно, код ответчика 2041» (п. 77). Верно — «правильно» и передача на Астана-Руление 121,7.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">7.2</td><td class="q">Пилот повторил код неверно. Что вы скажете? А если верно?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Казах 411, неверно, код ответчика 2041» (п. 77). Верно — «правильно» и передача на Астана-Руление 119,6.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">7.3</td><td class="q">Что экипаж обязан повторить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Маршрут руления, разрешение или запрет на занятие и пересечение ВПП, номер ВПП, давление, частоту, код; разрешение на полёт — дословно (п. 74).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">7.4</td><td class="q">Почему DEL и GND не произносят слово «взлёт»?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">«Взлёт» — только в разрешении на взлёт и его отмене; в остальных случаях — «вылет» (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4732,7 +4732,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">19.1</td><td class="q">Назовите элементы разрешения по Правила полётов ГА РК и в варианте VATSIM.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Правила полётов ГА РК (п. 122): позывной, аэродром назначения, SID, эшелон (если отличается от SID), код. VATSIM: плюс ВПП и начальный набор.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">19.2</td><td class="q">Вариант: ВПП 04, выход через TISIB, есть RNAV 1. Выдайте разрешение.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Схема TISIB 2E или 2F, набор FL120, код Астаны (2040–2063), ВПП 08 левая.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Вариант: ВПП 04, выход через TISIB, есть RNAV 1. Выдайте разрешение.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Схема TISIB 2E или 2F, набор FL120, код Астаны (2040–2063), ВПП 22.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">19.3</td><td class="q">Пилот просит разрешение за 40 минут до вылета. Что ответить?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Запрашивают не раньше чем за 15 минут до запуска; на VATSIM можно выдать сразу, если частота свободна. Главное — студент знает правило.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">19.4</td><td class="q">Даёт ли разрешение на вылет право занять ВПП?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Нет: оно не даёт права на взлёт, занятие или пересечение ВПП (п. 71).</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -4812,7 +4812,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tbody>
 <tr><td class="n">3.1</td><td class="q">What is DEL responsible for, and what is GND responsible for? Where is the boundary between GND and TWR?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL — flight plan check, departure clearance, squawk. GND — pushback, start-up, taxi on the apron and taxiways up to the holding point. The runway and runway crossings are TWR's area.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">3.2</td><td class="q">You are the only controller online, on GND. Who issues the departure clearance?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">You, under top-down: DEL → GND → TWR → APP → UACN_CTR → RU-CEN_FSS.</span><span class="ans-hint">Show answer</span></button></td></tr>
-<tr><td class="n">3.3</td><td class="q">What positions and frequencies are there in Astana?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129.400; GND 119.600; TWR 120.400; APP 119.400; UACN_CTR 134.600; ATIS 126.800.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">3.3</td><td class="q">What positions and frequencies are there in Astana?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DEL 129.800; GND 119.600; TWR 135.500; R_APP 120.700; APP 124.600; ATIS 129.500 / 128.300.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">3.4</td><td class="q">May GND change the initial climb or clear a departure without a SID on its own?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No: deviations from the standard are coordinated with approach or area control before the clearance is issued; if nobody is online above — use the standard or follow the instructor.</span><span class="ans-hint">Show answer</span></button></td></tr>
 </tbody>
 </table></div>
@@ -4829,7 +4829,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="tw"><table>
 <thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
 <tbody>
-<tr><td class="n">5.1</td><td class="q">Show how to assume a tag and hand it over to TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Assume through the callsign menu or a hotkey; hand over — Transfer to UACC_TWR together with the instruction «работайте с Астана-Тауэр 120,4» / "contact Astana Tower 120.4".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">5.1</td><td class="q">Show how to assume a tag and hand it over to TWR.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Assume through the callsign menu or a hotkey; hand over — Transfer to UACC_TWR together with the instruction «работайте с Астана-Вышка 135,5» / "contact Astana Tower 135.5".</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">5.2</td><td class="q">Assign a squawk. From which range, and which code comes after 2047?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Astana codes 4601–4677 (IFR) / 4201–4277 (VFR), in order and without duplicates; there are no digits 8 and 9, so after 2047 comes 2050. The code is assigned in the tag through the ASSR field or automatically.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">5.3</td><td class="q">Show how to set the initial climb (temporary level) in the tag and how it differs from the level in the flight plan.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The temporary altitude (CFL) is 8000 ft, or FL120 for TISIB 2E/2F; the requested level (RFL) is the cruise level from the plan. Speed and heading are not usually assigned at S1, but the student knows where these fields are.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">5.4</td><td class="q">How do you mark in the tag that the clearance has been issued, and change the aircraft's status (pushback, taxi)?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Mark Clearance received after a correct readback; statuses in the departure list (PUSH, TAXI) are changed as work goes on, so the next position sees the state.</span><span class="ans-hint">Show answer</span></button></td></tr>
@@ -4959,8 +4959,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="tw"><table>
 <thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
 <tbody>
-<tr><td class="n">19.1</td><td class="q">Name the elements of the clearance under AP RUz and in the VATSIM version.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">AP RUz (para 122): callsign, destination, SID, level (if different from the SID), squawk. VATSIM: in addition, the runway and the initial climb.</span><span class="ans-hint">Show answer</span></button></td></tr>
-<tr><td class="n">19.2</td><td class="q">Case: runway 04, exit via TISIB, RNAV 1 approved. Issue the clearance.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">TISIB 2E or 2F, climb FL120, a Astana squawk (2040–2063), «ВПП 08 левая» / "runway 08 Left".</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">19.1</td><td class="q">Name the elements of the clearance under Aviation Rules of RK and in the VATSIM version.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Aviation Rules of RK (para 122): callsign, destination, SID, level (if different from the SID), squawk. VATSIM: in addition, the runway and the initial climb.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">19.2</td><td class="q">Case: runway 04, exit via TISIB, RNAV 1 approved. Issue the clearance.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">TISIB 2E or 2F, climb FL120, a Astana squawk (2040–2063), «ВПП 22» / "runway 22".</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">19.3</td><td class="q">A pilot asks for clearance 40 minutes before departure. What do you answer?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Clearance is requested no earlier than 15 minutes before start-up; on VATSIM it may be issued at once if the frequency is quiet. What matters is that the student knows the rule.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">19.4</td><td class="q">Does the departure clearance give the right to enter the runway?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">No: it gives no right to take off, enter or cross the runway (para 71).</span><span class="ans-hint">Show answer</span></button></td></tr>
 </tbody>
@@ -4989,7 +4989,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li>S1 practical exam form, criteria 1–21</li>
 <li>The <a class="xref" href="#materials" data-x="mat">training materials</a>, <a class="xref" href="#local" data-x="loc">local procedures</a>, <a class="xref" href="#phraseology" data-x="phr">phraseology</a> and <a class="xref" href="#setup" data-x="set">EuroScope setup</a> of this course</li>
-<li>AP RUz "Radiotelephony communications in civil aviation", AR-ANS-016: paras 40, 71, 74–77, 122, 125, 131, 132, 134¹, 142</li>
+<li>Aviation Rules of RK "Radiotelephony communications in civil aviation", AR-ANS-016: paras 40, 71, 74–77, 122, 125, 131, 132, 134¹, 142</li>
 <li>Jeppesen UACC charts, cycle 23-2026: 10-3A…10-3L, 10-9, 10-9A, 10-9B</li>
 <li>VATSIM Code of Conduct</li>
 </ul>
