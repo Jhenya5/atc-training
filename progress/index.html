@@ -267,7 +267,7 @@ var PD = {
   {id:'st1', t:{ru:'Этап 1 · до S1', uz:'1-bosqich · S1 gacha', en:'Stage 1 · to S1'}, ev:[
    ['apply', {ru:'Заявка в УТЦ ПД на сайте ВАТРУС', uz:'VATRUS saytidagi УТЦ ПД ga ariza', en:'Application to the training centre on the VATRUS site'}],
    ['test', {ru:'Входной тест — от 80 %', uz:'Kirish testi — 80 % dan', en:'Entrance test — 80 % or more'}],
-   ['aero', {ru:'Выбран Субдивизион и аэродром обучения (Ташкент)', uz:'Subdivizion va o‘quv aerodromi tanlangan (Toshkent)', en:'Subdivision and training aerodrome chosen (Tashkent)'}],
+   ['aero', {ru:'Выбран Субдивизион и аэродром обучения (Ташкент / Астана / Алматы)', uz:'Subdivizion va o‘quv aerodromi tanlangan (Toshkent / Ostona / Olmaota)', en:'Subdivision and training aerodrome chosen (Tashkent / Astana / Almaty)'}],
    ['sim1', {ru:'Вводный тренажёр', uz:'Kirish trenajyori', en:'Introductory simulator session'}],
    ['s1', {ru:'Зачисление и рейтинг S1', uz:'Qabul qilinish va S1 reytingi', en:'Enrolment and the S1 rating'}]]},
   {id:'st2', t:{ru:'Этап 2 · S1 → S2', uz:'2-bosqich · S1 → S2', en:'Stage 2 · S1 → S2'}, ev:[
@@ -366,6 +366,22 @@ var PL = {
 };
 
 function progEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var PD_ST3_KZ = {id:'st3', t:{ru:'Этап 3 · S2 → S3 (ДПК → ДПП)', uz:'3-bosqich · S2 → S3 (ДПК → ДПП)', en:'Stage 3 · S2 → S3 (Radar → Approach)'}, ev:[
+   ['rapp_th', {ru:'ДПК (Круг, R_APP): зачёт по теории', uz:'ДПК (R_APP): nazariya sinovi', en:'Radar (R_APP): theory credit'}],
+   ['rapp_chk', {ru:'ДПК (Круг, R_APP): зачёт по практике', uz:'ДПК (R_APP): amaliyot sinovi', en:'Radar (R_APP): practical credit'}],
+   ['rapp_sim', {ru:'ДПК (Круг, R_APP): тренажёр', uz:'ДПК (R_APP): trenajyor', en:'Radar (R_APP): simulator check'}],
+   ['app_th', {ru:'ДПП (Подход, APP): экзамен по теории', uz:'ДПП (APP): nazariy imtihon', en:'Approach (APP): theory exam'}],
+   ['app_sim', {ru:'ДПП (Подход, APP): тренажёр', uz:'ДПП (APP): trenajyor', en:'Approach (APP): simulator check'}],
+   ['app_sup', {ru:'Сессии под контролем на ДПП (от 4, от 4 ч)', uz:'ДПП da nazorat ostidagi sessiyalar (kamida 4, kamida 4 soat)', en:'Supervised Approach sessions (4 or more, 4 h or more)'}],
+   ['app_solo', {ru:'Соло-допуск на ДПП (APP)', uz:'ДПП (APP) da solo-ruxsat', en:'Approach (APP) solo endorsement'}],
+   ['app_chk', {ru:'ДПП (Подход, APP): зачёт по практике', uz:'ДПП (APP): amaliyot sinovi', en:'Approach (APP): practical credit'}],
+   ['s3', {ru:'Общий практический экзамен, рейтинг S3', uz:'Umumiy amaliy imtihon, S3 reytingi', en:'Combined practical exam, S3 rating'}],
+   ['cs3', {ru:'Консолидация S3 (25 ч)', uz:'S3 konsolidatsiyasi (25 soat)', en:'S3 consolidation (25 h)'}]]};
+function progStages(st){
+  var ap = (st && st.airport) || 'UZTT';
+  var isKz = ap === 'UACC' || ap === 'UAAA';
+  return PD.stages.map(function(s){ return (s.id === 'st3' && isKz) ? PD_ST3_KZ : s; });
+}
 function progBlank(){ return {v:1, name:'', ev:{}, base:{}, crit:{}, log:[], vx:{}}; }
 // VATSIM callsign -> course position (UZTT_TWR, UZTT_M_TWR, UZTR_E_CTR ...); null = not a training position
 function progPos(cs){ var f = String(cs || '').toUpperCase().split('_').pop();
@@ -386,6 +402,7 @@ function progExt(st, atc, vd){ var out = [];
 function progClean(s){
   var b = progBlank(); if(!s || typeof s !== 'object') return b;
   b.name = typeof s.name === 'string' ? s.name.slice(0, 80) : '';
+  b.airport = ['UZTT','UACC','UAAA'].indexOf(s.airport) >= 0 ? s.airport : 'UZTT';
   if(s.ev && typeof s.ev === 'object') Object.keys(s.ev).forEach(function(k){ var e = s.ev[k] || {}; b.ev[k] = {done: !!e.done, date: /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') ? e.date : ''}; });
   if(s.base && typeof s.base === 'object') Object.keys(s.base).forEach(function(k){ var n = parseFloat(s.base[k]); if(isFinite(n) && n >= 0) b.base[k] = Math.round(n * 10) / 10; });
   if(s.crit && typeof s.crit === 'object') Object.keys(s.crit).forEach(function(k){ if(s.crit[k]) b.crit[k] = true; });
@@ -419,7 +436,7 @@ function progSummary(st, ext){
     L[b.id] = {h: h, supN: supN, supH: supH, from: a};
   });
   var all = [], cur = null, next = null;
-  PD.stages.forEach(function(s){ s.ev.forEach(function(e){ all.push([s.id, e[0], e[1]]); }); });
+  progStages(st).forEach(function(s){ s.ev.forEach(function(e){ all.push([s.id, e[0], e[1]]); }); });
   for(var i = 0; i < all.length; i++){ if(!(st.ev[all[i][1]] || {}).done){ next = all[i]; cur = all[i][0]; break; } }
   var rating = ['c1','s3','s2','s1'].filter(function(k){ return (st.ev[k] || {}).done; })[0];
   var online = 0; log.forEach(function(r){ if(r.kind !== 'sim') online += r.h; });
@@ -457,7 +474,7 @@ function ProgressApp(o){
     var done = 0, totalEv = 0;
     // ---- route ----
     h += '<section class="pg-route" aria-label="' + T('route') + '"><div class="pg-track">';
-    PD.stages.forEach(function(s){
+    progStages(st).forEach(function(s){
       var n = s.ev.length, d = s.ev.filter(function(e){ return (st.ev[e[0]] || {}).done; }).length; done += d; totalEv += n;
       var cls = d === n ? 'is-done' : (S.cur === s.id ? 'is-cur' : '');
       h += '<a class="pg-stage ' + cls + '" href="#' + s.id + '"><span class="pg-st-t">' + progEsc(tx(s.t)) + '</span><span class="pg-bar"><i style="width:' + Math.round(d / n * 100) + '%"></i></span><span class="pg-st-n">' + d + ' / ' + n + '</span></a>';
@@ -488,8 +505,8 @@ function ProgressApp(o){
           vr.comments.slice(-20).reverse().forEach(function(c){ h += '<li><span class="pg-meta">' + fd(c.date) + (c.by ? ' · ' + progEsc(c.by) : '') + (c.alert ? ' · <b class="res-no">' + T('alert') + '</b>' : '') + '</span><br>' + progEsc(c.text) + '</li>'; }); h += '</ul></div>'; } }
       h += '</div></section>'; }
     // ---- stages ----
-    h += '<section class="pg-sec"><h2>' + T('stages') + '</h2><p class="pg-note">' + T(RO ? 'stagesNoteR' : 'stagesNote') + '</p><div class="pg-stages">';
-    PD.stages.forEach(function(s){
+    var apLbl = lang === 'en' ? 'Training aerodrome:' : (lang === 'uz' ? 'O‘quv aerodromi:' : 'Аэродром обучения:');var apSel = '<div style="margin:8px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px"><label style="font-weight:500">' + apLbl + ' ' +'<select data-ap="1"' + DIS + ' style="padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);color:var(--ink);font:14px var(--sans)">' +'<option value="UZTT"' + (st.airport==='UZTT'?' selected':'') + '>Ташкент (UZTT — ДПК+ДПП вместе)</option>' +'<option value="UACC"' + (st.airport==='UACC'?' selected':'') + '>Астана (UACC — ДПК → ДПП раздельно)</option>' +'<option value="UAAA"' + (st.airport==='UAAA'?' selected':'') + '>Алматы (UAAA — ДПК → ДПП раздельно)</option>' +'</select></label></div>';h += '<section class="pg-sec"><h2>' + T('stages') + '</h2><p class="pg-note">' + T(RO ? 'stagesNoteR' : 'stagesNote') + '</p>' + apSel + '<div class="pg-stages">';
+    progStages(st).forEach(function(s){
       h += '<div class="pg-card' + (S.cur === s.id ? ' is-cur' : '') + '" id="' + s.id + '"><h3>' + progEsc(tx(s.t)) + '</h3><ul class="pg-ev">';
       s.ev.forEach(function(e){ var v = st.ev[e[0]] || {};
         h += '<li><label><input type="checkbox" data-ev="' + e[0] + '"' + (v.done ? ' checked' : '') + DIS + '><span>' + progEsc(tx(e[1])) + '</span></label>' +
@@ -561,6 +578,7 @@ function ProgressApp(o){
       if(t.value) x[f] = f === 'note' ? t.value.slice(0, 500) : t.value; else delete x[f];
       if(Object.keys(x).length) st.vx[k] = x; else delete st.vx[k]; changed(); if(f !== 'note') render(); }
     else if((k = t.getAttribute('data-crit'))){ if(t.checked) st.crit[k] = true; else delete st.crit[k]; changed(); render(); }
+    else if(t.hasAttribute('data-ap')){ st.airport = ['UZTT','UACC','UAAA'].indexOf(t.value) >= 0 ? t.value : 'UZTT'; changed(); render(); }
   });
   o.root.addEventListener('submit', function(e){
     if(e.target.id !== 'pg-form') return; e.preventDefault();
