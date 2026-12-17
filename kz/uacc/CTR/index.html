@@ -182,30 +182,359 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
   <main>
 <section class="pane" data-doc="cmat" data-lang="ru">
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Подключение и взаимодействие РДЦ</a></li><li><a href="#cmat_ru-2">2. RVSM, карты ENR и расчёт пересечения эшелона</a></li></ol></nav>
-<article class="prose">
-<p>Учебные материалы этапа C1 (CTR / РДЦ — <code>UACC_CTR</code>, РПИ Астана (UACN)): структура РПИ, координация границ, RVSM, полукруговое правило, чтение карт ENR и расчёт интервала при пересечении встречного эшелона.</p>
-<h2 id="cmat_ru-1">1. Подключение и взаимодействие РДЦ</h2>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Подключение к сети</a></li><li><a href="#cmat_ru-2">2. Назначение РДЦ</a></li><li><a href="#cmat_ru-3">3. Технология работы</a></li><li><a href="#cmat_ru-4">4. Фразеология</a></li><li><a href="#cmat_ru-5">5. Чтение маршрутных карт</a></li><li><a href="#cmat_ru-6">6. Особенности района</a></li><li><a href="#cmat_ru-7">7. Пересечение государственной границы</a></li><li><a href="#cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</a></li><li><a href="#cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</a></li><li><a href="#cmat_ru-10">Источники</a></li></ol></nav>
+<article class="prose"><p>Материалы покрывают все 9 тем теоретического экзамена на РДЦ (районный диспетчерский центр) и рейтинг C1 (Типовая программа ВАТРУС, Приложение № 1, п. 6.2). Подготовка идёт на РДЦ Астана (UACN_CTR, «Астана-Контроль»). Местные процедуры и фразеология РДЦ — в соседних вкладках. Темы нижестоящих позиций (опознавание, векторение, скорость, аварийные ситуации) считаются изученными на S3.</p>
+<h2 id="cmat_ru-1">1. Подключение к сети</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Позывной</td>
+<td>UACN_CTR или сектор: UACN_1UL_CTR, UACN_2UL_CTR, UACN_3UL_CTR, UACN_4_CTR; на тренажёре — как скажет инструктор</td>
+</tr>
+<tr>
+<td>Имя</td>
+<td>полное имя или имя и первая буква фамилии</td>
+</tr>
+<tr>
+<td>Facility</td>
+<td>Center</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>не более 600 NM</td>
+</tr>
+<tr>
+<td>Рейтинг</td>
+<td>C1, или S3 с соло-допуском на РДЦ; до соло-допуска — только под контролем инструктора или ментора</td>
+</tr>
+</tbody>
+</table></div>
+<p>UACN_L_CTR («Астана-Информация») — служба полётной информации в нижнем пространстве. Пока студент не получил соло-допуск, работа на CTR в сети возможна только во время сессии с инструктором.</p>
+<h2 id="cmat_ru-2">2. Назначение РДЦ</h2>
+<p>РДЦ управляет движением на трассах и маршрутах в своем районе: принимает борта от соседних РДЦ и от APP после вылета, обеспечивает эшелонирование транзита, даёт набор до крейсерского эшелона и снижение к аэродрому назначения, строит первоначальную очередность прилетающих и передаёт их APP.</p>
+<p><strong>Место в системе ОВД:</strong> DEL → GND → TWR → APP → РДЦ → RU-CEN_FSS. По принципу top-down UACN_CTR выполняет функции всех нижестоящих позиций в своём районе, которых нет в сети: секторов РДЦ, APP, TWR, GND и DEL аэродромов района, в том числе Астаны. На практическом экзамене C1 при более чем 15 бортах на управлении комиссия может разрешить открыть DEL, GND и TWR (Приложение № 2, п. 2.7.10).</p>
+<h2 id="cmat_ru-3">3. Технология работы</h2>
+<p><strong>Перед открытием позиции:</strong> кто работает на соседних РДЦ и на APP внутри района; погода и рабочие ВПП крупных аэродромов; NOTAM и активные зоны; борта в районе и подходящие к границе. При приёме позиции от другого диспетчера — ещё и текущие договорённости и ограничения.</p>
+<p><strong>Основные операции:</strong></p>
+<ol>
+<li><strong>Проверка плана полёта:</strong> маршрут по трассам, точки входа и выхода, эшелон по направлению, допуск RVSM (W в поле 10).</li>
+<li><strong>Приём борта:</strong> соседний диспетчер передаёт метку и радиосвязь до границы; вы опознаёте борт и подтверждаете эшелон.</li>
+<li><strong>Контроль транзита:</strong> поиск конфликтов на пересечениях трасс и на одной трассе, разрешение — эшелоном, курсом, скоростью или прямым.</li>
+<li><strong>Вылетающие:</strong> приём от APP, набор до заявленного эшелона с учётом других бортов.</li>
+<li><strong>Прилетающие:</strong> условия захода (ВПП, STAR), снижение вовремя, первоначальная очередность и передача APP на согласованном эшелоне.</li>
+<li><strong>Передача соседнему РДЦ:</strong> метка и связь — до границы, на эшелоне и без конфликтов с бортами в его районе.</li>
+</ol>
+<p><strong>Координация.</strong> Всё, что отличается от стандартной передачи (другой эшелон, набор или снижение на границе, прямой в чужой район, борт без RVSM), согласуйте с соседом заранее: на VATSIM — через чат диспетчеров или команды метки EuroScope (передача, запрос эшелона).</p>
+<h2 id="cmat_ru-4">4. Фразеология</h2>
+<p>См. документ <a class="xref" href="#phraseology" data-x="cphr">«CTR. Фразеология (UACN)»</a>: первая связь на вылете и на входе в район, изменение эшелона, условия прибытия, RVSM, пересечение трасс — по Правила полётов ГА РК, с вариантом VATSIM.</p>
+<h2 id="cmat_ru-5">5. Чтение маршрутных карт</h2>
+<p>На маршрутной карте (AIP ENR 6, Jeppesen Enroute) для РДЦ важны:</p>
 <ul>
-<li><strong>Позиция:</strong> <code>UACC_CTR</code>, Facility <code>Center</code>, Range <strong>600 NM</strong>. Выше РДЦ — <code>RU-CEN_FSS</code>; ниже — <code>UACC_APP (124.600)</code> до <strong>FL240</strong>.</li>
-<li><strong>Передача соседу:</strong> метка и связь передаются <strong>до</strong> границы РПИ, на эшелоне и без конфликтов; набор/снижение через границу или direct — только по предварительному согласованию.</li>
-<li><strong>Государственная граница:</strong> пересекается только в установленных точках AIP; к моменту пересечения борт должен быть на связи и опознан принимающим РДЦ.</li>
+<li><strong>трассы и их обозначения</strong>: буква и номер (L139, M168, N147, Q169, T609, Z407…); буквы L, M, N, P, Q, T, Y, Z в нашем регионе обозначают зональные (RNAV) трассы, A, B, G, R — обычные;</li>
+<li><strong>направление движения</strong>: на некоторых трассах — только в одну сторону;</li>
+<li><strong>минимальные высоты</strong> участков (MEA, MOCA) — ниже них эшелон не назначают;</li>
+<li><strong>пункты доклада</strong>: обязательные (залитый треугольник) и по запросу (контурный);</li>
+<li><strong>границы FIR и секторов</strong>, точки на границе (пункты пересечения);</li>
+<li><strong>запретные, ограничения и опасные зоны</strong> с высотами и временем действия;</li>
+<li><strong>радиомаяки</strong> (VOR/DME) с частотами и позывными.</li>
 </ul>
-<h2 id="cmat_ru-2">2. RVSM, карты ENR и расчёт пересечения эшелона</h2>
+<p>На карте секторов в EuroScope те же трассы и точки видны поверх границ секторов.</p>
+<h2 id="cmat_ru-6">6. Особенности района</h2>
+<p>См. документ <a class="xref" href="#local" data-x="cloc">«CTR. Местные процедуры Астана-Контроль»</a>: сектора, вертикальная структура, соседи, аэродромы, рубежи передачи.</p>
+<h2 id="cmat_ru-7">7. Пересечение государственной границы</h2>
+<p>Каждое государство обладает суверенитетом над своим воздушным пространством (Чикагская конвенция, ст. 1). Общие правила пересечения границы:</p>
 <ul>
-<li><strong>RVSM (FL290–FL410):</strong> буква <code>W</code> в поле 10; интервал <strong>1000 ft</strong> (без RVSM — <strong>2000 ft</strong> или ниже FL290). Восток (000°–179°) — нечётные, запад (180°–359°) — чётные.</li>
-<li><strong>Карты ENR:</strong> трассы RNAV — <code>L, M, N, P, Q, T, Y, Z</code>; <strong>MEA</strong> — минимальная высота участка; обязательный пункт донесения — <strong>залитый треугольник</strong>.</li>
-<li><strong>Пересечение встречного эшелона:</strong> <code>D = МИН + V<sub>сбл</sub> × (t<sub>перес</sub> + t<sub>реакц</sub>)</code>, где <code>V<sub>сбл</sub> = (GS<sub>1</sub> + GS<sub>2</sub>) / 60</code>.</li>
-</ul></article>
-</section>
+<li>международный полёт выполняется по утверждённому плану полёта и, где требуется, разрешению на пролёт или посадку;</li>
+<li>границу пересекают только в установленных пунктах на трассах ОВД, опубликованных в AIP; отклонение от трассы вблизи границы допускается только по разрешению и в пределах своего района;</li>
+<li>к моменту пересечения борт должен быть на связи с принимающим РДЦ и опознан им; передающий РДЦ заранее сообщает соседу расчётное время и эшелон пересечения;</li>
+<li>эшелон на границе должен соответствовать согласованию; набор или снижение через границу — только с согласия соседа;</li>
+<li>ВС без плана полёта, без связи или отклонившееся от маршрута у границы — нарушитель; в реальной авиации о нём сообщают органам ПВО.</li>
+</ul>
+<p><strong>На VATSIM</strong> разрешений на пролёт и ПВО нет. На практике правила сводятся к трём вещам: маршрут через опубликованные точки входа, передача борта соседнему диспетчеру до границы и согласование всего нестандартного. Пилоту с маршрутом не по трассам дайте перемаршрутизацию или прямой на точку входа.</p>
+<h2 id="cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</h2>
+<p><strong>Вертикальное:</strong> 1000 футов до FL410 включительно между ВС с допуском RVSM; 2000 футов выше FL410 и в слое RVSM для ВС без допуска.</p>
+<p><strong>Правило направления полёта</strong> (таблица ICAO, футы): на магнитных путевых углах 000–179° — нечётные эшелоны (… FL290, 310, 330, 350, 370, 390, 410, затем 450, 490), на 180–359° — чётные (… FL300, 320, 340, 360, 380, 400, затем 430, 470). Исключения для отдельных трасс публикуются в AIP (ENR 1.7, ENR 3).</p>
+<p><strong>Горизонтальное при радиолокационном контроле:</strong> 5 NM (ICAO Doc 4444, 8.7.3); местные процедуры могут устанавливать больше. В eAIP РК пункты 8.7.3.1–8.7.3.2 зарезервированы: в Казахстане минимум задаёт «Положение об использовании воздушного пространства» с учётом возможностей системы наблюдения (п. 8.7.3.3).</p>
+<p><strong>Процедурное (по времени)</strong> на одном эшелоне и одной линии пути: 15 минут; 10 минут при частом определении места и скорости; меньше — если передний быстрее (Doc 4444, 5.4.2). При <strong>технике числа Маха</strong> диспетчер назначает бортам на одной трассе одинаковое число Маха (или заднему меньшее), и интервал не сокращается.</p>
+<p><strong>Критерии допуска к RVSM</strong> (слой FL290–FL410): сертификация ВС и допуск эксплуатанта; две независимые системы измерения высоты; сигнализация отклонения от заданной высоты; автопилот с режимом стабилизации высоты; ответчик с передачей высоты. В плане полёта — буква W в поле 10.</p>
+<p><strong>Потеря статуса RVSM</strong> (отказ высотомера, автопилота, сигнализации; сильная турбулентность):</p>
+<ol>
+<li>Экипаж докладывает: «не могу выдерживать RVSM из-за отказа оборудования» (Правила полётов ГА РК, п. 214).</li>
+<li>Диспетчер обеспечивает ему 2000 футов по вертикали или горизонтальный интервал со всеми бортами или выводит его из слоя RVSM (ниже FL290).</li>
+<li>Предупреждает о борте следующего диспетчера.</li>
+</ol>
+<p>ВС без допуска к RVSM в слой не впускают, кроме особых случаев (государственные, перегоночные), и тогда с интервалом 2000 футов (п. 212).</p>
+<h2 id="cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</h2>
+<p>Когда борт набирает высоту или снижается через эшелон другого борта, вертикальное эшелонирование на время пересечения теряется. Всё это время должен сохраняться горизонтальный интервал.</p>
+<p><strong>Порядок расчёта (при радиолокационном контроле):</strong></p>
+<ol>
+<li><strong>Высота, на которой нет вертикального интервала:</strong> от 1000 футов выше до 1000 футов ниже занятого эшелона — 2000 футов (для борта без RVSM — 4000).</li>
+<li><strong>Время прохождения:</strong> t = высота ÷ вертикальная скорость. На больших эшелонах считайте с запасом: набор около FL300 часто 1000–1500 футов в минуту.</li>
+<li><strong>Скорость сближения:</strong> для встречных — сумма путевых скоростей, для попутных — разность, для пересекающихся — оцените минимальное расстояние по стрелкам прогноза на экране.</li>
+<li><strong>Нужное расстояние в начале:</strong> D = МИН + Vсбл × (t + tреакц), где МИН — радиолокационный минимум, tреакц — время на выдачу указания и начало манёвра (около 30 секунд).</li>
+</ol>
+<p><strong>Пример.</strong> Встречные борта, путевые скорости 450 и 450 узлов: сближение 900 узлов = 15 NM в минуту. Борт на FL340 снижается до FL320 через FL330 встречного с вертикальной скоростью 2000 футов в минуту: t = 2000 ÷ 2000 = 1 минута. D = 5 + 15 × (1 + 0,5) = 27,5 NM. Значит, снижение можно дать, пока между бортами не менее 28–30 NM; иначе — после их расхождения.</p>
+<p><strong>Другие способы:</strong></p>
+<ul>
+<li>дать набор или снижение после расхождения: для встречных — когда борта разошлись и между ними не менее минимума (процедурно — 10 минут после расчётного времени встречи, Doc 4444, 5.4.2.4);</li>
+<li>условное указание: «после расхождения с встречным B737 снижайтесь…» — если экипаж видит борт на TCAS или визуально;</li>
+<li>потребовать вертикальную скорость: «снижайтесь с вертикальной скоростью 2000 футов в минуту или больше» — и считать по ней;</li>
+<li>вектором увести один борт с линии пути другого на время пересечения.</li>
+</ul>
+<p>После указания следите, что борт действительно начал манёвр и выдерживает вертикальную скорость; если нет — вмешивайтесь сразу.</p>
+<h2 id="cmat_ru-10">Источники</h2>
+<ul>
+<li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 6; Приложение № 2, п. 2.7</li>
+<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016: § 37, 38, 45</li>
+<li>Руководство по организации воздушного движения eAIP РК, изд. 02/01, с 25.11.2025 — национальный аналог ICAO Doc 4444 с теми же номерами пунктов</li>
+<li>ICAO Doc 4444 PANS-ATM: гл. 5 (5.3, 5.4), 8; ICAO Annex 2, добавление 3 (таблица эшелонов); ICAO Doc 9574 (RVSM)</li>
+<li>Чикагская конвенция о международной гражданской авиации, ст. 1, 5, 6</li>
+<li><a href="https://files.aero-nav.com/UACC" target="_blank" rel="noopener">Пакет секторов UACC (Aero-Nav), GNG</a></li>
+</ul></article></section>
 <section class="pane wide" data-doc="cmat" data-lang="kk" hidden>
-<article class="prose"><h2 id='cmat_kk-1'>1. Астана РПИ (UACN) (C1) теориясы</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, Range <strong>600 NM</strong>.</li><li>RVSM (FL290–FL410): <code>W</code> (10-өріс), 1000 ft / 2000 ft. Формула: <code>D = МИН + V<sub>сбл</sub> × (t + t<sub>реакц</sub>)</code>.</li></ul></article>
-</section>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Подключение к сети</a></li><li><a href="#cmat_ru-2">2. Назначение РДЦ</a></li><li><a href="#cmat_ru-3">3. Технология работы</a></li><li><a href="#cmat_ru-4">4. Фразеология</a></li><li><a href="#cmat_ru-5">5. Чтение маршрутных карт</a></li><li><a href="#cmat_ru-6">6. Особенности района</a></li><li><a href="#cmat_ru-7">7. Пересечение государственной границы</a></li><li><a href="#cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</a></li><li><a href="#cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</a></li><li><a href="#cmat_ru-10">Источники</a></li></ol></nav>
+<article class="prose"><p>Материалы покрывают все 9 тем теоретического экзамена на РДЦ (районный диспетчерский центр) и рейтинг C1 (Типовая программа ВАТРУС, Приложение № 1, п. 6.2). Подготовка идёт на РДЦ Астана (UACN_CTR, «Астана-Контроль»). Местные процедуры и фразеология РДЦ — в соседних вкладках. Темы нижестоящих позиций (опознавание, векторение, скорость, аварийные ситуации) считаются изученными на S3.</p>
+<h2 id="cmat_ru-1">1. Подключение к сети</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Позывной</td>
+<td>UACN_CTR или сектор: UACN_1UL_CTR, UACN_2UL_CTR, UACN_3UL_CTR, UACN_4_CTR; на тренажёре — как скажет инструктор</td>
+</tr>
+<tr>
+<td>Имя</td>
+<td>полное имя или имя и первая буква фамилии</td>
+</tr>
+<tr>
+<td>Facility</td>
+<td>Center</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>не более 600 NM</td>
+</tr>
+<tr>
+<td>Рейтинг</td>
+<td>C1, или S3 с соло-допуском на РДЦ; до соло-допуска — только под контролем инструктора или ментора</td>
+</tr>
+</tbody>
+</table></div>
+<p>UACN_L_CTR («Астана-Информация») — служба полётной информации в нижнем пространстве. Пока студент не получил соло-допуск, работа на CTR в сети возможна только во время сессии с инструктором.</p>
+<h2 id="cmat_ru-2">2. Назначение РДЦ</h2>
+<p>РДЦ управляет движением на трассах и маршрутах в своем районе: принимает борта от соседних РДЦ и от APP после вылета, обеспечивает эшелонирование транзита, даёт набор до крейсерского эшелона и снижение к аэродрому назначения, строит первоначальную очередность прилетающих и передаёт их APP.</p>
+<p><strong>Место в системе ОВД:</strong> DEL → GND → TWR → APP → РДЦ → RU-CEN_FSS. По принципу top-down UACN_CTR выполняет функции всех нижестоящих позиций в своём районе, которых нет в сети: секторов РДЦ, APP, TWR, GND и DEL аэродромов района, в том числе Астаны. На практическом экзамене C1 при более чем 15 бортах на управлении комиссия может разрешить открыть DEL, GND и TWR (Приложение № 2, п. 2.7.10).</p>
+<h2 id="cmat_ru-3">3. Технология работы</h2>
+<p><strong>Перед открытием позиции:</strong> кто работает на соседних РДЦ и на APP внутри района; погода и рабочие ВПП крупных аэродромов; NOTAM и активные зоны; борта в районе и подходящие к границе. При приёме позиции от другого диспетчера — ещё и текущие договорённости и ограничения.</p>
+<p><strong>Основные операции:</strong></p>
+<ol>
+<li><strong>Проверка плана полёта:</strong> маршрут по трассам, точки входа и выхода, эшелон по направлению, допуск RVSM (W в поле 10).</li>
+<li><strong>Приём борта:</strong> соседний диспетчер передаёт метку и радиосвязь до границы; вы опознаёте борт и подтверждаете эшелон.</li>
+<li><strong>Контроль транзита:</strong> поиск конфликтов на пересечениях трасс и на одной трассе, разрешение — эшелоном, курсом, скоростью или прямым.</li>
+<li><strong>Вылетающие:</strong> приём от APP, набор до заявленного эшелона с учётом других бортов.</li>
+<li><strong>Прилетающие:</strong> условия захода (ВПП, STAR), снижение вовремя, первоначальная очередность и передача APP на согласованном эшелоне.</li>
+<li><strong>Передача соседнему РДЦ:</strong> метка и связь — до границы, на эшелоне и без конфликтов с бортами в его районе.</li>
+</ol>
+<p><strong>Координация.</strong> Всё, что отличается от стандартной передачи (другой эшелон, набор или снижение на границе, прямой в чужой район, борт без RVSM), согласуйте с соседом заранее: на VATSIM — через чат диспетчеров или команды метки EuroScope (передача, запрос эшелона).</p>
+<h2 id="cmat_ru-4">4. Фразеология</h2>
+<p>См. документ <a class="xref" href="#phraseology" data-x="cphr">«CTR. Фразеология (UACN)»</a>: первая связь на вылете и на входе в район, изменение эшелона, условия прибытия, RVSM, пересечение трасс — по Правила полётов ГА РК, с вариантом VATSIM.</p>
+<h2 id="cmat_ru-5">5. Чтение маршрутных карт</h2>
+<p>На маршрутной карте (AIP ENR 6, Jeppesen Enroute) для РДЦ важны:</p>
+<ul>
+<li><strong>трассы и их обозначения</strong>: буква и номер (L139, M168, N147, Q169, T609, Z407…); буквы L, M, N, P, Q, T, Y, Z в нашем регионе обозначают зональные (RNAV) трассы, A, B, G, R — обычные;</li>
+<li><strong>направление движения</strong>: на некоторых трассах — только в одну сторону;</li>
+<li><strong>минимальные высоты</strong> участков (MEA, MOCA) — ниже них эшелон не назначают;</li>
+<li><strong>пункты доклада</strong>: обязательные (залитый треугольник) и по запросу (контурный);</li>
+<li><strong>границы FIR и секторов</strong>, точки на границе (пункты пересечения);</li>
+<li><strong>запретные, ограничения и опасные зоны</strong> с высотами и временем действия;</li>
+<li><strong>радиомаяки</strong> (VOR/DME) с частотами и позывными.</li>
+</ul>
+<p>На карте секторов в EuroScope те же трассы и точки видны поверх границ секторов.</p>
+<h2 id="cmat_ru-6">6. Особенности района</h2>
+<p>См. документ <a class="xref" href="#local" data-x="cloc">«CTR. Местные процедуры Астана-Контроль»</a>: сектора, вертикальная структура, соседи, аэродромы, рубежи передачи.</p>
+<h2 id="cmat_ru-7">7. Пересечение государственной границы</h2>
+<p>Каждое государство обладает суверенитетом над своим воздушным пространством (Чикагская конвенция, ст. 1). Общие правила пересечения границы:</p>
+<ul>
+<li>международный полёт выполняется по утверждённому плану полёта и, где требуется, разрешению на пролёт или посадку;</li>
+<li>границу пересекают только в установленных пунктах на трассах ОВД, опубликованных в AIP; отклонение от трассы вблизи границы допускается только по разрешению и в пределах своего района;</li>
+<li>к моменту пересечения борт должен быть на связи с принимающим РДЦ и опознан им; передающий РДЦ заранее сообщает соседу расчётное время и эшелон пересечения;</li>
+<li>эшелон на границе должен соответствовать согласованию; набор или снижение через границу — только с согласия соседа;</li>
+<li>ВС без плана полёта, без связи или отклонившееся от маршрута у границы — нарушитель; в реальной авиации о нём сообщают органам ПВО.</li>
+</ul>
+<p><strong>На VATSIM</strong> разрешений на пролёт и ПВО нет. На практике правила сводятся к трём вещам: маршрут через опубликованные точки входа, передача борта соседнему диспетчеру до границы и согласование всего нестандартного. Пилоту с маршрутом не по трассам дайте перемаршрутизацию или прямой на точку входа.</p>
+<h2 id="cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</h2>
+<p><strong>Вертикальное:</strong> 1000 футов до FL410 включительно между ВС с допуском RVSM; 2000 футов выше FL410 и в слое RVSM для ВС без допуска.</p>
+<p><strong>Правило направления полёта</strong> (таблица ICAO, футы): на магнитных путевых углах 000–179° — нечётные эшелоны (… FL290, 310, 330, 350, 370, 390, 410, затем 450, 490), на 180–359° — чётные (… FL300, 320, 340, 360, 380, 400, затем 430, 470). Исключения для отдельных трасс публикуются в AIP (ENR 1.7, ENR 3).</p>
+<p><strong>Горизонтальное при радиолокационном контроле:</strong> 5 NM (ICAO Doc 4444, 8.7.3); местные процедуры могут устанавливать больше. В eAIP РК пункты 8.7.3.1–8.7.3.2 зарезервированы: в Казахстане минимум задаёт «Положение об использовании воздушного пространства» с учётом возможностей системы наблюдения (п. 8.7.3.3).</p>
+<p><strong>Процедурное (по времени)</strong> на одном эшелоне и одной линии пути: 15 минут; 10 минут при частом определении места и скорости; меньше — если передний быстрее (Doc 4444, 5.4.2). При <strong>технике числа Маха</strong> диспетчер назначает бортам на одной трассе одинаковое число Маха (или заднему меньшее), и интервал не сокращается.</p>
+<p><strong>Критерии допуска к RVSM</strong> (слой FL290–FL410): сертификация ВС и допуск эксплуатанта; две независимые системы измерения высоты; сигнализация отклонения от заданной высоты; автопилот с режимом стабилизации высоты; ответчик с передачей высоты. В плане полёта — буква W в поле 10.</p>
+<p><strong>Потеря статуса RVSM</strong> (отказ высотомера, автопилота, сигнализации; сильная турбулентность):</p>
+<ol>
+<li>Экипаж докладывает: «не могу выдерживать RVSM из-за отказа оборудования» (Правила полётов ГА РК, п. 214).</li>
+<li>Диспетчер обеспечивает ему 2000 футов по вертикали или горизонтальный интервал со всеми бортами или выводит его из слоя RVSM (ниже FL290).</li>
+<li>Предупреждает о борте следующего диспетчера.</li>
+</ol>
+<p>ВС без допуска к RVSM в слой не впускают, кроме особых случаев (государственные, перегоночные), и тогда с интервалом 2000 футов (п. 212).</p>
+<h2 id="cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</h2>
+<p>Когда борт набирает высоту или снижается через эшелон другого борта, вертикальное эшелонирование на время пересечения теряется. Всё это время должен сохраняться горизонтальный интервал.</p>
+<p><strong>Порядок расчёта (при радиолокационном контроле):</strong></p>
+<ol>
+<li><strong>Высота, на которой нет вертикального интервала:</strong> от 1000 футов выше до 1000 футов ниже занятого эшелона — 2000 футов (для борта без RVSM — 4000).</li>
+<li><strong>Время прохождения:</strong> t = высота ÷ вертикальная скорость. На больших эшелонах считайте с запасом: набор около FL300 часто 1000–1500 футов в минуту.</li>
+<li><strong>Скорость сближения:</strong> для встречных — сумма путевых скоростей, для попутных — разность, для пересекающихся — оцените минимальное расстояние по стрелкам прогноза на экране.</li>
+<li><strong>Нужное расстояние в начале:</strong> D = МИН + Vсбл × (t + tреакц), где МИН — радиолокационный минимум, tреакц — время на выдачу указания и начало манёвра (около 30 секунд).</li>
+</ol>
+<p><strong>Пример.</strong> Встречные борта, путевые скорости 450 и 450 узлов: сближение 900 узлов = 15 NM в минуту. Борт на FL340 снижается до FL320 через FL330 встречного с вертикальной скоростью 2000 футов в минуту: t = 2000 ÷ 2000 = 1 минута. D = 5 + 15 × (1 + 0,5) = 27,5 NM. Значит, снижение можно дать, пока между бортами не менее 28–30 NM; иначе — после их расхождения.</p>
+<p><strong>Другие способы:</strong></p>
+<ul>
+<li>дать набор или снижение после расхождения: для встречных — когда борта разошлись и между ними не менее минимума (процедурно — 10 минут после расчётного времени встречи, Doc 4444, 5.4.2.4);</li>
+<li>условное указание: «после расхождения с встречным B737 снижайтесь…» — если экипаж видит борт на TCAS или визуально;</li>
+<li>потребовать вертикальную скорость: «снижайтесь с вертикальной скоростью 2000 футов в минуту или больше» — и считать по ней;</li>
+<li>вектором увести один борт с линии пути другого на время пересечения.</li>
+</ul>
+<p>После указания следите, что борт действительно начал манёвр и выдерживает вертикальную скорость; если нет — вмешивайтесь сразу.</p>
+<h2 id="cmat_ru-10">Источники</h2>
+<ul>
+<li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 6; Приложение № 2, п. 2.7</li>
+<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016: § 37, 38, 45</li>
+<li>Руководство по организации воздушного движения eAIP РК, изд. 02/01, с 25.11.2025 — национальный аналог ICAO Doc 4444 с теми же номерами пунктов</li>
+<li>ICAO Doc 4444 PANS-ATM: гл. 5 (5.3, 5.4), 8; ICAO Annex 2, добавление 3 (таблица эшелонов); ICAO Doc 9574 (RVSM)</li>
+<li>Чикагская конвенция о международной гражданской авиации, ст. 1, 5, 6</li>
+<li><a href="https://files.aero-nav.com/UACC" target="_blank" rel="noopener">Пакет секторов UACC (Aero-Nav), GNG</a></li>
+</ul></article></section>
 <section class="pane wide" data-doc="cmat" data-lang="en" hidden>
-<article class="prose"><h2 id='cmat_en-1'>1. Astana FIR (UACN) (C1) Theory</h2><ul><li><code>UACC_CTR</code>, Facility <code>Center</code>, max Range <strong>600 NM</strong>, top-down over offline TMA/CTR, <code>RU-CEN_FSS</code> above.</li><li>RVSM (FL290–FL410): <code>W</code> in item 10, 1000 ft / 2000 ft. Crossing formula: <code>D = MIN + V<sub>close</sub> × (t + t<sub>react</sub>)</code>.</li></ul></article>
-</section>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#cmat_en-1">1. Connecting to the network</a></li><li><a href="#cmat_en-2">2. Role of the ACC</a></li><li><a href="#cmat_en-3">3. Working method</a></li><li><a href="#cmat_en-4">4. Phraseology</a></li><li><a href="#cmat_en-5">5. Reading enroute charts</a></li><li><a href="#cmat_en-6">6. Area specifics</a></li><li><a href="#cmat_en-7">7. Crossing the state border</a></li><li><a href="#cmat_en-8">8. Separation in the ACC area. RVSM</a></li><li><a href="#cmat_en-9">9. Crossing an occupied level: computing the interval</a></li><li><a href="#cmat_en-10">Sources</a></li></ol></nav>
+<article class="prose"><p>These materials cover all 9 topics of the theory exam for the Area Control Centre (ACC) and the C1 rating (VATRUS standard training programme, Annex 1, item 6.2). Training is done on Astana ACC (UACN_CTR, «Astana Control»). Local procedures and ACC phraseology are in the neighbouring tabs. Topics of the lower positions (identification, vectoring, speed control, emergencies) are considered covered at S3.</p>
+<h2 id="cmat_en-1">1. Connecting to the network</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Callsign</td>
+<td>UACN_CTR or a sector: UACN_1UL_CTR, UACN_2UL_CTR, UACN_3UL_CTR, UACN_4_CTR; on the simulator — as the instructor says</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>full name, or first name and initial of the surname</td>
+</tr>
+<tr>
+<td>Facility</td>
+<td>Center</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>not more than 600 NM</td>
+</tr>
+<tr>
+<td>Rating</td>
+<td>C1, or S3 with a solo endorsement on the ACC; before the solo — only under instructor or mentor supervision</td>
+</tr>
+</tbody>
+</table></div>
+<p>UACN_L_CTR («Astana Information») is the flight information service in the lower airspace. Until the student has a solo endorsement, working CTR on the network is only allowed during a session with an instructor.</p>
+<h2 id="cmat_en-2">2. Role of the ACC</h2>
+<p>The ACC controls traffic on airways and routes in its area: it accepts aircraft from neighbouring ACCs and from APP after departure, separates transit traffic, clears climb to cruising level and descent towards the destination, builds the initial sequence of arrivals and hands them over to APP.</p>
+<p><strong>Place in the ATS chain:</strong> DEL → GND → TWR → APP → ACC → RU-CEN_FSS. By the top-down principle, UACN_CTR performs the duties of all lower positions in its area that are offline: ACC sectors, APP, and TWR, GND and DEL of the aerodromes in the area, Astana included. In the C1 practical exam, with more than 15 aircraft under control, the board may allow DEL, GND and TWR to be opened (Annex 2, item 2.7.10).</p>
+<h2 id="cmat_en-3">3. Working method</h2>
+<p><strong>Before opening the position:</strong> who is online on neighbouring ACCs and on APP inside the area; weather and runways in use at the main aerodromes; NOTAM and active areas; aircraft in the area and approaching the boundary. When taking over from another controller — also the current agreements and restrictions.</p>
+<p><strong>Main tasks:</strong></p>
+<ol>
+<li><strong>Flight plan check:</strong> route along airways, entry and exit points, level by direction, RVSM approval (W in item 10).</li>
+<li><strong>Accepting an aircraft:</strong> the neighbouring controller transfers the tag and the radio before the boundary; you identify the aircraft and confirm its level.</li>
+<li><strong>Transit control:</strong> look for conflicts at airway crossings and on the same airway, solve them with level, heading, speed or a direct.</li>
+<li><strong>Departures:</strong> accept from APP, climb to the filed level taking other traffic into account.</li>
+<li><strong>Arrivals:</strong> approach information (runway, STAR), timely descent, initial sequence and handover to APP at the agreed level.</li>
+<li><strong>Handover to the next ACC:</strong> tag and radio before the boundary, at the right level and clear of traffic in its area.</li>
+</ol>
+<p><strong>Coordination.</strong> Anything that differs from the standard handover (another level, climb or descent at the boundary, a direct into the other area, a non-RVSM aircraft) must be agreed with the neighbour in advance: on VATSIM — via the ATC chat or EuroScope tag functions (transfer, level request).</p>
+<h2 id="cmat_en-4">4. Phraseology</h2>
+<p>See <a class="xref" href="#phraseology" data-x="cphr">«CTR. Phraseology (UACN)»</a>: initial call after departure and on entering the area, level changes, arrival information, RVSM, airway crossings — per the Kazakhstan aviation rules (AP RUz), with a VATSIM variant.</p>
+<h2 id="cmat_en-5">5. Reading enroute charts</h2>
+<p>On an enroute chart (AIP ENR 6, Jeppesen Enroute) the ACC controller needs:</p>
+<ul>
+<li><strong>airways and their designators</strong>: letter and number (L139, M168, N147, Q169, T609, Z407…); in our region the letters L, M, N, P, Q, T, Y, Z mark area navigation (RNAV) routes, A, B, G, R — conventional ones;</li>
+<li><strong>direction of traffic</strong>: some airways are one-way;</li>
+<li><strong>minimum altitudes</strong> of segments (MEA, MOCA) — no level below them is assigned;</li>
+<li><strong>reporting points</strong>: compulsory (filled triangle) and on request (outlined);</li>
+<li><strong>FIR and sector boundaries</strong>, boundary points (crossing points);</li>
+<li><strong>prohibited, restricted and danger areas</strong> with their altitudes and times of activity;</li>
+<li><strong>navaids</strong> (VOR/DME) with frequencies and idents.</li>
+</ul>
+<p>The EuroScope sector file shows the same airways and points on top of the sector boundaries.</p>
+<h2 id="cmat_en-6">6. Area specifics</h2>
+<p>See <a class="xref" href="#local" data-x="cloc">«CTR. Astana Control local procedures»</a>: sectors, vertical structure, neighbours, aerodromes, handover points.</p>
+<h2 id="cmat_en-7">7. Crossing the state border</h2>
+<p>Every state has sovereignty over its airspace (Chicago Convention, Art. 1). General rules for crossing a border:</p>
+<ul>
+<li>an international flight follows an approved flight plan and, where required, an overflight or landing permit;</li>
+<li>the border is crossed only at the designated points on ATS routes published in the AIP; leaving the route near the border is allowed only with a clearance and within your own area;</li>
+<li>by the time of crossing the aircraft must be in contact with and identified by the accepting ACC; the transferring ACC passes the estimate and the crossing level to the neighbour in advance;</li>
+<li>the level at the boundary must match the agreement; climb or descent across the boundary — only with the neighbour's approval;</li>
+<li>an aircraft with no flight plan, no radio contact, or off route near the border is an intruder; in real aviation it is reported to air defence.</li>
+</ul>
+<p><strong>On VATSIM</strong> there are no overflight permits and no air defence. In practice the rules come down to three things: a route through published entry points, handing the aircraft to the neighbouring controller before the boundary, and agreeing anything non-standard. Give a pilot with an off-airway route a reroute or a direct to the entry point.</p>
+<h2 id="cmat_en-8">8. Separation in the ACC area. RVSM</h2>
+<p><strong>Vertical:</strong> 1000 ft up to and including FL410 between RVSM-approved aircraft; 2000 ft above FL410 and, inside the RVSM band, for non-approved aircraft.</p>
+<p><strong>Semicircular rule</strong> (ICAO table, feet): magnetic tracks 000–179° — odd levels (… FL290, 310, 330, 350, 370, 390, 410, then 450, 490), 180–359° — even levels (… FL300, 320, 340, 360, 380, 400, then 430, 470). Exceptions for particular airways are published in the AIP (ENR 1.7, ENR 3).</p>
+<p><strong>Horizontal under radar control:</strong> 5 NM (ICAO Doc 4444, 8.7.3); local procedures may set more. In eAIP РК, paras 8.7.3.1–8.7.3.2 are reserved: in Kazakhstan the minimum is set by the Regulation on the use of airspace, taking the surveillance system into account (para 8.7.3.3).</p>
+<p><strong>Procedural (time-based)</strong> on the same level and track: 15 minutes; 10 minutes with frequent position and speed fixes; less if the leading aircraft is faster (Doc 4444, 5.4.2). With the <strong>Mach number technique</strong> the controller assigns aircraft on the same route the same Mach number (or a lower one to the following aircraft), and the interval does not shrink.</p>
+<p><strong>RVSM approval criteria</strong> (band FL290–FL410): aircraft certification and operator approval; two independent altitude measurement systems; altitude alerting; autopilot with altitude hold; transponder with altitude reporting. In the flight plan — the letter W in item 10.</p>
+<p><strong>Loss of RVSM capability</strong> (altimeter, autopilot or alerting failure; severe turbulence):</p>
+<ol>
+<li>The crew reports: «unable RVSM due equipment» (AP RUz, item 214).</li>
+<li>The controller provides 2000 ft vertical or horizontal separation from all traffic, or takes the aircraft out of the RVSM band (below FL290).</li>
+<li>The next controller is warned about the aircraft.</li>
+</ol>
+<p>Non-RVSM aircraft are not let into the band except in special cases (state flights, ferry flights), and then with 2000 ft separation (item 212).</p>
+<h2 id="cmat_en-9">9. Crossing an occupied level: computing the interval</h2>
+<p>When an aircraft climbs or descends through another aircraft's level, vertical separation is lost for the time of crossing. Horizontal separation must be kept all that time.</p>
+<p><strong>How to compute it (under radar control):</strong></p>
+<ol>
+<li><strong>Height without vertical separation:</strong> from 1000 ft above to 1000 ft below the occupied level — 2000 ft (for a non-RVSM aircraft — 4000).</li>
+<li><strong>Time to cross:</strong> t = height ÷ vertical rate. At high levels allow a margin: a climb around FL300 is often 1000–1500 ft per minute.</li>
+<li><strong>Closing speed:</strong> for opposite traffic — the sum of ground speeds, for same-direction traffic — the difference, for crossing traffic — estimate the minimum distance from the prediction vectors on the scope.</li>
+<li><strong>Required initial distance:</strong> D = MIN + Vclose × (t + treact), where MIN is the radar minimum and treact is the time to issue the instruction and start the manoeuvre (about 30 seconds).</li>
+</ol>
+<p><strong>Example.</strong> Opposite traffic, ground speeds 450 and 450 kt: closing speed 900 kt = 15 NM per minute. An aircraft at FL340 descends to FL320 through the opposite traffic at FL330 at 2000 ft per minute: t = 2000 ÷ 2000 = 1 minute. D = 5 + 15 × (1 + 0.5) = 27.5 NM. So the descent can be given while the aircraft are at least 28–30 NM apart; otherwise — after they have passed.</p>
+<p><strong>Other options:</strong></p>
+<ul>
+<li>climb or descend after passing: for opposite traffic — once the aircraft have passed and are at least the minimum apart (procedurally — 10 minutes after the estimated time of passing, Doc 4444, 5.4.2.4);</li>
+<li>conditional clearance: «after passing the opposite B737, descend…» — if the crew sees the traffic on TCAS or visually;</li>
+<li>assign a vertical rate: «descend at 2000 feet per minute or greater» — and compute with it;</li>
+<li>vector one aircraft off the other's track for the time of crossing.</li>
+</ul>
+<p>After the instruction, check that the aircraft has really started the manoeuvre and holds the vertical rate; if not — step in at once.</p>
+<h2 id="cmat_en-10">Sources</h2>
+<ul>
+<li>VATRUS standard training programme (Annex 1), section 6; Annex 2, item 2.7</li>
+<li>AP RUz «Radiotelephony in civil aviation», AR-ANS-016: § 37, 38, 45</li>
+<li>Air Traffic Management Manual eAIP РК, edition 02/01, from 25.11.2025 — the national counterpart of ICAO Doc 4444 with the same paragraph numbers</li>
+<li>ICAO Doc 4444 PANS-ATM: ch. 5 (5.3, 5.4), 8; ICAO Annex 2, Appendix 3 (table of cruising levels); ICAO Doc 9574 (RVSM)</li>
+<li>Convention on International Civil Aviation (Chicago), Art. 1, 5, 6</li>
+<li><a href="https://files.aero-nav.com/UACC" target="_blank" rel="noopener">UZB sector package, GNG</a></li>
+</ul></article></section>
 <section class="pane" data-doc="cloc" data-lang="ru" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cloc_ru-1">1. РПИ Астана (UACN) — границы и классы (eAIP ENR 2.1)</a></li><li><a href="#cloc_ru-2">2. Секторы и частоты РПИ Астана (UACN)</a></li><li><a href="#cloc_ru-3">3. Смежные РПИ</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cloc_ru-1">1. РПИ Астана (UACN) — границы и классы (eAIP ENR 2.1)</a></li><li><a href="#cloc_ru-2">2. Секторы и частоты РПИ Астана (UACN)</a></li><li><a href="#cloc_ru-3">3. Смежные РПИ</a></li></ol>
+<a href="#cloc-top">4. Top-down и координация в РПИ Астана (UACN)</a>
+<a href="#cloc-rcf">5. Отказ связи и особые зоны (ENR 5.1)</a>
+<a href="#cloc-src">Источники</a>
+</nav>
 <article class="prose">
 <h2 id="cloc_ru-1">1. РПИ Астана (UACN) — границы и классы (eAIP ENR 2.1)</h2>
 <ul>
@@ -221,71 +550,1235 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>Внутренние соседи (РК):</strong> Актобе (<code>UATT</code>), Шымкент (<code>UAII</code>), Алматы (<code>UAAA</code>).</li>
 <li><strong>Международные соседи:</strong> Россия: Екатеринбург (<code>USSV</code>), Тюмень (<code>USTV</code>), Омск (<code>UNOO</code>), Новосибирск (<code>UNNT</code>).</li>
-</ul></article>
+</ul>
+<h2 id="cloc-top">4. Top-down и координация в РПИ Астана (UACN)</h2>
+<ul>
+<li><strong>Основная позиция РДЦ:</strong> <code>UACN_CTR</code> (Астана-Контроль, <strong>128.400 МГц</strong>) обслуживает сверху вниз все незанятые позиции Подхода, Круга, Вышки, Руления и Деливери в границах РПИ.</li>
+<li><strong>Смежные РПИ:</strong> Акмолинский/Кокшетау/Караганда (UACN), Актобе (UATT), Алматы (UAAA), Екатеринбург (USSS), Омск (UNOO), Тюмень (USTR).</li>
+<li><strong>RVSM:</strong> FL290–FL410 включительно; проверять признак <code>W</code> в плане полёта (FPL).</li>
+</ul>
+<h2 id="cloc-rcf">5. Отказ связи и особые зоны (ENR 5.1)</h2>
+<ul>
+<li>Согласование пересечения границ РПИ по опубликованным ПОД (COP) через передачу метки (handoff) или координацию в EuroScope.</li>
+<li>Учитывать запретные и опасные зоны, опубликованные в eAIP РК ENR 5.1.</li>
+</ul>
+<h2 id="cloc-src">Источники</h2>
+<ul>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — ENR 2.1, ENR 5.1</li>
+</ul>
+</article>
 </section>
 <section class="pane wide" data-doc="cloc" data-lang="kk" hidden>
-<article class="prose"><h2 id='cloc_kk-1'>1. Астана РПИ (UACN) секторлары (eAIP ENR 2.1)</h2><p>C класы: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Сектор</th><th>Жиілік</th><th>Резерв</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
+<article class="prose"><h2 id='cloc_kk-1'>1. Астана РПИ (UACN) секторлары (eAIP ENR 2.1)</h2><p>C класы: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Сектор</th><th>Жиілік</th><th>Резерв</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div>
+<h2 id="cloc-top">4. Top-down и координация в РПИ Астана (UACN)</h2>
+<ul>
+<li><strong>Основная позиция РДЦ:</strong> <code>UACN_CTR</code> (Астана-Контроль, <strong>128.400 МГц</strong>) обслуживает сверху вниз все незанятые позиции Подхода, Круга, Вышки, Руления и Деливери в границах РПИ.</li>
+<li><strong>Смежные РПИ:</strong> Акмолинский/Кокшетау/Караганда (UACN), Актобе (UATT), Алматы (UAAA), Екатеринбург (USSS), Омск (UNOO), Тюмень (USTR).</li>
+<li><strong>RVSM:</strong> FL290–FL410 включительно; проверять признак <code>W</code> в плане полёта (FPL).</li>
+</ul>
+<h2 id="cloc-rcf">5. Отказ связи и особые зоны (ENR 5.1)</h2>
+<ul>
+<li>Согласование пересечения границ РПИ по опубликованным ПОД (COP) через передачу метки (handoff) или координацию в EuroScope.</li>
+<li>Учитывать запретные и опасные зоны, опубликованные в eAIP РК ENR 5.1.</li>
+</ul>
+<h2 id="cloc-src">Источники</h2>
+<ul>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — ENR 2.1, ENR 5.1</li>
+</ul>
+</article>
 </section>
 <section class="pane wide" data-doc="cloc" data-lang="en" hidden>
-<article class="prose"><h2 id='cloc_en-1'>1. Astana FIR (UACN) Sectors &amp; Borders (eAIP ENR 2.1)</h2><p>Class C: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Sector</th><th>Primary</th><th>Secondary</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div></article>
+<article class="prose"><h2 id='cloc_en-1'>1. Astana FIR (UACN) Sectors &amp; Borders (eAIP ENR 2.1)</h2><p>Class C: <strong>FL120–FL510</strong>.</p><div class='tw'><table><thead><tr><th>Sector</th><th>Primary</th><th>Secondary</th></tr></thead><tbody><tr><td><code>A1C</code></td><td><strong>132.500</strong></td><td>129.0 / 126.5</td></tr><tr><td><code>A2C</code></td><td><strong>133.100</strong></td><td>129.0</td></tr><tr><td><code>A3C</code></td><td><strong>132.800</strong></td><td>129.0</td></tr><tr><td><code>A4C</code></td><td><strong>124.100</strong></td><td>129.0</td></tr></tbody></table></div>
+<h2 id="cloc-top">4. Top-Down Coverage &amp; Coordination (Astana (UACN))</h2>
+<ul>
+<li><strong>Primary CTR position:</strong> <code>UACN_CTR</code> (Astana Control, <strong>128.400 MHz</strong>) covers all unattended APP, R_APP, TWR, GND, and DEL positions within the FIR top-down.</li>
+<li><strong>Neighboring FIRs:</strong> Aktobe (UATT), Almaty (UAAA), Yekaterinburg (USSS), Omsk (UNOO), Tyumen (USTR).</li>
+<li><strong>RVSM:</strong> FL290–FL410 inclusive; verify W/Q equipment code before clearing RVSM levels.</li>
+</ul>
+<h2 id="cloc-rcf">5. Radio Failure &amp; Terrain / Restricted Areas</h2>
+<ul>
+<li>Coordinate border crossings at published COPs 10–15 min prior to boundary estimate (or via EuroScope/handoff).</li>
+<li>Respect prohibited/restricted/danger zones published in eAIP RK ENR 5.1.</li>
+</ul>
+<h2 id="cloc-src">Sources</h2>
+<ul>
+<li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Republic of Kazakhstan (ans.kz)</a> — ENR 2.1, ENR 5.1</li>
+</ul>
+</article>
 </section>
 <section class="pane wide" data-doc="cphr" data-lang="ru" hidden>
-<article class="prose"><p>Фразеология <code>UACC_CTR</code> (РПИ Астана (UACN)).</p>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cphr_ru-1">Вылет: первая связь и набор (п. 184)</a></li><li><a href="#cphr_ru-2">Изменение эшелона (§ 13)</a></li><li><a href="#cphr_ru-3">Транзит и доклады (§ 16, п. 185)</a></li><li><a href="#cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</a></li><li><a href="#cphr_ru-5">RVSM (§ 45)</a></li><li><a href="#cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</a></li><li><a href="#cphr_ru-7">Источники</a></li></ol></nav>
+<article class="prose"><p>Стандартный радиообмен Астана-Контроль на русском и английском по Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» (AR-ANS-016). В скобках — пункт этих правил. Где в Правила полётов ГА РК нужной фразы нет, дан вариант VATSIM по ICAO Doc 4444 (гл. 12) с пометкой «VATSIM». Позывной борта в примерах — «Казах 411» / «Kazakh 411». Фразеология опознавания, векторения, скорости и аварийных ситуаций — во фразеологии APP (S3).</p>
+<h2 id="cphr_ru-1">Вылет: первая связь и набор (п. 184)</h2>
+<p>Экипаж сообщает: пересекаемый эшелон, заданный эшелон, очередной пункт и расчётное время.</p>
 <div class="tw"><table>
-<thead><tr><th>Ситуация</th><th>Русский</th><th>English</th></tr></thead>
+<thead>
+<tr>
+<th>Кто</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Опознавание и набор</td><td>KZR1521, Астана-Контроль, опознаны, набирайте эшелон 350</td><td>KZR1521, Astana Control, identified, climb flight level 350</td></tr>
-<tr><td>Снижение к точке</td><td>KZR1521, снижайтесь эшелон 240, занять к точке …</td><td>KZR1521, descend flight level 240, to reach by …</td></tr>
-<tr><td>Передача Подходу</td><td>KZR1521, работайте с Астана-Подход 124,600</td><td>KZR1521, contact Astana Approach 124.600</td></tr>
-<tr><td>Число Маха</td><td>KZR1521, доложите число Маха / сохраняйте число Маха 0,78 или меньше</td><td>KZR1521, report Mach number / maintain Mach point seven eight or less</td></tr>
-<tr><td>Потеря RVSM</td><td>Пилот: «Не могу выдерживать RVSM из-за отказа оборудования» → Диспетчер: «KZR1521, понял, снижайтесь эшелон 280» (или интервал 2000 футов)</td><td>Pilot: "Unable RVSM due equipment" → ATC: "KZR1521, roger, descend flight level 280" (or 2000 ft separation)</td></tr>
+<tr>
+<td>Пилот</td>
+<td>Астана-Контроль, Казах 411, пересекаю эшелон 170, в наборе эшелон 190, BAMUT 42</td>
+<td>Astana Control, Kazakh 411, passing FL170, climbing FL190, estimating BAMUT 42</td>
+</tr>
+<tr>
+<td>CTR</td>
+<td>Казах 411, Астана-Контроль, опознаны, набирайте эшелон 360</td>
+<td>Kazakh 411, Astana Control, identified, climb FL360</td>
+</tr>
+<tr>
+<td>Пилот</td>
+<td>Набираю эшелон 360, Казах 411</td>
+<td>Climbing FL360, Kazakh 411</td>
+</tr>
 </tbody>
-</table></div></article>
-</section>
-<section class="pane wide" data-doc="cphr" data-lang="kk" hidden>
-<article class="prose"><p><code>UACC_CTR</code> фразеологиясы (Астана РПИ (UACN)).</p>
+</table></div>
+<h2 id="cphr_ru-2">Изменение эшелона (§ 13)</h2>
 <div class="tw"><table>
-<thead><tr><th>Жағдай</th><th>Орысша</th><th>English</th></tr></thead>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Тану және көтерілу</td><td>KZR1521, Астана-Контроль, опознаны, набирайте эшелон 350</td><td>KZR1521, Astana Control, identified, climb flight level 350</td></tr>
-<tr><td>Нүктеге дейін төмендеу</td><td>KZR1521, снижайтесь эшелон 240, занять к точке …</td><td>KZR1521, descend flight level 240, to reach by …</td></tr>
-<tr><td>Подходқа беру</td><td>KZR1521, работайте с Астана-Подход 124,600</td><td>KZR1521, contact Astana Approach 124.600</td></tr>
-<tr><td>Мах саны</td><td>KZR1521, доложите число Маха / сохраняйте число Маха 0,78 или меньше</td><td>KZR1521, report Mach number / maintain Mach point seven eight or less</td></tr>
-<tr><td>RVSM жоғалту</td><td>Пилот: «Не могу выдерживать RVSM из-за отказа оборудования» → Диспетчер: «KZR1521, понял, снижайтесь эшелон 280» (или интервал 2000 футов)</td><td>Pilot: "Unable RVSM due equipment" → ATC: "KZR1521, roger, descend flight level 280" (or 2000 ft separation)</td></tr>
+<tr>
+<td>Запрос экипажа</td>
+<td>Пилот: Казах 411, прошу эшелон 380</td>
+<td>Pilot: Kazakh 411, request FL380</td>
+</tr>
+<tr>
+<td>Набор</td>
+<td>Казах 411, набирайте эшелон 380</td>
+<td>Kazakh 411, climb FL380</td>
+</tr>
+<tr>
+<td>Ожидать</td>
+<td>Казах 411, сохраняйте эшелон 360, ожидайте набор через 10 минут</td>
+<td>Kazakh 411, maintain FL360, expect higher in 10 minutes</td>
+</tr>
+<tr>
+<td>Набор после точки (VATSIM)</td>
+<td>Казах 411, после пролёта RAVEG набирайте эшелон 380</td>
+<td>Kazakh 411, after passing RAVEG climb FL380</td>
+</tr>
+<tr>
+<td>Занять к точке (VATSIM)</td>
+<td>Казах 411, снижайтесь до эшелона 250 к DOSOR</td>
+<td>Kazakh 411, descend to reach FL250 by DOSOR</td>
+</tr>
+<tr>
+<td>Вертикальная скорость (VATSIM)</td>
+<td>Казах 411, снижайтесь эшелон 320 с вертикальной скоростью 2000 футов в минуту или больше</td>
+<td>Kazakh 411, descend FL320 at 2000 feet per minute or greater</td>
+</tr>
+<tr>
+<td>Ускорить (VATSIM)</td>
+<td>Казах 411, ускорьте снижение до эшелона 320</td>
+<td>Kazakh 411, expedite descent FL320</td>
+</tr>
+<tr>
+<td>Доклад занятия</td>
+<td>Казах 411, занятие эшелона 320 доложите</td>
+<td>Kazakh 411, report reaching FL320</td>
+</tr>
+<tr>
+<td>Информация о встречном</td>
+<td>Казах 411, встречный B737, эшелон 330, удаление 25 миль</td>
+<td>Kazakh 411, traffic B737, opposite direction, FL330, 25 miles</td>
+</tr>
 </tbody>
-</table></div></article>
-</section>
-<section class="pane wide" data-doc="cphr" data-lang="en" hidden>
-<article class="prose"><p>ACC phraseology for <code>UACC_CTR</code> (Astana FIR (UACN)).</p>
+</table></div>
+<h2 id="cphr_ru-3">Транзит и доклады (§ 16, п. 185)</h2>
 <div class="tw"><table>
-<thead><tr><th>Situation</th><th>Russian</th><th>English</th></tr></thead>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Identification & climb</td><td>KZR1521, Астана-Контроль, опознаны, набирайте эшелон 350</td><td>KZR1521, Astana Control, identified, climb flight level 350</td></tr>
-<tr><td>Descent to reach by waypoint</td><td>KZR1521, снижайтесь эшелон 240, занять к точке …</td><td>KZR1521, descend flight level 240, to reach by …</td></tr>
-<tr><td>Transfer to Approach</td><td>KZR1521, работайте с Астана-Подход 124,600</td><td>KZR1521, contact Astana Approach 124.600</td></tr>
-<tr><td>Mach number control</td><td>KZR1521, доложите число Маха / сохраняйте число Маха 0,78 или меньше</td><td>KZR1521, report Mach number / maintain Mach point seven eight or less</td></tr>
-<tr><td>Loss of RVSM</td><td>Пилот: «Не могу выдерживать RVSM из-за отказа оборудования» → Диспетчер: «KZR1521, понял, снижайтесь эшелон 280» (или интервал 2000 футов)</td><td>Pilot: "Unable RVSM due equipment" → ATC: "KZR1521, roger, descend flight level 280" (or 2000 ft separation)</td></tr>
+<tr>
+<td>Вход в район</td>
+<td>Пилот: Астана-Контроль, Казах 411, эшелон 350</td>
+<td>Pilot: Astana Control, Kazakh 411, FL350</td>
+</tr>
+<tr>
+<td>Опознание на трассе</td>
+<td>Казах 411, Астана-Контроль, опознаны, на трассе, сохраняйте эшелон 350</td>
+<td>Kazakh 411, Astana Control, identified, on track, maintain FL350</td>
+</tr>
+<tr>
+<td>Прямой</td>
+<td>Казах 411, разрешаю следовать на NIMAG</td>
+<td>Kazakh 411, cleared direct NIMAG</td>
+</tr>
+<tr>
+<td>Доклад о пункте</td>
+<td>Казах 411, RAVEG доложите</td>
+<td>Kazakh 411, report RAVEG</td>
+</tr>
+<tr>
+<td>Техника числа Маха (VATSIM)</td>
+<td>Казах 411, выдерживайте Мах 0,78</td>
+<td>Kazakh 411, maintain Mach 0.78</td>
+</tr>
+<tr>
+<td>Передача соседу</td>
+<td>Казах 411, работайте с Шымкент-Контроль 123,7</td>
+<td>Kazakh 411, contact Shymkent Control 123,7</td>
+</tr>
+<tr>
+<td>Соседа нет в сети (VATSIM)</td>
+<td>Казах 411, обслуживание по локатору завершено, свободная связь, до свидания</td>
+<td>Kazakh 411, radar service terminated, monitor UNICOM 122.8, goodbye</td>
+</tr>
 </tbody>
-</table></div></article>
-</section>
-<section class="pane" data-doc="cexam" data-lang="ru" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cexam_ru-1">Чек-лист готовности к C1 (РПИ Астана (UACN))</a></li></ol></nav>
-<article class="prose"><h2 id="cexam_ru-1">Чек-лист готовности к C1 (РПИ Астана (UACN))</h2>
-<ul class="checklist" data-k="kz-uacc-ctr-exam">
-<li><label><input type="checkbox"> Знаю секторы, частоты и границы РПИ Астана (UACN) (класс C: FL120–FL510).</label></li>
-<li><label><input type="checkbox"> Знаю смежные РПИ, правила пересечения границ и RVSM.</label></li>
-<li><label><input type="checkbox"> Прошёл <a href="test/">тест UACC-C1V1</a> (≥ 80 %).</label></li>
+</table></div>
+<h2 id="cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</h2>
+<p>Экипаж на входе в район аэродрома посадки сообщает место входа и время, эшелон и расчётное время прибытия; диспетчер — ожидаемый STAR, ВПП и снижение.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Кто</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>186</td>
+<td>Пилот</td>
+<td>Астана-Контроль, Казах 411, MIKNO 12, эшелон 340, прибытие Астана 35</td>
+<td>Astana Control, Kazakh 411, MIKNO 12, FL340, estimating Astana 35</td>
+</tr>
+<tr>
+<td>188</td>
+<td>CTR</td>
+<td>Казах 411, опознаны, ожидайте MIKNO 2W, ВПП 08 Левая, снижайтесь эшелон 200</td>
+<td>Kazakh 411, identified, expect MIKNO 2W arrival RWY 08 Left, descend FL200</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, ожидайте снижение через 5 минут</td>
+<td>Kazakh 411, expect descent in 5 minutes</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR (VATSIM)</td>
+<td>Казах 411, по готовности снижайтесь эшелон 200</td>
+<td>Kazakh 411, when ready descend FL200</td>
+</tr>
+<tr>
+<td>189</td>
+<td>CTR</td>
+<td>Казах 411, сообщите ваш минимум, остаток топлива и запасной</td>
+<td>Kazakh 411, report your minima, endurance and alternate</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, работайте с Астана-Подход 119,4</td>
+<td>Kazakh 411, contact Astana Approach 119,4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-5">RVSM (§ 45)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>210</td>
+<td>Запрос допуска</td>
+<td>Казах 411, Астана-Контроль, подтвердите допуск к RVSM</td>
+<td>Kazakh 411, Astana Control, confirm RVSM approved</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Допущен</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM допущен</td>
+<td>Pilot: Astana Control, Kazakh 411, affirm RVSM</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Не допущен</td>
+<td>Казах 411, вход в зону RVSM запрещаю, сохраняйте эшелон 280</td>
+<td>Kazakh 411, unable to issue clearance into RVSM airspace, maintain FL280</td>
+</tr>
+<tr>
+<td>213</td>
+<td>Доклад о статусе</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM не допущен, тренировка</td>
+<td>Pilot: Astana Control, Kazakh 411, negative RVSM, training flight</td>
+</tr>
+<tr>
+<td>214</td>
+<td>Отказ оборудования</td>
+<td>Пилот: Астана-Контроль, Казах 411, не могу выдерживать RVSM из-за отказа оборудования</td>
+<td>Pilot: Astana Control, Kazakh 411, unable RVSM due equipment</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Ответ диспетчера (VATSIM)</td>
+<td>Казах 411, понял, снижайтесь эшелон 280</td>
+<td>Kazakh 411, roger, descend FL280</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Выход на трассу</td>
+<td>Казах 411, вход на трассу L139 в RAVEG разрешаю, эшелон 120, RAVEG доложите</td>
+<td>Kazakh 411, cleared to join L139 at RAVEG, FL120, report RAVEG</td>
+</tr>
+<tr>
+<td>Сход с трассы</td>
+<td>Казах 411, сход с трассы в RAVEG разрешаю, далее на Андижан</td>
+<td>Kazakh 411, cleared to leave the airway at RAVEG, then direct Andizhan</td>
+</tr>
+<tr>
+<td>Пересечение трассы</td>
+<td>Казах 411, пересечение трассы M168 в районе RAVEG на эшелоне 90 разрешаю</td>
+<td>Kazakh 411, cleared to cross M168 at RAVEG at FL90</td>
+</tr>
+</tbody>
+</table></div>
+<p>RAVEG в примерах — точка из Правила полётов ГА РК, привязка к трассам условная. На сессиях используйте реальные точки с карты.</p>
+<h2 id="cphr_ru-7">Источники</h2>
+<ul>
+<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00: § 13, 16, 37, 38, 41–43, 45</li>
+<li>ICAO Doc 4444 PANS-ATM, гл. 12 — вариант VATSIM; официальный русский текст этих фраз — в Руководстве eAIP РК, гл. 12</li>
+<li><a class="xref" href="#local" data-x="cloc">Местные процедуры Астана-Контроль</a>: частоты, соседи, точки</li>
 </ul>
-<p style="margin-top:20px"><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Пройти тест UACC-C1V1 →</a></p></article>
-</section>
+<p>Борта, эшелоны и время в примерах — учебные.</p></article></section>
+<section class="pane wide" data-doc="cphr" data-lang="kk" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cphr_ru-1">Вылет: первая связь и набор (п. 184)</a></li><li><a href="#cphr_ru-2">Изменение эшелона (§ 13)</a></li><li><a href="#cphr_ru-3">Транзит и доклады (§ 16, п. 185)</a></li><li><a href="#cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</a></li><li><a href="#cphr_ru-5">RVSM (§ 45)</a></li><li><a href="#cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</a></li><li><a href="#cphr_ru-7">Источники</a></li></ol></nav>
+<article class="prose"><p>Стандартный радиообмен Астана-Контроль на русском и английском по Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» (AR-ANS-016). В скобках — пункт этих правил. Где в Правила полётов ГА РК нужной фразы нет, дан вариант VATSIM по ICAO Doc 4444 (гл. 12) с пометкой «VATSIM». Позывной борта в примерах — «Казах 411» / «Kazakh 411». Фразеология опознавания, векторения, скорости и аварийных ситуаций — во фразеологии APP (S3).</p>
+<h2 id="cphr_ru-1">Вылет: первая связь и набор (п. 184)</h2>
+<p>Экипаж сообщает: пересекаемый эшелон, заданный эшелон, очередной пункт и расчётное время.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Пилот</td>
+<td>Астана-Контроль, Казах 411, пересекаю эшелон 170, в наборе эшелон 190, BAMUT 42</td>
+<td>Astana Control, Kazakh 411, passing FL170, climbing FL190, estimating BAMUT 42</td>
+</tr>
+<tr>
+<td>CTR</td>
+<td>Казах 411, Астана-Контроль, опознаны, набирайте эшелон 360</td>
+<td>Kazakh 411, Astana Control, identified, climb FL360</td>
+</tr>
+<tr>
+<td>Пилот</td>
+<td>Набираю эшелон 360, Казах 411</td>
+<td>Climbing FL360, Kazakh 411</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-2">Изменение эшелона (§ 13)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Запрос экипажа</td>
+<td>Пилот: Казах 411, прошу эшелон 380</td>
+<td>Pilot: Kazakh 411, request FL380</td>
+</tr>
+<tr>
+<td>Набор</td>
+<td>Казах 411, набирайте эшелон 380</td>
+<td>Kazakh 411, climb FL380</td>
+</tr>
+<tr>
+<td>Ожидать</td>
+<td>Казах 411, сохраняйте эшелон 360, ожидайте набор через 10 минут</td>
+<td>Kazakh 411, maintain FL360, expect higher in 10 minutes</td>
+</tr>
+<tr>
+<td>Набор после точки (VATSIM)</td>
+<td>Казах 411, после пролёта RAVEG набирайте эшелон 380</td>
+<td>Kazakh 411, after passing RAVEG climb FL380</td>
+</tr>
+<tr>
+<td>Занять к точке (VATSIM)</td>
+<td>Казах 411, снижайтесь до эшелона 250 к DOSOR</td>
+<td>Kazakh 411, descend to reach FL250 by DOSOR</td>
+</tr>
+<tr>
+<td>Вертикальная скорость (VATSIM)</td>
+<td>Казах 411, снижайтесь эшелон 320 с вертикальной скоростью 2000 футов в минуту или больше</td>
+<td>Kazakh 411, descend FL320 at 2000 feet per minute or greater</td>
+</tr>
+<tr>
+<td>Ускорить (VATSIM)</td>
+<td>Казах 411, ускорьте снижение до эшелона 320</td>
+<td>Kazakh 411, expedite descent FL320</td>
+</tr>
+<tr>
+<td>Доклад занятия</td>
+<td>Казах 411, занятие эшелона 320 доложите</td>
+<td>Kazakh 411, report reaching FL320</td>
+</tr>
+<tr>
+<td>Информация о встречном</td>
+<td>Казах 411, встречный B737, эшелон 330, удаление 25 миль</td>
+<td>Kazakh 411, traffic B737, opposite direction, FL330, 25 miles</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-3">Транзит и доклады (§ 16, п. 185)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вход в район</td>
+<td>Пилот: Астана-Контроль, Казах 411, эшелон 350</td>
+<td>Pilot: Astana Control, Kazakh 411, FL350</td>
+</tr>
+<tr>
+<td>Опознание на трассе</td>
+<td>Казах 411, Астана-Контроль, опознаны, на трассе, сохраняйте эшелон 350</td>
+<td>Kazakh 411, Astana Control, identified, on track, maintain FL350</td>
+</tr>
+<tr>
+<td>Прямой</td>
+<td>Казах 411, разрешаю следовать на NIMAG</td>
+<td>Kazakh 411, cleared direct NIMAG</td>
+</tr>
+<tr>
+<td>Доклад о пункте</td>
+<td>Казах 411, RAVEG доложите</td>
+<td>Kazakh 411, report RAVEG</td>
+</tr>
+<tr>
+<td>Техника числа Маха (VATSIM)</td>
+<td>Казах 411, выдерживайте Мах 0,78</td>
+<td>Kazakh 411, maintain Mach 0.78</td>
+</tr>
+<tr>
+<td>Передача соседу</td>
+<td>Казах 411, работайте с Шымкент-Контроль 123,7</td>
+<td>Kazakh 411, contact Shymkent Control 123,7</td>
+</tr>
+<tr>
+<td>Соседа нет в сети (VATSIM)</td>
+<td>Казах 411, обслуживание по локатору завершено, свободная связь, до свидания</td>
+<td>Kazakh 411, radar service terminated, monitor UNICOM 122.8, goodbye</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</h2>
+<p>Экипаж на входе в район аэродрома посадки сообщает место входа и время, эшелон и расчётное время прибытия; диспетчер — ожидаемый STAR, ВПП и снижение.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Кто</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>186</td>
+<td>Пилот</td>
+<td>Астана-Контроль, Казах 411, MIKNO 12, эшелон 340, прибытие Астана 35</td>
+<td>Astana Control, Kazakh 411, MIKNO 12, FL340, estimating Astana 35</td>
+</tr>
+<tr>
+<td>188</td>
+<td>CTR</td>
+<td>Казах 411, опознаны, ожидайте MIKNO 2W, ВПП 08 Левая, снижайтесь эшелон 200</td>
+<td>Kazakh 411, identified, expect MIKNO 2W arrival RWY 08 Left, descend FL200</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, ожидайте снижение через 5 минут</td>
+<td>Kazakh 411, expect descent in 5 minutes</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR (VATSIM)</td>
+<td>Казах 411, по готовности снижайтесь эшелон 200</td>
+<td>Kazakh 411, when ready descend FL200</td>
+</tr>
+<tr>
+<td>189</td>
+<td>CTR</td>
+<td>Казах 411, сообщите ваш минимум, остаток топлива и запасной</td>
+<td>Kazakh 411, report your minima, endurance and alternate</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, работайте с Астана-Подход 119,4</td>
+<td>Kazakh 411, contact Astana Approach 119,4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-5">RVSM (§ 45)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>210</td>
+<td>Запрос допуска</td>
+<td>Казах 411, Астана-Контроль, подтвердите допуск к RVSM</td>
+<td>Kazakh 411, Astana Control, confirm RVSM approved</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Допущен</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM допущен</td>
+<td>Pilot: Astana Control, Kazakh 411, affirm RVSM</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Не допущен</td>
+<td>Казах 411, вход в зону RVSM запрещаю, сохраняйте эшелон 280</td>
+<td>Kazakh 411, unable to issue clearance into RVSM airspace, maintain FL280</td>
+</tr>
+<tr>
+<td>213</td>
+<td>Доклад о статусе</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM не допущен, тренировка</td>
+<td>Pilot: Astana Control, Kazakh 411, negative RVSM, training flight</td>
+</tr>
+<tr>
+<td>214</td>
+<td>Отказ оборудования</td>
+<td>Пилот: Астана-Контроль, Казах 411, не могу выдерживать RVSM из-за отказа оборудования</td>
+<td>Pilot: Astana Control, Kazakh 411, unable RVSM due equipment</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Ответ диспетчера (VATSIM)</td>
+<td>Казах 411, понял, снижайтесь эшелон 280</td>
+<td>Kazakh 411, roger, descend FL280</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>По-русски</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Выход на трассу</td>
+<td>Казах 411, вход на трассу L139 в RAVEG разрешаю, эшелон 120, RAVEG доложите</td>
+<td>Kazakh 411, cleared to join L139 at RAVEG, FL120, report RAVEG</td>
+</tr>
+<tr>
+<td>Сход с трассы</td>
+<td>Казах 411, сход с трассы в RAVEG разрешаю, далее на Андижан</td>
+<td>Kazakh 411, cleared to leave the airway at RAVEG, then direct Andizhan</td>
+</tr>
+<tr>
+<td>Пересечение трассы</td>
+<td>Казах 411, пересечение трассы M168 в районе RAVEG на эшелоне 90 разрешаю</td>
+<td>Kazakh 411, cleared to cross M168 at RAVEG at FL90</td>
+</tr>
+</tbody>
+</table></div>
+<p>RAVEG в примерах — точка из Правила полётов ГА РК, привязка к трассам условная. На сессиях используйте реальные точки с карты.</p>
+<h2 id="cphr_ru-7">Источники</h2>
+<ul>
+<li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016, ред. 01/00: § 13, 16, 37, 38, 41–43, 45</li>
+<li>ICAO Doc 4444 PANS-ATM, гл. 12 — вариант VATSIM; официальный русский текст этих фраз — в Руководстве eAIP РК, гл. 12</li>
+<li><a class="xref" href="#local" data-x="cloc">Местные процедуры Астана-Контроль</a>: частоты, соседи, точки</li>
+</ul>
+<p>Борта, эшелоны и время в примерах — учебные.</p></article></section>
+<section class="pane wide" data-doc="cphr" data-lang="en" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#cphr_en-1">Departure: initial call and climb (item 184)</a></li><li><a href="#cphr_en-2">Level changes (§ 13)</a></li><li><a href="#cphr_en-3">Transit and reports (§ 16, item 185)</a></li><li><a href="#cphr_en-4">Arrival: information and descent (items 186–190)</a></li><li><a href="#cphr_en-5">RVSM (§ 45)</a></li><li><a href="#cphr_en-6">Airways and off-airway flights (§ 41–43)</a></li><li><a href="#cphr_en-7">Sources</a></li></ol></nav>
+<article class="prose"><p>Standard Astana Control radio exchanges in Russian and English per AP RUz «Radiotelephony in civil aviation» (AR-ANS-016). Item numbers of those rules are in brackets. Where AP RUz has no phrase for a case, a VATSIM variant per ICAO Doc 4444 (ch. 12) is given, marked «VATSIM». The callsign in the examples is «Казах 411» / «Kazakh 411». Phraseology for identification, vectoring, speed and emergencies is in the APP (S3) phraseology.</p>
+<h2 id="cphr_en-1">Departure: initial call and climb (item 184)</h2>
+<p>The crew reports: level passing, cleared level, next point and estimate.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot</td>
+<td>Астана-Контроль, Казах 411, пересекаю эшелон 170, в наборе эшелон 190, BAMUT 42</td>
+<td>Astana Control, Kazakh 411, passing FL170, climbing FL190, estimating BAMUT 42</td>
+</tr>
+<tr>
+<td>CTR</td>
+<td>Казах 411, Астана-Контроль, опознаны, набирайте эшелон 360</td>
+<td>Kazakh 411, Astana Control, identified, climb FL360</td>
+</tr>
+<tr>
+<td>Pilot</td>
+<td>Набираю эшелон 360, Казах 411</td>
+<td>Climbing FL360, Kazakh 411</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_en-2">Level changes (§ 13)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crew request</td>
+<td>Пилот: Казах 411, прошу эшелон 380</td>
+<td>Pilot: Kazakh 411, request FL380</td>
+</tr>
+<tr>
+<td>Climb</td>
+<td>Казах 411, набирайте эшелон 380</td>
+<td>Kazakh 411, climb FL380</td>
+</tr>
+<tr>
+<td>Wait</td>
+<td>Казах 411, сохраняйте эшелон 360, ожидайте набор через 10 минут</td>
+<td>Kazakh 411, maintain FL360, expect higher in 10 minutes</td>
+</tr>
+<tr>
+<td>Climb after a point (VATSIM)</td>
+<td>Казах 411, после пролёта RAVEG набирайте эшелон 380</td>
+<td>Kazakh 411, after passing RAVEG climb FL380</td>
+</tr>
+<tr>
+<td>Reach by a point (VATSIM)</td>
+<td>Казах 411, снижайтесь до эшелона 250 к DOSOR</td>
+<td>Kazakh 411, descend to reach FL250 by DOSOR</td>
+</tr>
+<tr>
+<td>Vertical rate (VATSIM)</td>
+<td>Казах 411, снижайтесь эшелон 320 с вертикальной скоростью 2000 футов в минуту или больше</td>
+<td>Kazakh 411, descend FL320 at 2000 feet per minute or greater</td>
+</tr>
+<tr>
+<td>Expedite (VATSIM)</td>
+<td>Казах 411, ускорьте снижение до эшелона 320</td>
+<td>Kazakh 411, expedite descent FL320</td>
+</tr>
+<tr>
+<td>Report reaching</td>
+<td>Казах 411, занятие эшелона 320 доложите</td>
+<td>Kazakh 411, report reaching FL320</td>
+</tr>
+<tr>
+<td>Opposite traffic information</td>
+<td>Казах 411, встречный B737, эшелон 330, удаление 25 миль</td>
+<td>Kazakh 411, traffic B737, opposite direction, FL330, 25 miles</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_en-3">Transit and reports (§ 16, item 185)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entering the area</td>
+<td>Пилот: Астана-Контроль, Казах 411, эшелон 350</td>
+<td>Pilot: Astana Control, Kazakh 411, FL350</td>
+</tr>
+<tr>
+<td>Identification on the airway</td>
+<td>Казах 411, Астана-Контроль, опознаны, на трассе, сохраняйте эшелон 350</td>
+<td>Kazakh 411, Astana Control, identified, on track, maintain FL350</td>
+</tr>
+<tr>
+<td>Direct</td>
+<td>Казах 411, разрешаю следовать на NIMAG</td>
+<td>Kazakh 411, cleared direct NIMAG</td>
+</tr>
+<tr>
+<td>Position report</td>
+<td>Казах 411, RAVEG доложите</td>
+<td>Kazakh 411, report RAVEG</td>
+</tr>
+<tr>
+<td>Mach number technique (VATSIM)</td>
+<td>Казах 411, выдерживайте Мах 0,78</td>
+<td>Kazakh 411, maintain Mach 0.78</td>
+</tr>
+<tr>
+<td>Handover to the neighbour</td>
+<td>Казах 411, работайте с Шымкент-Контроль 123,7</td>
+<td>Kazakh 411, contact Shymkent Control 123,7</td>
+</tr>
+<tr>
+<td>Neighbour offline (VATSIM)</td>
+<td>Казах 411, обслуживание по локатору завершено, свободная связь, до свидания</td>
+<td>Kazakh 411, radar service terminated, monitor UNICOM 122.8, goodbye</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_en-4">Arrival: information and descent (items 186–190)</h2>
+<p>On entering the area of the destination the crew reports the entry point and time, level and estimate; the controller gives the expected STAR, runway and descent.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Who</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>186</td>
+<td>Pilot</td>
+<td>Астана-Контроль, Казах 411, MIKNO 12, эшелон 340, прибытие Астана 35</td>
+<td>Astana Control, Kazakh 411, MIKNO 12, FL340, estimating Astana 35</td>
+</tr>
+<tr>
+<td>188</td>
+<td>CTR</td>
+<td>Казах 411, опознаны, ожидайте MIKNO 2W, ВПП 08 Левая, снижайтесь эшелон 200</td>
+<td>Kazakh 411, identified, expect MIKNO 2W arrival RWY 08 Left, descend FL200</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, ожидайте снижение через 5 минут</td>
+<td>Kazakh 411, expect descent in 5 minutes</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR (VATSIM)</td>
+<td>Казах 411, по готовности снижайтесь эшелон 200</td>
+<td>Kazakh 411, when ready descend FL200</td>
+</tr>
+<tr>
+<td>189</td>
+<td>CTR</td>
+<td>Казах 411, сообщите ваш минимум, остаток топлива и запасной</td>
+<td>Kazakh 411, report your minima, endurance and alternate</td>
+</tr>
+<tr>
+<td>—</td>
+<td>CTR</td>
+<td>Казах 411, работайте с Астана-Подход 119,4</td>
+<td>Kazakh 411, contact Astana Approach 119,4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_en-5">RVSM (§ 45)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Situation</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>210</td>
+<td>Approval check</td>
+<td>Казах 411, Астана-Контроль, подтвердите допуск к RVSM</td>
+<td>Kazakh 411, Astana Control, confirm RVSM approved</td>
+</tr>
+<tr>
+<td>211</td>
+<td>Approved</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM допущен</td>
+<td>Pilot: Astana Control, Kazakh 411, affirm RVSM</td>
+</tr>
+<tr>
+<td>212</td>
+<td>Not approved</td>
+<td>Казах 411, вход в зону RVSM запрещаю, сохраняйте эшелон 280</td>
+<td>Kazakh 411, unable to issue clearance into RVSM airspace, maintain FL280</td>
+</tr>
+<tr>
+<td>213</td>
+<td>Status report</td>
+<td>Пилот: Астана-Контроль, Казах 411, к RVSM не допущен, тренировка</td>
+<td>Pilot: Astana Control, Kazakh 411, negative RVSM, training flight</td>
+</tr>
+<tr>
+<td>214</td>
+<td>Equipment failure</td>
+<td>Пилот: Астана-Контроль, Казах 411, не могу выдерживать RVSM из-за отказа оборудования</td>
+<td>Pilot: Astana Control, Kazakh 411, unable RVSM due equipment</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Controller reply (VATSIM)</td>
+<td>Казах 411, понял, снижайтесь эшелон 280</td>
+<td>Kazakh 411, roger, descend FL280</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cphr_en-6">Airways and off-airway flights (§ 41–43)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Russian</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joining an airway</td>
+<td>Казах 411, вход на трассу L139 в RAVEG разрешаю, эшелон 120, RAVEG доложите</td>
+<td>Kazakh 411, cleared to join L139 at RAVEG, FL120, report RAVEG</td>
+</tr>
+<tr>
+<td>Leaving an airway</td>
+<td>Казах 411, сход с трассы в RAVEG разрешаю, далее на Андижан</td>
+<td>Kazakh 411, cleared to leave the airway at RAVEG, then direct Andizhan</td>
+</tr>
+<tr>
+<td>Crossing an airway</td>
+<td>Казах 411, пересечение трассы M168 в районе RAVEG на эшелоне 90 разрешаю</td>
+<td>Kazakh 411, cleared to cross M168 at RAVEG at FL90</td>
+</tr>
+</tbody>
+</table></div>
+<p>RAVEG in the examples is a point from AP RUz; its link to the airways is notional. In sessions use real points from the chart.</p>
+<h2 id="cphr_en-7">Sources</h2>
+<ul>
+<li>AP RUz «Radiotelephony in civil aviation», AR-ANS-016, ed. 01/00: § 13, 16, 37, 38, 41–43, 45</li>
+<li>ICAO Doc 4444 PANS-ATM, ch. 12 — VATSIM variant; the official Russian text of these phrases is in chapter 12 of the eAIP РК manual</li>
+<li><a class="xref" href="#local" data-x="cloc">Astana Control local procedures</a>: frequencies, neighbours, points</li>
+</ul>
+<p>Aircraft, levels and times in the examples are for training only.</p></article></section>
+<section class="pane" data-doc="cexam" data-lang="ru" hidden>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cexam_ru-1">Теория: 9 тем (п. 6.2)</a></li><li><a href="#cexam_ru-2">Практика: что проверяют</a></li><li><a href="#cexam_ru-3">Перед экзаменом</a></li><li><a href="#cexam_ru-4">После экзамена</a></li></ol></nav>
+<article class="prose"><p>Чек-лист подготовки к экзамену на рейтинг C1 (Астана-Контроль, UACN_CTR) по Приложению 1 VATRUS, п. 6.2, и Приложению 2. Отметьте тему, когда можете объяснить её без конспекта и показать на тренажёре.</p>
+<h2 id="cexam_ru-1">Теория: 9 тем (п. 6.2)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Тема</th>
+<th>Что нужно уметь</th>
+<th>Готово</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Подключение к сети на позиции РДЦ</td>
+<td>Настроить клиент, Facility Center, видимость (Range) не более 600 NM, ATIS/контроллерскую информацию, частоту 134,600</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Назначение РДЦ</td>
+<td>Объяснить, за что отвечает Контроль: трассы, эшелоны FL190–510 и ниже вне TMA, транзит, передача APP и соседям</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Технология работы диспетчера РДЦ</td>
+<td>Порядок приёма и передачи бортов, координация с APP и соседними РДЦ, работа сверху вниз (top-down)</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Фразеология</td>
+<td>Первая связь, изменение эшелона, прямой, доклады, RVSM, передача на APP 119,4 и соседей</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Чтение маршрутных карт</td>
+<td>Найти трассу, точку, MEA/MOCA, направление и разрешённые эшелоны на карте ENRC</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Особенности РДЦ Астана</td>
+<td>Секторы 1UL/2UL/3UL/TC4, вертикальная структура, ограничения начальных точек STAR, отказ связи</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Пересечение государственной границы</td>
+<td>Пункты входа/выхода, соседи (Шымкент, Алматы, Ашхабад, Душанбе, Бишкек), передача и координация</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Эшелонирование, RVSM</td>
+<td>Вертикальные интервалы 1000/2000 ft, полукруговое правило, борт без допуска к RVSM, продольные интервалы на трассе</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Расчёт интервала при пересечении занятого эшелона</td>
+<td>Формула D = МИН + Vсбл × (t + tреакц), решить задачу за 1–2 минуты</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cexam_ru-2">Практика: что проверяют</h2>
+<ul>
+<li>Опознание и обслуживание транзитных бортов на трассах L139, M168, L163, N147</li>
+<li>Набор после вылета из Астаны и передача Контролю от APP с соблюдением ограничений</li>
+<li>Снижение прилетающих к начальным точкам STAR (DOSOR, MIKNO, NIMAG, DIBAD, KUFIM, OGRIP, TISIB, LEPVO) на нужном эшелоне</li>
+<li>Пересечение встречных и попутных бортов без нарушения интервала</li>
+<li>Координация с соседями и APP, работа при отсутствии соседа в сети</li>
+<li>Нестандартные ситуации: отказ связи (7600), бедствие (7700), борт без RVSM</li>
+</ul>
+<h2 id="cexam_ru-3">Перед экзаменом</h2>
+<ol>
+<li>Повторите <a class="xref" href="#materials" data-x="cmat">«CTR. Учебные материалы»</a> и <a class="xref" href="#local" data-x="cloc">«CTR. Местные процедуры Астана-Контроль»</a>.</li>
+<li>Отработайте фразеологию по <a class="xref" href="#phraseology" data-x="cphr">«CTR. Фразеология (UACN)»</a> на русском и английском.</li>
+<li>Решите 3–4 задачи на расчёт интервала с разными скоростями сближения.</li>
+<li>Пройдите <a href="test/">тест самопроверки C1-V1</a> на сайте курса.</li>
+</ol>
+<h2 id="cexam_ru-4">После экзамена</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.3</td>
+<td>Не менее 3 тренировочных сессий с инструктором продолжительностью не менее 6 часов в сумме</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>После выполнения минимума практических сессий — соло-допуск на РДЦ</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>Проверка на рабочем месте — не ранее чем через 50 часов работы на РДЦ и 2 календарных месяца с даты первого соло-допуска</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Практический экзамен C1: не менее 2 часов, не менее 15 вылетов и 15 прилётов</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Комиссия из 3 инструкторов, один из них — из другого подразделения</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Если одновременно на управлении более 15 ВС, по единогласному решению комиссии допускается подключить нижестоящие позиции DEL, GND и TWR</td>
+</tr>
+</tbody>
+</table></div>
+<p>Теоретический экзамен (Приложение № 2, п. 2.2) — устный, в Discord, по темам из таблицы выше. Комиссия — три инструктора. Каждый вопрос оценивается по пятибалльной шкале; экзамен сдан, если нет оценок «1» и «2» и средний балл не ниже 4,0. Можно пользоваться нормативными документами, но ответ нужно объяснить самостоятельно. Даты уточняйте у инструктора подразделения.</p></article></section>
 <section class="pane" data-doc="cexam" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Мазмұны</p><ol><li><a href="#cexam_kk-1">C1 дайындық (Астана РПИ (UACN))</a></li></ol></nav>
-<article class="prose"><h2 id="cexam_kk-1">C1 дайындық (Астана РПИ (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">UACC-C1V1 тестін тапсыру →</a></p></article>
-</section>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cexam_ru-1">Теория: 9 тем (п. 6.2)</a></li><li><a href="#cexam_ru-2">Практика: что проверяют</a></li><li><a href="#cexam_ru-3">Перед экзаменом</a></li><li><a href="#cexam_ru-4">После экзамена</a></li></ol></nav>
+<article class="prose"><p>Чек-лист подготовки к экзамену на рейтинг C1 (Астана-Контроль, UACN_CTR) по Приложению 1 VATRUS, п. 6.2, и Приложению 2. Отметьте тему, когда можете объяснить её без конспекта и показать на тренажёре.</p>
+<h2 id="cexam_ru-1">Теория: 9 тем (п. 6.2)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Тема</th>
+<th>Что нужно уметь</th>
+<th>Готово</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Подключение к сети на позиции РДЦ</td>
+<td>Настроить клиент, Facility Center, видимость (Range) не более 600 NM, ATIS/контроллерскую информацию, частоту 134,600</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Назначение РДЦ</td>
+<td>Объяснить, за что отвечает Контроль: трассы, эшелоны FL190–510 и ниже вне TMA, транзит, передача APP и соседям</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Технология работы диспетчера РДЦ</td>
+<td>Порядок приёма и передачи бортов, координация с APP и соседними РДЦ, работа сверху вниз (top-down)</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Фразеология</td>
+<td>Первая связь, изменение эшелона, прямой, доклады, RVSM, передача на APP 119,4 и соседей</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Чтение маршрутных карт</td>
+<td>Найти трассу, точку, MEA/MOCA, направление и разрешённые эшелоны на карте ENRC</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Особенности РДЦ Астана</td>
+<td>Секторы 1UL/2UL/3UL/TC4, вертикальная структура, ограничения начальных точек STAR, отказ связи</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Пересечение государственной границы</td>
+<td>Пункты входа/выхода, соседи (Шымкент, Алматы, Ашхабад, Душанбе, Бишкек), передача и координация</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Эшелонирование, RVSM</td>
+<td>Вертикальные интервалы 1000/2000 ft, полукруговое правило, борт без допуска к RVSM, продольные интервалы на трассе</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Расчёт интервала при пересечении занятого эшелона</td>
+<td>Формула D = МИН + Vсбл × (t + tреакц), решить задачу за 1–2 минуты</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cexam_ru-2">Практика: что проверяют</h2>
+<ul>
+<li>Опознание и обслуживание транзитных бортов на трассах L139, M168, L163, N147</li>
+<li>Набор после вылета из Астаны и передача Контролю от APP с соблюдением ограничений</li>
+<li>Снижение прилетающих к начальным точкам STAR (DOSOR, MIKNO, NIMAG, DIBAD, KUFIM, OGRIP, TISIB, LEPVO) на нужном эшелоне</li>
+<li>Пересечение встречных и попутных бортов без нарушения интервала</li>
+<li>Координация с соседями и APP, работа при отсутствии соседа в сети</li>
+<li>Нестандартные ситуации: отказ связи (7600), бедствие (7700), борт без RVSM</li>
+</ul>
+<h2 id="cexam_ru-3">Перед экзаменом</h2>
+<ol>
+<li>Повторите <a class="xref" href="#materials" data-x="cmat">«CTR. Учебные материалы»</a> и <a class="xref" href="#local" data-x="cloc">«CTR. Местные процедуры Астана-Контроль»</a>.</li>
+<li>Отработайте фразеологию по <a class="xref" href="#phraseology" data-x="cphr">«CTR. Фразеология (UACN)»</a> на русском и английском.</li>
+<li>Решите 3–4 задачи на расчёт интервала с разными скоростями сближения.</li>
+<li>Пройдите <a href="test/">тест самопроверки C1-V1</a> на сайте курса.</li>
+</ol>
+<h2 id="cexam_ru-4">После экзамена</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Требование</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.3</td>
+<td>Не менее 3 тренировочных сессий с инструктором продолжительностью не менее 6 часов в сумме</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>После выполнения минимума практических сессий — соло-допуск на РДЦ</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>Проверка на рабочем месте — не ранее чем через 50 часов работы на РДЦ и 2 календарных месяца с даты первого соло-допуска</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Практический экзамен C1: не менее 2 часов, не менее 15 вылетов и 15 прилётов</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Комиссия из 3 инструкторов, один из них — из другого подразделения</td>
+</tr>
+<tr>
+<td>Прил. 2</td>
+<td>Если одновременно на управлении более 15 ВС, по единогласному решению комиссии допускается подключить нижестоящие позиции DEL, GND и TWR</td>
+</tr>
+</tbody>
+</table></div>
+<p>Теоретический экзамен (Приложение № 2, п. 2.2) — устный, в Discord, по темам из таблицы выше. Комиссия — три инструктора. Каждый вопрос оценивается по пятибалльной шкале; экзамен сдан, если нет оценок «1» и «2» и средний балл не ниже 4,0. Можно пользоваться нормативными документами, но ответ нужно объяснить самостоятельно. Даты уточняйте у инструктора подразделения.</p></article></section>
 <section class="pane" data-doc="cexam" data-lang="en" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#cexam_en-1">C1 Readiness (Astana FIR (UACN))</a></li></ol></nav>
-<article class="prose"><h2 id="cexam_en-1">C1 Readiness (Astana FIR (UACN))</h2><p><a class="btn" href="test/" style="display:inline-block;padding:10px 18px;border-radius:8px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:600">Take UACC-C1V1 Test →</a></p></article>
-</section>
+<nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#cexam_en-1">Theory: 9 topics (item 6.2)</a></li><li><a href="#cexam_en-2">Practical: what is checked</a></li><li><a href="#cexam_en-3">Before the exam</a></li><li><a href="#cexam_en-4">After the exam</a></li></ol></nav>
+<article class="prose"><p>Checklist for the C1 rating exam (Astana Control, UACN_CTR) per VATRUS Annex 1, item 6.2, and Annex 2. Tick a topic when you can explain it without notes and show it on the simulator.</p>
+<h2 id="cexam_en-1">Theory: 9 topics (item 6.2)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Topic</th>
+<th>What you must be able to do</th>
+<th>Ready</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Connecting as an ACC position</td>
+<td>Set up the client, Facility Center, visibility range not more than 600 NM, ATIS/controller info, frequency 134.600</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Role of the ACC</td>
+<td>Explain what Control is responsible for: airways, FL190–510 and lower outside TMAs, transit, handovers to APP and neighbours</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ACC working method</td>
+<td>Accepting and handing over aircraft, coordination with APP and neighbouring ACCs, top-down working</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Phraseology</td>
+<td>Initial call, level changes, directs, reports, RVSM, handover to APP 119.4 and to neighbours</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reading enroute charts</td>
+<td>Find an airway, a point, MEA/MOCA, direction and permitted levels on the ENRC</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Astana ACC specifics</td>
+<td>Sectors 1UL/2UL/3UL/TC4, vertical structure, STAR start-point restrictions, radio failure</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Crossing the state border</td>
+<td>Entry/exit points, neighbours (Shymkent, Aktobe, Ashgabat, Dushanbe, Bishkek), handover and coordination</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Separation, RVSM</td>
+<td>1000/2000 ft vertical, semicircular rule, non-RVSM aircraft, longitudinal intervals on airways</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Interval for crossing an occupied level</td>
+<td>Formula D = MIN + Vclose × (t + treact), solve a problem in 1–2 minutes</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cexam_en-2">Practical: what is checked</h2>
+<ul>
+<li>Identifying and serving transit traffic on L139, M168, L163, N147</li>
+<li>Climb after departure from Astana and APP-to-Control handover within the restrictions</li>
+<li>Descending arrivals to the STAR start points (DOSOR, MIKNO, NIMAG, DIBAD, KUFIM, OGRIP, TISIB, LEPVO) at the right level</li>
+<li>Crossing opposite and same-direction traffic without losing separation</li>
+<li>Coordination with neighbours and APP, working when a neighbour is offline</li>
+<li>Non-standard situations: radio failure (7600), emergency (7700), non-RVSM aircraft</li>
+</ul>
+<h2 id="cexam_en-3">Before the exam</h2>
+<ol>
+<li>Review <a class="xref" href="#materials" data-x="cmat">«CTR. Training materials»</a> and <a class="xref" href="#local" data-x="cloc">«CTR. Astana Control local procedures»</a>.</li>
+<li>Practise the phraseology from <a class="xref" href="#phraseology" data-x="cphr">«CTR. Phraseology (UACN)»</a> in Russian and English.</li>
+<li>Solve 3–4 interval problems with different closing speeds.</li>
+<li>Take the <a href="test/">C1-V1 self-check test</a> on the course site.</li>
+</ol>
+<h2 id="cexam_en-4">After the exam</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.3</td>
+<td>At least 3 training sessions with an instructor, at least 6 hours in total</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td>After completing the minimum practical sessions — a solo endorsement on the ACC</td>
+</tr>
+<tr>
+<td>6.6</td>
+<td>On-the-job check — no earlier than 50 hours of work on the ACC and 2 calendar months since the first solo endorsement</td>
+</tr>
+<tr>
+<td>Annex 2</td>
+<td>C1 practical exam: at least 2 hours, at least 15 departures and 15 arrivals</td>
+</tr>
+<tr>
+<td>Annex 2</td>
+<td>Board of 3 instructors, one of them from another subdivision</td>
+</tr>
+<tr>
+<td>Annex 2</td>
+<td>If more than 15 aircraft are under control at the same time, the board may unanimously allow the lower positions DEL, GND and TWR to be opened</td>
+</tr>
+</tbody>
+</table></div>
+<p>The theory exam (Annex No. 2, item 2.2) is oral, on Discord, on the topics in the table above. The board is three instructors. Each question is marked on a five-point scale; the exam is passed if there are no marks of «1» or «2» and the average is at least 4.0. You may use the regulatory documents, but you must explain the answer yourself. Ask your subdivision instructor for the dates.</p></article></section>
   </main>
 
   <footer data-ru="Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона." data-kk="Тек VATSIM виртуалды желісі үшін. Нақты авиацияда қолдануға болмайды. Материалдар бойынша сұрақтарды нұсқаушыға қойыңыз." data-en="For the VATSIM virtual network only. Not for use in real-world aviation. Ask your instructor any questions about the materials.">Только для виртуальной сети VATSIM. Не использовать в реальной авиации. Вопросы по материалам задавайте инструктору Субдивизиона.</footer>
