@@ -1,0 +1,94 @@
+{
+  "airac": "2612",
+  "effective": "2026-11-26",
+  "source": "https://ans.kz/",
+  "country": "Kazakhstan",
+  "ta_ft": 10000,
+  "tl": "FL120",
+  "firs": {
+    "UACN": {
+      "name_ru": "РПИ Астана",
+      "name_kk": "Астана РПИ",
+      "name_en": "Astana FIR",
+      "ctr_callsign": "UACN_CTR",
+      "ctr_freq": "132.800",
+      "aerodrome": "UACC",
+      "aerodrome_name_ru": "Астана (Нурсултан Назарбаев)",
+      "aerodrome_name_kk": "Астана (Нұрсұлтан Назарбаев)",
+      "aerodrome_name_en": "Astana (Nursultan Nazarbayev)",
+      "runways": [
+        { "id": "04/22", "headings": "039° / 219°", "dimensions_m": "3500 × 45", "surface": "73/F/C/W/T CONC+ASPH", "ils": "04 (IMO 109.500) / 22 (IAK 111.700) — CAT I, II, IIIA" }
+      ],
+      "positions": {
+        "DEL": "129.800",
+        "GND": "119.600",
+        "TWR": "135.500",
+        "R_APP": "120.700",
+        "APP": "124.600",
+        "ATIS_EN": "129.500",
+        "ATIS_RU": "128.300"
+      },
+      "sample_sids": ["BEDKA 1B", "BEDKA 1E", "KOKON 1B"],
+      "sample_stars": ["BEDKA 1M", "KOKON 1M"],
+      "neighbours": ["UAAA", "UAII", "UATT", "USSV", "USTV", "UNOO", "UNNT"]
+    },
+    "UAAA": {
+      "name_ru": "РПИ Алматы",
+      "name_kk": "Алматы РПИ",
+      "name_en": "Almaty FIR",
+      "ctr_callsign": "UAAA_CTR",
+      "ctr_freq": "eAIP / VATRUS",
+      "aerodrome": "UAAA",
+      "aerodrome_name_ru": "Алматы",
+      "aerodrome_name_kk": "Алматы",
+      "aerodrome_name_en": "Almaty",
+      "rwy_spacing_m": 209,
+      "runways": [
+        { "id": "05L/23R", "headings": "050° / 230°", "dimensions_m": "4500 × 45", "ils": "05L (IMA 109.100) CAT I / 23R (IAA 111.300) CAT III" },
+        { "id": "05R/23L", "headings": "050° / 230°", "dimensions_m": "4400 × 45", "ils": "05R (ILM 110.300) CAT I / 23L (IAL 108.100) CAT III (LVP)" }
+      ],
+      "positions": {
+        "DEL": "120.800",
+        "GND": "121.700",
+        "TWR": "119.400",
+        "R_APP": "126.800",
+        "APP": "118.300",
+        "ATIS_EN": "129.800",
+        "ATIS_RU": "135.100"
+      },
+      "sample_sids": ["DESOK 1E", "DOTAL 1F", "GOGDO 1A"],
+      "sample_stars": ["DESOK 1M", "DOTAL 1M", "GOGDO 1M"],
+      "neighbours": ["UACN", "UAII", "UCFM", "ZWUQ"]
+    },
+    "UATT": {
+      "name_ru": "РПИ Актобе",
+      "name_kk": "Ақтөбе РПИ",
+      "name_en": "Aktobe FIR",
+      "ctr_callsign": "UATT_CTR",
+      "ctr_freq": "eAIP / VATRUS",
+      "aerodrome": "UATT",
+      "aerodrome_name_ru": "Актобе (Алия Молдагулова)",
+      "aerodrome_name_kk": "Ақтөбе (Әлия Молдағұлова)",
+      "aerodrome_name_en": "Aktobe (Aliya Moldagulova)",
+      "runways": [
+        { "id": "13/31", "dimensions_m": "3203 × 45", "ils": "Сверять по актуальному eAIP UATT AD 2.19 (ans.kz)" }
+      ],
+      "neighbours": ["UACN", "UAII", "UWWW", "UWOO", "URRV", "UTTR"]
+    },
+    "UAII": {
+      "name_ru": "РПИ Шымкент",
+      "name_kk": "Шымкент РПИ",
+      "name_en": "Shymkent FIR",
+      "ctr_callsign": "UAII_CTR",
+      "ctr_freq": "eAIP / VATRUS",
+      "aerodrome": "UAII",
+      "aerodrome_name_ru": "Шымкент",
+      "aerodrome_name_kk": "Шымкент",
+      "aerodrome_name_en": "Shymkent",
+      "runways": [
+        { "id": "10/28", "dimensions_m": "3300 × 45", "ils": "Сверять по актуальному eAIP UAII AD 2.19 (ans.kz)" }
+      ],
+      "neighbours": ["UACN", "UAAA", "UATT", "UTTR", "UCFM", "UTAA"]
+    }
+  }
+}

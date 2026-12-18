@@ -264,6 +264,18 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>ВС без плана полёта, без связи или отклонившееся от маршрута у границы — нарушитель; в реальной авиации о нём сообщают органам ПВО.</li>
 </ul>
 <p><strong>На VATSIM</strong> разрешений на пролёт и ПВО нет. На практике правила сводятся к трём вещам: маршрут через опубликованные точки входа, передача борта соседнему диспетчеру до границы и согласование всего нестандартного. Пилоту с маршрутом не по трассам дайте перемаршрутизацию или прямой на точку входа.</p>
+<div class="tw"><table>
+<thead><tr><th>Процедура LoA (смежные РПИ)</th><th>Правило координации (уточнять по актуальным LoA VATRUS)</th></tr></thead>
+<tbody>
+<tr><td><strong>Transfer of Control / Communication</strong></td><td>Передача радиосвязи выполняется до или на границе РПИ после завершения конфликтного эшелонирования; передача управления — в согласованной точке (COP/FIX)</td></tr>
+<tr><td><strong>Передача в наборе / снижении / DCT</strong></td><td>Нестандартный эшелон, передача в вертикальном манёвре, ограничение скорости или спрямление <code>DCT</code> через границу РПИ требуют предварительной координации со смежником</td></tr>
+<tr><td><strong>Координация с RU-CEN_FSS и без смежника</strong></td><td>При работе <code>RU-CEN_FSS</code> (132.850) передача на верхнем/смежном пространстве координируется с ним; при отсутствии смежного органа борт переводится на <code>UNICOM 122.800</code> (или нижестоящий орган при top-down)</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>TopSky Enroute и практика (C1):</strong>
+<ul>
+<li><strong>Инструменты:</strong> <code>ASSUME / TRANSFER</code>, согласование <code>PEL / XFL</code>, <code>MTCD</code> (Medium-Term Conflict Detection — среднесрочное обнаружение конфликтов), <code>Route Draw</code> и контроль границ зон (<code>Airspace Infringement</code>).</li>
+<li><strong>Практические упражнения (Sweatbox C1):</strong> (1) встречный конфликт и пересечение занятого эшелона; (2) работа <em>top-down</em> с несколькими аэродромами РПИ; (3) потеря радиосвязи, аварийное снижение и массовый обход гроз.</li>
+</ul></div>
 <h2 id="cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</h2>
 <p><strong>Вертикальное:</strong> 1000 футов до FL410 включительно между ВС с допуском RVSM; 2000 футов выше FL410 и в слое RVSM для ВС без допуска.</p>
 <p><strong>Правило направления полёта</strong> (таблица ICAO, футы): на магнитных путевых углах 000–179° — нечётные эшелоны (… FL290, 310, 330, 350, 370, 390, 410, затем 450, 490), на 180–359° — чётные (… FL300, 320, 340, 360, 380, 400, затем 430, 470). Исключения для отдельных трасс публикуются в AIP (ENR 1.7, ENR 3).</p>
@@ -305,9 +317,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="https://files.aero-nav.com/UAAA" target="_blank" rel="noopener">Пакет секторов UAAA (Aero-Nav), GNG</a></li>
 </ul></article></section>
 <section class="pane wide" data-doc="cmat" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Подключение к сети</a></li><li><a href="#cmat_ru-2">2. Назначение РДЦ</a></li><li><a href="#cmat_ru-3">3. Технология работы</a></li><li><a href="#cmat_ru-4">4. Фразеология</a></li><li><a href="#cmat_ru-5">5. Чтение маршрутных карт</a></li><li><a href="#cmat_ru-6">6. Особенности района</a></li><li><a href="#cmat_ru-7">7. Пересечение государственной границы</a></li><li><a href="#cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</a></li><li><a href="#cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</a></li><li><a href="#cmat_ru-10">Источники</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cmat_ru-1">1. Желіге қосылу</a></li><li><a href="#cmat_ru-2">2. РДЦ (ACC) міндеті</a></li><li><a href="#cmat_ru-3">3. Жұмыс технологиясы</a></li><li><a href="#cmat_ru-4">4. Фразеология</a></li><li><a href="#cmat_ru-5">5. Маршруттық карталарды оқу</a></li><li><a href="#cmat_ru-6">6. Аудан ерекшеліктері</a></li><li><a href="#cmat_ru-7">7. Мемлекеттік шекараны кесіп өту</a></li><li><a href="#cmat_ru-8">8. РДЦ аймағында эшелондау. RVSM</a></li><li><a href="#cmat_ru-9">9. Бос емес эшелонды кесіп өту: аралықты есептеу</a></li><li><a href="#cmat_ru-10">Дереккөздер</a></li></ol></nav>
 <article class="prose"><p>Материалы покрывают все 9 тем теоретического экзамена на РДЦ (районный диспетчерский центр) и рейтинг C1 (Типовая программа ВАТРУС, Приложение № 1, п. 6.2). Подготовка идёт на РДЦ Алматы (UAAA_CTR, «Алматы-Контроль»). Местные процедуры и фразеология РДЦ — в соседних вкладках. Темы нижестоящих позиций (опознавание, векторение, скорость, аварийные ситуации) считаются изученными на S3.</p>
-<h2 id="cmat_ru-1">1. Подключение к сети</h2>
+<h2 id="cmat_ru-1">1. Желіге қосылу</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -339,10 +351,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>UAAA_L_CTR («Алматы-Информация») — служба полётной информации в нижнем пространстве. Пока студент не получил соло-допуск, работа на CTR в сети возможна только во время сессии с инструктором.</p>
-<h2 id="cmat_ru-2">2. Назначение РДЦ</h2>
+<h2 id="cmat_ru-2">2. РДЦ (ACC) міндеті</h2>
 <p>РДЦ управляет движением на трассах и маршрутах в своем районе: принимает борта от соседних РДЦ и от APP после вылета, обеспечивает эшелонирование транзита, даёт набор до крейсерского эшелона и снижение к аэродрому назначения, строит первоначальную очередность прилетающих и передаёт их APP.</p>
 <p><strong>Место в системе ОВД:</strong> DEL → GND → TWR → APP → РДЦ → RU-CEN_FSS. По принципу top-down UAAA_CTR выполняет функции всех нижестоящих позиций в своём районе, которых нет в сети: секторов РДЦ, APP, TWR, GND и DEL аэродромов района, в том числе Алматы. На практическом экзамене C1 при более чем 15 бортах на управлении комиссия может разрешить открыть DEL, GND и TWR (Приложение № 2, п. 2.7.10).</p>
-<h2 id="cmat_ru-3">3. Технология работы</h2>
+<h2 id="cmat_ru-3">3. Жұмыс технологиясы</h2>
 <p><strong>Перед открытием позиции:</strong> кто работает на соседних РДЦ и на APP внутри района; погода и рабочие ВПП крупных аэродромов; NOTAM и активные зоны; борта в районе и подходящие к границе. При приёме позиции от другого диспетчера — ещё и текущие договорённости и ограничения.</p>
 <p><strong>Основные операции:</strong></p>
 <ol>
@@ -356,7 +368,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Координация.</strong> Всё, что отличается от стандартной передачи (другой эшелон, набор или снижение на границе, прямой в чужой район, борт без RVSM), согласуйте с соседом заранее: на VATSIM — через чат диспетчеров или команды метки EuroScope (передача, запрос эшелона).</p>
 <h2 id="cmat_ru-4">4. Фразеология</h2>
 <p>См. документ <a class="xref" href="#phraseology" data-x="cphr">«CTR. Фразеология (UAAA)»</a>: первая связь на вылете и на входе в район, изменение эшелона, условия прибытия, RVSM, пересечение трасс — по Правила полётов ГА РК, с вариантом VATSIM.</p>
-<h2 id="cmat_ru-5">5. Чтение маршрутных карт</h2>
+<h2 id="cmat_ru-5">5. Маршруттық карталарды оқу</h2>
 <p>На маршрутной карте (AIP ENR 6, Jeppesen Enroute) для РДЦ важны:</p>
 <ul>
 <li><strong>трассы и их обозначения</strong>: буква и номер (L139, M168, N147, Q169, T609, Z407…); буквы L, M, N, P, Q, T, Y, Z в нашем регионе обозначают зональные (RNAV) трассы, A, B, G, R — обычные;</li>
@@ -368,7 +380,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>радиомаяки</strong> (VOR/DME) с частотами и позывными.</li>
 </ul>
 <p>На карте секторов в EuroScope те же трассы и точки видны поверх границ секторов.</p>
-<h2 id="cmat_ru-6">6. Особенности района</h2>
+<h2 id="cmat_ru-6">6. Аудан ерекшеліктері</h2>
 <p>См. документ <a class="xref" href="#local" data-x="cloc">«CTR. Местные процедуры Алматы-Контроль»</a>: сектора, вертикальная структура, соседи, аэродромы, рубежи передачи.</p>
 <div class="tw"><table>
 <thead><tr><th>Аэродром (UAAA FIR)</th><th>ВПП</th><th>TA / TL</th><th>Основные заходы (eAIP RK)</th></tr></thead>
@@ -377,7 +389,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>UAAH</strong> — Балхаш</td><td>05/23</td><td>10 000 ft / FL120</td><td>ILS, VOR/DME, RNP</td></tr>
 <tr><td><strong>UAAT</strong> — Талдыкорган</td><td>10/28</td><td>10 000 ft / FL120</td><td>ILS, VOR/DME, RNP</td></tr>
 </tbody></table></div>
-<h2 id="cmat_ru-7">7. Пересечение государственной границы</h2>
+<h2 id="cmat_ru-7">7. Мемлекеттік шекараны кесіп өту</h2>
 <p>Каждое государство обладает суверенитетом над своим воздушным пространством (Чикагская конвенция, ст. 1). Общие правила пересечения границы:</p>
 <ul>
 <li>международный полёт выполняется по утверждённому плану полёта и, где требуется, разрешению на пролёт или посадку;</li>
@@ -387,7 +399,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>ВС без плана полёта, без связи или отклонившееся от маршрута у границы — нарушитель; в реальной авиации о нём сообщают органам ПВО.</li>
 </ul>
 <p><strong>На VATSIM</strong> разрешений на пролёт и ПВО нет. На практике правила сводятся к трём вещам: маршрут через опубликованные точки входа, передача борта соседнему диспетчеру до границы и согласование всего нестандартного. Пилоту с маршрутом не по трассам дайте перемаршрутизацию или прямой на точку входа.</p>
-<h2 id="cmat_ru-8">8. Эшелонирование в зоне РДЦ. RVSM</h2>
+<div class="tw"><table>
+<thead><tr><th>LoA рәсімі (көрші РПИ)</th><th>Үйлестіру ережесі (қолданыстағы VATRUS LoA бойынша нақтылау)</th></tr></thead>
+<tbody>
+<tr><td><strong>Transfer of Control / Communication</strong></td><td>Передача радиосвязи выполняется до или на границе РПИ после завершения конфликтного эшелонирования; передача управления — в согласованной точке (COP/FIX)</td></tr>
+<tr><td><strong>Передача в наборе / снижении / DCT</strong></td><td>Нестандартный эшелон, передача в вертикальном манёвре, ограничение скорости или спрямление <code>DCT</code> через границу РПИ требуют предварительной координации со смежником</td></tr>
+<tr><td><strong>Координация с RU-CEN_FSS и без смежника</strong></td><td>При работе <code>RU-CEN_FSS</code> (132.850) передача на верхнем/смежном пространстве координируется с ним; при отсутствии смежного органа борт переводится на <code>UNICOM 122.800</code> (или нижестоящий орган при top-down)</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>TopSky Enroute және тәжірибе (C1):</strong>
+<ul>
+<li><strong>Инструменты:</strong> <code>ASSUME / TRANSFER</code>, согласование <code>PEL / XFL</code>, <code>MTCD</code> (Medium-Term Conflict Detection — среднесрочное обнаружение конфликтов), <code>Route Draw</code> и контроль границ зон (<code>Airspace Infringement</code>).</li>
+<li><strong>Практические упражнения (Sweatbox C1):</strong> (1) встречный конфликт и пересечение занятого эшелона; (2) работа <em>top-down</em> с несколькими аэродромами РПИ; (3) потеря радиосвязи, аварийное снижение и массовый обход гроз.</li>
+</ul></div>
+<h2 id="cmat_ru-8">8. РДЦ аймағында эшелондау. RVSM</h2>
 <p><strong>Вертикальное:</strong> 1000 футов до FL410 включительно между ВС с допуском RVSM; 2000 футов выше FL410 и в слое RVSM для ВС без допуска.</p>
 <p><strong>Правило направления полёта</strong> (таблица ICAO, футы): на магнитных путевых углах 000–179° — нечётные эшелоны (… FL290, 310, 330, 350, 370, 390, 410, затем 450, 490), на 180–359° — чётные (… FL300, 320, 340, 360, 380, 400, затем 430, 470). Исключения для отдельных трасс публикуются в AIP (ENR 1.7, ENR 3).</p>
 <p><strong>Горизонтальное при радиолокационном контроле:</strong> 5 NM (ICAO Doc 4444, 8.7.3); местные процедуры могут устанавливать больше. В eAIP RK пункты 8.7.3.1–8.7.3.2 зарезервированы: в Казахстане минимум задаёт «Положение об использовании воздушного пространства» с учётом возможностей системы наблюдения (п. 8.7.3.3).</p>
@@ -400,7 +424,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Предупреждает о борте следующего диспетчера.</li>
 </ol>
 <p>ВС без допуска к RVSM в слой не впускают, кроме особых случаев (государственные, перегоночные), и тогда с интервалом 2000 футов (п. 212).</p>
-<h2 id="cmat_ru-9">9. Пересечение занятого эшелона: расчёт интервала</h2>
+<h2 id="cmat_ru-9">9. Бос емес эшелонды кесіп өту: аралықты есептеу</h2>
 <p>Когда борт набирает высоту или снижается через эшелон другого борта, вертикальное эшелонирование на время пересечения теряется. Всё это время должен сохраняться горизонтальный интервал.</p>
 <p><strong>Порядок расчёта (при радиолокационном контроле):</strong></p>
 <ol>
@@ -418,7 +442,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>вектором увести один борт с линии пути другого на время пересечения.</li>
 </ul>
 <p>После указания следите, что борт действительно начал манёвр и выдерживает вертикальную скорость; если нет — вмешивайтесь сразу.</p>
-<h2 id="cmat_ru-10">Источники</h2>
+<h2 id="cmat_ru-10">Дереккөздер</h2>
 <ul>
 <li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 6; Приложение № 2, п. 2.7</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016: § 37, 38, 45</li>
@@ -510,6 +534,18 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>an aircraft with no flight plan, no radio contact, or off route near the border is an intruder; in real aviation it is reported to air defence.</li>
 </ul>
 <p><strong>On VATSIM</strong> there are no overflight permits and no air defence. In practice the rules come down to three things: a route through published entry points, handing the aircraft to the neighbouring controller before the boundary, and agreeing anything non-standard. Give a pilot with an off-airway route a reroute or a direct to the entry point.</p>
+<div class="tw"><table>
+<thead><tr><th>LoA procedure (adjacent FIRs)</th><th>Coordination rule (verify against active VATRUS LoAs)</th></tr></thead>
+<tbody>
+<tr><td><strong>Transfer of Control / Communication</strong></td><td>Transfer communications before/at the FIR boundary once conflicts are resolved; transfer control at the agreed coordination point (COP/FIX)</td></tr>
+<tr><td><strong>Climb / descent / DCT across boundary</strong></td><td>Non-standard levels, vertical manoeuvres, speed restrictions or <code>DCT</code> clearances across an FIR boundary require prior coordination with the receiving sector</td></tr>
+<tr><td><strong>RU-CEN_FSS &amp; offline adjacent sectors</strong></td><td>When <code>RU-CEN_FSS</code> (132.850) is online, coordinate upper/adjacent handoffs accordingly; if offline, release aircraft to <code>UNICOM 122.800</code> (or lower sectors under top-down)</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>TopSky Enroute &amp; practice (C1):</strong>
+<ul>
+<li><strong>Tools:</strong> <code>ASSUME / TRANSFER</code>, <code>PEL / XFL</code> coordination, <code>MTCD</code> (Medium-Term Conflict Detection), <code>Route Draw</code> and <code>Airspace Infringement</code> monitoring.</li>
+<li><strong>Sweatbox exercises (C1):</strong> (1) opposite-direction conflict and crossing an occupied level; (2) multi-aerodrome <em>top-down</em> control; (3) radio failure, emergency descent and weather deviations.</li>
+</ul></div>
 <h2 id="cmat_en-8">8. Separation in the ACC area. RVSM</h2>
 <p><strong>Vertical:</strong> 1000 ft up to and including FL410 between RVSM-approved aircraft; 2000 ft above FL410 and, inside the RVSM band, for non-approved aircraft.</p>
 <p><strong>Semicircular rule</strong> (ICAO table, feet): magnetic tracks 000–179° — odd levels (… FL290, 310, 330, 350, 370, 390, 410, then 450, 490), 180–359° — even levels (… FL300, 320, 340, 360, 380, 400, then 430, 470). Exceptions for particular airways are published in the AIP (ENR 1.7, ENR 3).</p>
@@ -602,7 +638,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Согласование пересечения границ РПИ по опубликованным ПОД (COP) через передачу метки (handoff) или координацию в EuroScope.</li>
 <li>Учитывать запретные и опасные зоны, опубликованные в eAIP RK ENR 5.1.</li>
 </ul>
-<h2 id="cloc-src">Источники</h2>
+<h2 id="cloc-src">Дереккөздер</h2>
 <ul>
 <li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — ENR 2.1, ENR 5.1</li>
 </ul>
@@ -897,7 +933,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul>
 <p>Борта, эшелоны и время в примерах — учебные.</p></article></section>
 <section class="pane wide" data-doc="cphr" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cphr_ru-1">Вылет: первая связь и набор (п. 184)</a></li><li><a href="#cphr_ru-2">Изменение эшелона (§ 13)</a></li><li><a href="#cphr_ru-3">Транзит и доклады (§ 16, п. 185)</a></li><li><a href="#cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</a></li><li><a href="#cphr_ru-5">RVSM (§ 45)</a></li><li><a href="#cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</a></li><li><a href="#cphr_ru-7">Источники</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#cphr_ru-1">Вылет: первая связь и набор (п. 184)</a></li><li><a href="#cphr_ru-2">Изменение эшелона (§ 13)</a></li><li><a href="#cphr_ru-3">Транзит и доклады (§ 16, п. 185)</a></li><li><a href="#cphr_ru-4">Прилёт: условия и снижение (п. 186–190)</a></li><li><a href="#cphr_ru-5">RVSM (§ 45)</a></li><li><a href="#cphr_ru-6">Трассы и внетрассовые полёты (§ 41–43)</a></li><li><a href="#cphr_ru-7">Дереккөздер</a></li></ol></nav>
 <article class="prose"><p>Стандартный радиообмен Алматы-Контроль на русском и английском по Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» (AR-ANS-016). В скобках — пункт этих правил. Где в Правила полётов ГА РК нужной фразы нет, дан вариант VATSIM по ICAO Doc 4444 (гл. 12) с пометкой «VATSIM». Позывной борта в примерах — «Казах 411» / «Kazakh 411». Фразеология опознавания, векторения, скорости и аварийных ситуаций — во фразеологии APP (S3).</p>
 <h2 id="cphr_ru-1">Вылет: первая связь и набор (п. 184)</h2>
 <p>Экипаж сообщает: пересекаемый эшелон, заданный эшелон, очередной пункт и расчётное время.</p>
@@ -1158,7 +1194,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>RAVEG в примерах — точка из Правила полётов ГА РК, привязка к трассам условная. На сессиях используйте реальные точки с карты.</p>
-<h2 id="cphr_ru-7">Источники</h2>
+<h2 id="cphr_ru-7">Дереккөздер</h2>
 <ul>
 <li>Правила радиотелефонной связи в гражданской авиации РК (eAIP RK): § 13, 16, 37, 38, 41–43, 45</li>
 <li>ICAO Doc 4444 PANS-ATM, гл. 12 — вариант VATSIM; официальный русский текст этих фраз — в Руководстве eAIP RK, гл. 12</li>

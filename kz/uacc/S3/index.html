@@ -315,6 +315,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
 </tbody></table></div>
 <p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения <code>V<sub>сбл</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, а сокращение интервала за <code>t</code> минут: <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Пример:</em> если первый борт летит с <code>GS<sub>1</sub> = 160 kt</code>, а второй догоняет с <code>GS<sub>2</sub> = 220 kt</code>, за 4 минуты интервал сократится на <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
+<div class="callout"><strong>Модуль TopSky для Approach и практика (S3):</strong>
+<ul>
+<li><strong>Формуляр и контроль:</strong> управляйте <code>CFL</code>, <code>XFL</code>, <code>Heading</code>, <code>Speed</code> и <code>Vertical Rate</code> в метке TopSky; используйте <code>Range &amp; Bearing</code> для расчёта интервалов и <code>QDM</code>/вектор для вывода на конечную.</li>
+<li><strong>Сигнализации безопасности:</strong> <strong>STCA</strong> (Short-Term Conflict Alert — краткосрочное предупреждение о конфликте) и <strong>MSAW</strong> (Minimum Safe Altitude Warning — опасное сближение с землёй/рельефом).</li>
+<li><strong>Практические упражнения (Sweatbox S3):</strong> (1) построение очереди из 5 прибывающих ВС; (2) одновременный вылет и уход на второй круг; (3) обход грозовых очагов и удержание ВС в зоне ожидания.</li>
+</ul></div>
 <h2 id="amat_ru-12">12. Управление скоростью</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
@@ -403,10 +409,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочник по авиационным метеорологическим кодам (METAR, SPECI, TAF, SIGMET, AIREP, AIRMET, PDF)</a></li>
 </ul></article></section>
 <section class="pane wide" data-doc="amat" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#amat_ru-1">1. Подключение к сети</a></li><li><a href="#amat_ru-2">2. Назначение ДПК и ДПП</a></li><li><a href="#amat_ru-3">3. Технология работы</a></li><li><a href="#amat_ru-4">4. Фразеология</a></li><li><a href="#amat_ru-5">5. Чтение карт</a></li><li><a href="#amat_ru-6">6. Особенности аэродрома обучения</a></li><li><a href="#amat_ru-7">7. Принятие обслуживания и опознавание</a></li><li><a href="#amat_ru-8">8. Интервалы в зоне ДПК и ДПП</a></li><li><a href="#amat_ru-9">9. QNH, QFE, QNE. Высота и эшелон перехода</a></li><li><a href="#amat_ru-10">10. Полёты в зоне ожидания</a></li><li><a href="#amat_ru-11">11. Векторение</a></li><li><a href="#amat_ru-12">12. Управление скоростью</a></li><li><a href="#amat_ru-13">13. Структура воздушного пространства</a></li><li><a href="#amat_ru-14">14. Аварийные ситуации</a></li><li><a href="#amat_ru-15">15. Уход на запасной аэродром. Остаток топлива</a></li><li><a href="#amat_ru-16">16. Авиационная метеорология</a></li><li><a href="#amat_ru-17">Источники</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#amat_ru-1">1. Желіге қосылу</a></li><li><a href="#amat_ru-2">2. ДПК және ДПП міндеті</a></li><li><a href="#amat_ru-3">3. Жұмыс технологиясы</a></li><li><a href="#amat_ru-4">4. Фразеология</a></li><li><a href="#amat_ru-5">5. Карталарды оқу</a></li><li><a href="#amat_ru-6">6. Оқу әуеайлағының ерекшеліктері</a></li><li><a href="#amat_ru-7">7. Қызмет көрсетуді қабылдау және тану</a></li><li><a href="#amat_ru-8">8. ДПК және ДПП аймағындағы аралықтар</a></li><li><a href="#amat_ru-9">9. QNH, QFE, QNE. Өту биіктігі мен эшелоны</a></li><li><a href="#amat_ru-10">10. Күту аймағындағы ұшулар</a></li><li><a href="#amat_ru-11">11. Векторлау</a></li><li><a href="#amat_ru-12">12. Жылдамдықты басқару</a></li><li><a href="#amat_ru-13">13. Әуе кеңістігінің құрылымы</a></li><li><a href="#amat_ru-14">14. Апатты жағдайлар</a></li><li><a href="#amat_ru-15">15. Қосалқы әуеайлаққа кету. Отын қалдығы</a></li><li><a href="#amat_ru-16">16. Авиациялық метеорология</a></li><li><a href="#amat_ru-17">Дереккөздер</a></li></ol></nav>
 <article class="prose">
 <div class="callout" style="margin:12px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--bg);border-radius:6px"><strong>Двухступенчатая подготовка S3 (Астана):</strong> здесь <strong>Круг</strong> (<code>UACC_R_APP · 120.700</code>) и <strong>Подход</strong> (<code>UACC_APP · 124.600</code>) разделены на две учебные фазы: сначала зачёт/тренажёр на <code>R_APP</code>, затем подготовка на <code>APP</code>, после чего общий практический экзамен (CPT) на рейтинг <strong>S3</strong>.</div><p>Материалы покрывают все 16 тем теоретического экзамена на ДПК и ДПП (Типовая программа ВАТРУС, Приложение № 1, п. 5.2). В Астане подготовка совмещённая: ДПК (UACC_R_APP, «Астана-Круг») и ДПП (UACC_APP, «Астана-Подход») изучаются вместе (п. 5.3, 5.5). Местные процедуры и фразеология APP Астаны — в соседних вкладках.</p>
-<h2 id="amat_ru-1">1. Подключение к сети</h2>
+<h2 id="amat_ru-1">1. Желіге қосылу</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -438,10 +444,10 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>В строках ATIS позиции укажите рабочие ВПП и ожидаемый тип захода. Пока студент не получил соло-допуск, работа на APP в сети возможна только во время сессии с инструктором.</p>
-<h2 id="amat_ru-2">2. Назначение ДПК и ДПП</h2>
+<h2 id="amat_ru-2">2. ДПК және ДПП міндеті</h2>
 <p>ДПП (диспетчерский пункт подхода, «Подход») управляет прилетающими и вылетающими ВС в районе аэродрома (TMA): выводит прилетающих с маршрута на схемы прибытия и заход на посадку, строит очерёдность, выпускает вылетающих на трассы. ДПК (диспетчерский пункт круга, «Круг») управляет ВС в ближней зоне: векторение на конечный этап захода, интервалы на посадочной прямой, уход на второй круг.</p>
 <p><strong>Место в системе ОВД:</strong> DEL → GND → TWR → ДПК → ДПП → РДЦ (UACN_CTR) → RU-CEN_FSS. По принципу top-down APP, когда его нижестоящих позиций нет в сети, выполняет их функции: на UACC_APP вы отвечаете также за DEL, GND и TWR. Если в сети нет ДПК, его функции выполняет ДПП.</p>
-<h2 id="amat_ru-3">3. Технология работы</h2>
+<h2 id="amat_ru-3">3. Жұмыс технологиясы</h2>
 <p><strong>Перед открытием позиции:</strong> METAR, TAF и ATIS, рабочая конфигурация ВПП, NOTAM, кто работает на смежных позициях (TWR, ДПК, РДЦ, соседние APP), какие ВС уже в зоне и на подходе.</p>
 <p><strong>Прилетающий борт:</strong></p>
 <ol>
@@ -454,7 +460,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Взаимодействие:</strong> с TWR — очерёдность и окна для вылетов, уходы на второй круг, смена ВПП; с РДЦ — рубежи и эшелоны передачи, задержки, нестандартные маршруты; с соседними APP — пролёты через их зону.</p>
 <h2 id="amat_ru-4">4. Фразеология</h2>
 <p>См. документ <a class="xref" href="#phraseology" data-x="aphr">«S3. Фразеология APP (UACC)»</a>: опознавание, векторение, управление скоростью, зона ожидания, разрешение на заход, передача на вышку, аварийные ситуации — по Правила полётов ГА РК, с вариантом VATSIM там, где в Правила полётов ГА РК нужной фразы нет.</p>
-<h2 id="amat_ru-5">5. Чтение карт</h2>
+<h2 id="amat_ru-5">5. Карталарды оқу</h2>
 <p>Для APP нужны:</p>
 <ul>
 <li><strong>STAR</strong> (Jeppesen 10-2…): название, точки, ограничения высоты и скорости, IAF, зоны ожидания;</li>
@@ -464,9 +470,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>карта района аэродрома</strong>: CTR, TMA, запретные и опасные зоны.</li>
 </ul>
 <p>Как читать ограничение: 8000+ — не ниже 8000 футов, 9000- — не выше 9000, FL160-; FL120+ — между FL120 и FL160, K230 — скорость 230 узлов.</p>
-<h2 id="amat_ru-6">6. Особенности аэродрома обучения</h2>
+<h2 id="amat_ru-6">6. Оқу әуеайлағының ерекшеліктері</h2>
 <p>См. документ <a class="xref" href="#local" data-x="aloc">«S3. Местные процедуры APP Астаны»</a>: зона, STAR и заходы, минимальные высоты векторения, зоны ожидания, взаимодействие.</p>
-<h2 id="amat_ru-7">7. Принятие обслуживания и опознавание</h2>
+<h2 id="amat_ru-7">7. Қызмет көрсетуді қабылдау және тану</h2>
 <p>Прежде чем обслуживать борт с использованием радиолокатора, его опознают и сообщают об этом экипажу: «Казах 411, опознаны» (Правила полётов ГА РК, п. 109).</p>
 <p><strong>Способы опознавания</strong> (eAIP RK, 8.6):</p>
 <ul>
@@ -477,7 +483,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>по передаче от другого диспетчера, у которого борт уже опознан.</li>
 </ul>
 <p>Если опознание потеряно (метка пропала, код не совпадает), сообщите экипажу и восстановите опознание, прежде чем давать радиолокационные указания. При приёме борта от РДЦ проверьте, что метка передана вам и что эшелон в формуляре совпадает с докладом экипажа.</p>
-<h2 id="amat_ru-8">8. Интервалы в зоне ДПК и ДПП</h2>
+<h2 id="amat_ru-8">8. ДПК және ДПП аймағындағы аралықтар</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -505,20 +511,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Интервал должен быть установлен до того, как борта сойдутся, а не восстановлен после. Пересечение эшелона другого ВС разрешайте, только если горизонтальный интервал будет сохраняться до конца пересечения (см. <a class="xref" href="../CTR/#x=cmat:9">раздел 9</a> <a class="xref" href="../CTR/#x=cmat">Учебных материалов CTR</a>).</p>
-<h2 id="amat_ru-9">9. QNH, QFE, QNE. Высота и эшелон перехода</h2>
+<h2 id="amat_ru-9">9. QNH, QFE, QNE. Өту биіктігі мен эшелоны</h2>
 <ul>
 <li><strong>QNH</strong> — давление, приведённое к уровню моря: высотомер показывает высоту над уровнем моря (altitude).</li>
 <li><strong>QFE</strong> — давление на уровне аэродрома: высотомер показывает высоту над аэродромом (height). На горных аэродромах экипаж может докладывать высоту по QFE (Правила полётов ГА РК, п. 176).</li>
 <li><strong>QNE</strong> — стандартное давление 1013,2 гПа (760 мм рт. ст.): полёт по эшелонам.</li>
 </ul>
 <p>В Казахстане едины высота перехода 10 000 футов и эшелон перехода FL120. <strong>При наборе</strong> экипаж переходит на стандартное давление на высоте перехода, <strong>при снижении</strong> — на QNH на эшелоне перехода. <strong>Переходный слой</strong> — пространство между ними; эшелонов в нём не назначают. Чем ниже QNH, тем тоньше слой: при QNH 1013 он около 2000 футов, при QNH 980 — около 1100 футов. Давая снижение ниже эшелона перехода, сообщите QNH, если его нет в ATIS (п. 175).</p>
-<h2 id="amat_ru-10">10. Полёты в зоне ожидания</h2>
+<h2 id="amat_ru-10">10. Күту аймағындағы ұшулар</h2>
 <p><strong>Элементы:</strong> точка ожидания, линия пути приближения, направление разворотов (стандартное — правые), высота, время или дистанция удаления.</p>
 <p><strong>Время на линии приближения:</strong> 1 минута до 14 000 футов включительно, 1,5 минуты выше.</p>
 <p><strong>Максимальные скорости в зоне ожидания</strong> (ICAO PANS-OPS): до 14 000 футов — 230 узлов, 14 000–20 000 — 240 узлов, 20 000–34 000 — 265 узлов, выше — M0.83.</p>
 <p><strong>Вход в зону:</strong> прямой, параллельный или со смещённой линией пути — выбирает экипаж по своему курсу подхода.</p>
 <p><strong>Как работает диспетчер:</strong> борта в зоне ожидания разносятся по высоте на 1000 футов; снижают сначала нижний борт, затем следующий, когда нижний освободил высоту. Экипажу сообщают ожидаемое время выхода из зоны (EAT) или ожидаемое время следующего разрешения (EFC) и, если нужно, причину задержки (п. 173).</p>
-<h2 id="amat_ru-11">11. Векторение</h2>
+<h2 id="amat_ru-11">11. Векторлау</h2>
 <ul>
 <li>Указание о векторении содержит курс и цель: «векторение для захода ИЛС ВПП 08 Левая» (п. 117).</li>
 <li>Векторение ниже минимальной высоты векторения (карта 10-1R) запрещено. Отвечает за безопасную высоту при векторении диспетчер.</li>
@@ -528,15 +534,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Векторение для создания интервала — разворот, курс отворота, «следуйте прежним курсом» или разворот на 360° (п. 117–118).</li>
 </ul>
 <div class="tw"><table>
-<thead><tr><th>Минимальная высота</th><th>Назначение и кто применяет</th></tr></thead>
+<thead><tr><th>Ең төменгі биіктік</th><th>Мақсаты және кім қолданады</th></tr></thead>
 <tbody>
 <tr><td><strong>MSA</strong></td><td>Безопасная высота в радиусе 25 NM от средства навигации (для экипажа, ориентир в районе аэродрома)</td></tr>
-<tr><td><strong>MVA / MRVA</strong></td><td>Минимальная высота радиолокационного векторения (используется диспетчером при векторении вне схем; особенно критична южнее Алматы из-за горного рельефа)</td></tr>
+<tr><td><strong>MVA / MRVA</strong></td><td>Ең төменгі биіктік радиолокационного векторения (используется диспетчером при векторении вне схем; особенно критична южнее Алматы из-за горного рельефа)</td></tr>
 <tr><td><strong>MORA / MEA / MOCA</strong></td><td>Минимальные высоты на маршрутах и вне трасс (обеспечение запаса над препятствиями и приёма РТС)</td></tr>
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
 </tbody></table></div>
-<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения <code>V<sub>сбл</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, а сокращение интервала за <code>t</code> минут: <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Пример:</em> если первый борт летит с <code>GS<sub>1</sub> = 160 kt</code>, а второй догоняет с <code>GS<sub>2</sub> = 220 kt</code>, за 4 минуты интервал сократится на <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
-<h2 id="amat_ru-12">12. Управление скоростью</h2>
+<p><strong>Кезектілік кезінде жақындасуды есептеу:</strong> при попутном движении скорость сближения <code>V<sub>сбл</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, а сокращение интервала за <code>t</code> минут: <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Пример:</em> если первый борт летит с <code>GS<sub>1</sub> = 160 kt</code>, а второй догоняет с <code>GS<sub>2</sub> = 220 kt</code>, за 4 минуты интервал сократится на <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
+<div class="callout"><strong>Approach үшін TopSky модулі және тәжірибе (S3):</strong>
+<ul>
+<li><strong>Формуляр и контроль:</strong> управляйте <code>CFL</code>, <code>XFL</code>, <code>Heading</code>, <code>Speed</code> и <code>Vertical Rate</code> в метке TopSky; используйте <code>Range &amp; Bearing</code> для расчёта интервалов и <code>QDM</code>/вектор для вывода на конечную.</li>
+<li><strong>Сигнализации безопасности:</strong> <strong>STCA</strong> (Short-Term Conflict Alert — краткосрочное предупреждение о конфликте) и <strong>MSAW</strong> (Minimum Safe Altitude Warning — опасное сближение с землёй/рельефом).</li>
+<li><strong>Практические упражнения (Sweatbox S3):</strong> (1) построение очереди из 5 прибывающих ВС; (2) одновременный вылет и уход на второй круг; (3) обход грозовых очагов и удержание ВС в зоне ожидания.</li>
+</ul></div>
+<h2 id="amat_ru-12">12. Жылдамдықты басқару</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
 <li>Перед указанием о скорости можно запросить текущую (п. 1185). Указание может действовать до точки или до пересечения эшелона (п. 1186).</li>
@@ -546,7 +558,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>В Астане ниже 10 000 футов — не более 250 узлов; на STAR серии W — 230 узлов на дуге (см. <a class="xref" href="#local" data-x="aloc">местные процедуры</a>).</li>
 </ul>
 <p><strong>IAS, TAS, GS и Mach:</strong> диспетчер задаёт ограничения по приборной скорости (<strong>IAS</strong>) на малых и средних высотах и по числу <strong>Mach</strong> на эшелонах; при этом для расчёта интервалов на экране радара используется путевая скорость (<strong>GS</strong>), зависящая от ветра и высоты (<strong>TAS</strong>). При назначении скорости учитывайте ограничения по <strong>STAR</strong> и начинайте торможение заблаговременно до входа в глиссаду.</p>
-<h2 id="amat_ru-13">13. Структура воздушного пространства</h2>
+<h2 id="amat_ru-13">13. Әуе кеңістігінің құрылымы</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -590,7 +602,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Классы пространства — в <a class="xref" href="../S1/#x=mat">Учебных материалах S1</a>, раздел <a class="xref" href="../S1/#x=mat:6">6</a>.</p>
-<h2 id="amat_ru-14">14. Аварийные ситуации</h2>
+<h2 id="amat_ru-14">14. Апатты жағдайлар</h2>
 <ul>
 <li><strong>Бедствие</strong> — MAYDAY, код 7700: угрожает непосредственная опасность. <strong>Срочность</strong> — PAN PAN: опасности нет, но нужна помощь.</li>
 <li>Коды: 7700 — бедствие, 7600 — отказ связи, 7500 — незаконное вмешательство.</li>
@@ -599,20 +611,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Аварийное снижение: дайте информацию о движении, разведите другие борта, сообщите минимальную безопасную высоту (Правила полётов ГА РК, § 54).</li>
 <li>Отказ связи: смотрите код 7600, пробуйте другие частоты и 121,5; освободите траекторию по схеме отказа связи (<a class="xref" href="#local" data-x="aloc">местные процедуры</a>).</li>
 </ul>
-<h2 id="amat_ru-15">15. Уход на запасной аэродром. Остаток топлива</h2>
+<h2 id="amat_ru-15">15. Қосалқы әуеайлаққа кету. Отын қалдығы</h2>
 <ul>
 <li>Решение об уходе на запасной принимает командир. Диспетчер даёт маршрут и эшелон, передаёт борт РДЦ и сообщает на запасной аэродром.</li>
 <li><strong>MINIMUM FUEL</strong> — экипаж сообщает, что любая дополнительная задержка недопустима. Это не аварийная ситуация, но диспетчер учитывает её в очерёдности и информирует смежных диспетчеров.</li>
 <li><strong>MAYDAY FUEL</strong> — расчётный остаток при посадке меньше аварийного (окончательного резерва): это бедствие, борт получает приоритет.</li>
 <li>При сложной погоде диспетчер может запросить минимум КВС, остаток топлива и запасной (Правила полётов ГА РК, п. 189).</li>
 </ul>
-<h2 id="amat_ru-16">16. Авиационная метеорология</h2>
+<h2 id="amat_ru-16">16. Авиациялық метеорология</h2>
 <p><strong>SIGMET</strong> — предупреждение о явлениях на маршруте, опасных для полётов: грозы (TS), сильная турбулентность (SEV TURB), сильное обледенение (SEV ICE), горные волны (SEV MTW), пыльная или песчаная буря (DS, SS), вулканический пепел (VA). В сводке указаны район, высоты, движение и время действия.</p>
 <p><strong>Влияние ветра на курс:</strong> боковой ветер сносит ВС, и экипаж летит с углом сноса — курс отличается от линии пути. При векторении учитывайте ветер: с попутным ветром путевая скорость больше, расстояние между бортами сокращается быстрее, на развороте на посадочную прямую борт выносит дальше.</p>
 <p><strong>Опасные явления для APP:</strong> кучево-дождевые облака и грозы (обход, отказ от захода), сдвиг ветра на заходе (WS в METAR), обледенение, сильная турбулентность, горные волны у гор к северу и востоку от Астаны, пыльная мгла и туман (видимость, LVP).</p>
 <p>Расшифровка METAR и TAF — в <a class="xref" href="../S1/#x=mat">Учебных материалах S1</a>, раздел <a class="xref" href="../S1/#x=mat:8">8</a>, и <a class="xref" href="../S2/#x=tmat">S2</a>, раздел <a class="xref" href="../S2/#x=tmat:9">9</a>.</p>
 <p>Подробнее о кодах METAR/TAF, опасных явлениях и метеообеспечении — в <a href="../../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Руководство по авиационной метеорологии (9-е изд., 2011, PDF)</a>, а также в <a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочнике по авиационным метеорологическим кодам (METAR, TAF, SIGMET, AIREP, AIRMET, PDF)</a>.</p>
-<h2 id="amat_ru-17">Источники</h2>
+<h2 id="amat_ru-17">Дереккөздер</h2>
 <ul>
 <li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 5; Порядок проведения аттестационных мероприятий (Приложение № 2)</li>
 <li>Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации», AR-ANS-016: п. 109–119, 165–182, 189, гл. VII</li>
@@ -757,6 +769,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Obstacle clearance and decision/minimum descent altitudes on final approach (used by flight crew per IAC)</td></tr>
 </tbody></table></div>
 <p><strong>Closing speed calculation:</strong> for same-track traffic, <code>V<sub>close</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, and spacing reduction over <code>t</code> minutes is <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Example:</em> if the lead aircraft has <code>GS<sub>1</sub> = 160 kt</code> and the trailing aircraft has <code>GS<sub>2</sub> = 220 kt</code>, over 4 minutes spacing decreases by <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
+<div class="callout"><strong>TopSky Approach tools &amp; practice (S3):</strong>
+<ul>
+<li><strong>Track label &amp; spacing:</strong> manage <code>CFL</code>, <code>XFL</code>, <code>Heading</code>, <code>Speed</code> and <code>Vertical Rate</code>; use <code>Range &amp; Bearing</code> to measure spacing and vector to final.</li>
+<li><strong>Safety nets:</strong> <strong>STCA</strong> (Short-Term Conflict Alert) and <strong>MSAW</strong> (Minimum Safe Altitude Warning — terrain clearance).</li>
+<li><strong>Sweatbox exercises (S3):</strong> (1) sequencing 5 arrivals; (2) simultaneous departure and go-around; (3) thunderstorm deviations and holding stack management.</li>
+</ul></div>
 <h2 id="amat_en-12">12. Speed control</h2>
 <ul>
 <li>Speeds are given in knots of indicated airspeed (IAS), at high levels as a Mach number; in steps of 10 kt or Mach 0.01 (eAIP RK, 4.6).</li>
@@ -895,7 +913,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Отказ связи (7600):</strong> выдерживать последний заданный эшелон/скорость и действовать согласно eAIP ENR 1.1 / AD 2.UACC.</li>
 <li><strong>Запасные аэродромы:</strong> Караганда (UAKK) / Кокшетау (UACK).</li>
 </ul>
-<h2 id="aloc-src">Источники</h2>
+<h2 id="aloc-src">Дереккөздер</h2>
 <ul>
 <li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — ENR 2.1, AD 2.UACC</li>
 </ul>
@@ -1277,7 +1295,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul>
 <p>Борта, высоты, курсы и давление в примерах — учебные.</p></article></section>
 <section class="pane wide" data-doc="aphr" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aphr_ru-1">Прилёт: первая связь и снижение</a></li><li><a href="#aphr_ru-2">Опознавание и ответчик</a></li><li><a href="#aphr_ru-3">Векторение и «прямо на»</a></li><li><a href="#aphr_ru-4">Управление скоростью (§ 211)</a></li><li><a href="#aphr_ru-5">Зона ожидания (п. 173)</a></li><li><a href="#aphr_ru-6">Заход на посадку</a></li><li><a href="#aphr_ru-7">Вылет и уход на второй круг</a></li><li><a href="#aphr_ru-8">Предупреждения и аварийные ситуации</a></li><li><a href="#aphr_ru-9">Источники</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aphr_ru-1">Прилёт: первая связь и снижение</a></li><li><a href="#aphr_ru-2">Опознавание и ответчик</a></li><li><a href="#aphr_ru-3">Векторение и «прямо на»</a></li><li><a href="#aphr_ru-4">Управление скоростью (§ 211)</a></li><li><a href="#aphr_ru-5">Зона ожидания (п. 173)</a></li><li><a href="#aphr_ru-6">Заход на посадку</a></li><li><a href="#aphr_ru-7">Вылет и уход на второй круг</a></li><li><a href="#aphr_ru-8">Предупреждения и аварийные ситуации</a></li><li><a href="#aphr_ru-9">Дереккөздер</a></li></ol></nav>
 <article class="prose"><p>Стандартный радиообмен Астана-Подход и Астана-Круг на русском и английском по Правила полётов ГА РК «Радиотелефонная связь в гражданской авиации» (AR-ANS-016). В скобках — пункт этих правил. Где в Правила полётов ГА РК нужной фразы нет, дан вариант VATSIM по ICAO Doc 4444 с пометкой «VATSIM». Позывной борта в примерах — «Казах 411» / «Kazakh 411».</p>
 <h2 id="aphr_ru-1">Прилёт: первая связь и снижение</h2>
 <p>Первый доклад экипажа (п. 169): STAR или точка следования, эшелон, информация ATIS. Разрешение диспетчера (п. 170): место при необходимости, STAR или курс, эшелон снижения, ожидаемый заход.</p>
@@ -1625,7 +1643,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Говорите ровно и спокойно, давайте короткие указания. Сообщите TWR и РДЦ о борте в бедствии сразу после первого ответа экипажу.</p>
-<h2 id="aphr_ru-9">Источники</h2>
+<h2 id="aphr_ru-9">Дереккөздер</h2>
 <ul>
 <li>Правила радиотелефонной связи в гражданской авиации РК (eAIP RK): п. 109–119, 165–182, § 211, гл. VII</li>
 <li>ICAO Doc 4444 PANS-ATM, гл. 12 — вариант VATSIM; официальный русский текст этих фраз — в Руководстве eAIP RK, гл. 12</li>
@@ -2114,7 +2132,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><a href="../../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочник по авиационным метеорологическим кодам (METAR, SPECI, TAF, SIGMET, AIREP, AIRMET, PDF)</a></li>
 </ul></article></section>
 <section class="pane" data-doc="aexam" data-lang="kk" hidden>
-<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aexam_ru-1">1. Правила подключения к сети VATSIM</a></li><li><a href="#aexam_ru-2">2. Назначение ДПК и ДПП</a></li><li><a href="#aexam_ru-3">3. Технология работы</a></li><li><a href="#aexam_ru-4">4. Фразеология</a></li><li><a href="#aexam_ru-5">5. Чтение карт</a></li><li><a href="#aexam_ru-6">6. Особенности Астаны</a></li><li><a href="#aexam_ru-7">7. Принятие обслуживания. Опознавание</a></li><li><a href="#aexam_ru-8">8. Интервалы</a></li><li><a href="#aexam_ru-9">9. QNH, QFE, QNE. Переходный слой</a></li><li><a href="#aexam_ru-10">10. Зона ожидания</a></li><li><a href="#aexam_ru-11">11. Векторение</a></li><li><a href="#aexam_ru-12">12. Управление скоростью</a></li><li><a href="#aexam_ru-13">13. Структура воздушного пространства</a></li><li><a href="#aexam_ru-14">14. Аварийные ситуации</a></li><li><a href="#aexam_ru-15">15. Запасной аэродром. Топливо</a></li><li><a href="#aexam_ru-16">16. Метеорология</a></li><li><a href="#aexam_ru-17">После экзамена</a></li><li><a href="#aexam_ru-18">Источники</a></li></ol></nav>
+<nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aexam_ru-1">1. Правила подключения к сети VATSIM</a></li><li><a href="#aexam_ru-2">2. ДПК және ДПП міндеті</a></li><li><a href="#aexam_ru-3">3. Жұмыс технологиясы</a></li><li><a href="#aexam_ru-4">4. Фразеология</a></li><li><a href="#aexam_ru-5">5. Карталарды оқу</a></li><li><a href="#aexam_ru-6">6. Особенности Астаны</a></li><li><a href="#aexam_ru-7">7. Принятие обслуживания. Опознавание</a></li><li><a href="#aexam_ru-8">8. Интервалы</a></li><li><a href="#aexam_ru-9">9. QNH, QFE, QNE. Переходный слой</a></li><li><a href="#aexam_ru-10">10. Зона ожидания</a></li><li><a href="#aexam_ru-11">11. Векторлау</a></li><li><a href="#aexam_ru-12">12. Жылдамдықты басқару</a></li><li><a href="#aexam_ru-13">13. Әуе кеңістігінің құрылымы</a></li><li><a href="#aexam_ru-14">14. Апатты жағдайлар</a></li><li><a href="#aexam_ru-15">15. Запасной аэродром. Топливо</a></li><li><a href="#aexam_ru-16">16. Метеорология</a></li><li><a href="#aexam_ru-17">После экзамена</a></li><li><a href="#aexam_ru-18">Дереккөздер</a></li></ol></nav>
 <article class="prose">
 <div class="callout" style="margin:12px 0;padding:12px 16px;border-left:3px solid var(--accent);background:var(--bg);border-radius:6px"><strong>Двухступенчатая подготовка S3 (Астана):</strong> здесь <strong>Круг</strong> (<code>UACC_R_APP · 120.700</code>) и <strong>Подход</strong> (<code>UACC_APP · 124.600</code>) разделены на две учебные фазы: сначала зачёт/тренажёр на <code>R_APP</code>, затем подготовка на <code>APP</code>, после чего общий практический экзамен (CPT) на рейтинг <strong>S3</strong>.</div><p>Шестнадцать тем теоретического экзамена на ДПК и ДПП (Приложение № 1, п. 5.2) и то, что нужно уметь по каждой на позициях UACC_APP и UACC_R_APP. Отмечайте пункты, которые можете объяснить своими словами и показать на примере.</p>
 <p><strong>Как проходит экзамен</strong> (Приложение № 2, п. 2.2): устно в Discord, комиссия — не менее двух инструкторов. Каждый вопрос оценивается по пятибалльной шкале. Экзамен сдан, если нет оценок «1» и «2» и средний балл не ниже 4,0. Допуск к экзамену — после консолидации рейтинга S2 (п. 5.1).</p>
@@ -2124,13 +2142,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>☐  Когда можно работать на APP самостоятельно: S3 или соло-допуск.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:1">1</a>.</p>
-<h2 id="aexam_ru-2">2. Назначение ДПК и ДПП</h2>
+<h2 id="aexam_ru-2">2. ДПК және ДПП міндеті</h2>
 <ul>
 <li>☐  Чем занимается ДПП и чем ДПК, и кто делает работу ДПК, если его нет.</li>
 <li>☐  Цепочка позиций и top-down: за какие позиции работает APP.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:2">2</a>.</p>
-<h2 id="aexam_ru-3">3. Технология работы</h2>
+<h2 id="aexam_ru-3">3. Жұмыс технологиясы</h2>
 <ul>
 <li>☐  Зона UACC_APP: TMA 5000–14 000 футов и TCA(3) до FL190; что выше и ниже.</li>
 <li>☐  Порядок работы с прилетающим и вылетающим бортом: приём, разрешения, передача.</li>
@@ -2145,7 +2163,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>☐  Бедствие, срочность, предупреждение о минимальной высоте.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#phraseology" data-x="aphr">Фразеология APP</a>.</p>
-<h2 id="aexam_ru-5">5. Чтение карт</h2>
+<h2 id="aexam_ru-5">5. Карталарды оқу</h2>
 <ul>
 <li>☐  Прочитать STAR: точки, ограничения «8000+», «9000-», «K230», IAF.</li>
 <li>☐  Найти минимальную высоту векторения на карте 10-1R.</li>
@@ -2184,25 +2202,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>☐  Три вида входа; эшелонирование в зоне и EAT/EFC.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:10">10</a>.</p>
-<h2 id="aexam_ru-11">11. Векторение</h2>
+<h2 id="aexam_ru-11">11. Векторлау</h2>
 <ul>
 <li>☐  Состав указания: курс и цель; ответственность за безопасную высоту.</li>
 <li>☐  Вывод на курс ILS под углом не более 30° и до входа в глиссаду; окончание векторения.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:11">11</a>.</p>
-<h2 id="aexam_ru-12">12. Управление скоростью</h2>
+<h2 id="aexam_ru-12">12. Жылдамдықты басқару</h2>
 <ul>
 <li>☐  IAS и число Маха, шаг 10 узлов или 0,01 Маха.</li>
 <li>☐  Ограничения на конечном этапе (±20 узлов, не ближе 4 NM), отмена ограничения.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:12">12</a>.</p>
-<h2 id="aexam_ru-13">13. Структура воздушного пространства</h2>
+<h2 id="aexam_ru-13">13. Әуе кеңістігінің құрылымы</h2>
 <ul>
 <li>☐  FIR, CTA, TMA, CTR; запретные, ограничения и опасные зоны; МВЛ.</li>
 <li>☐  Запретные зоны у Астаны.</li>
 </ul>
 <p class="where">Где читать: <a class="xref" href="#materials" data-x="amat">Учебные материалы APP</a>, раздел <a class="xref" href="#materials" data-x="amat:13">13</a>.</p>
-<h2 id="aexam_ru-14">14. Аварийные ситуации</h2>
+<h2 id="aexam_ru-14">14. Апатты жағдайлар</h2>
 <ul>
 <li>☐  Бедствие и срочность; коды 7700, 7600, 7500.</li>
 <li>☐  Порядок ASSIST, радиомолчание, аварийное снижение.</li>
@@ -2231,7 +2249,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Практический экзамен S3: не менее 2 часов, не менее 10 вылетов и 10 прилётов, комиссия из двух инструкторов, оценка по EBT (Приложение № 2, п. 2.7).</li>
 <li>Консолидация S3: 25 часов самостоятельной работы на позиции S3 перед переходом к Этапу 4 (Старший инструктор может сократить до 7 часов; Положение, п. 6.3).</li>
 </ol>
-<h2 id="aexam_ru-18">Источники</h2>
+<h2 id="aexam_ru-18">Дереккөздер</h2>
 <ul>
 <li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 5</li>
 <li>Порядок проведения и оценивания аттестационных мероприятий (Приложение № 2), п. 2.2, 2.6, 2.7</li>
