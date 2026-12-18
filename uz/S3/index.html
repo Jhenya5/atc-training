@@ -142,7 +142,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     <div><b>TWR</b>120.400</div>
     <div><b>ATIS</b>126.800</div>
     <div><b>TA / TL</b>13000 ft / FL150</div>
-    <div><b>TMA</b>5000 ft – FL190</div>
+    <div><b>TMA / TCA(3)</b>5000 ft – FL190</div>
   </div>
   <div class="metar" aria-live="polite"><b>METAR UZTT</b><span id="metar">…</span><span class="age" id="metar-age"></span></div>
   <section class="start" data-l="ru"><h2>С чего начать</h2><ol><li><b>Проверьте допуск</b><span>Этап 3 начинается после консолидации рейтинга S2 — 10 часов самостоятельной работы на TWR (при сокращении — от 3 часов; п. 5.1, Положение, п. 6.3). Сообщите инструктору в Discord Central Asian FSS, что готовы начать подготовку на APP.</span></li><li><b>Изучите теорию</b><span>Вкладка <a href="#materials">«Учебные материалы»</a>: 16 тем — назначение ДПК и ДПП, опознавание, векторение, скорость, эшелонирование, давление и переходный слой, зоны ожидания, аварийные ситуации, метеорология.</span></li><li><b>Изучите местные процедуры</b><span>Вкладка <a href="#local">«Местные процедуры»</a>: позиции и зоны, минимальные высоты векторения, STAR и заходы, зоны ожидания, вылеты, отказ связи. Затем вкладка <a href="#phraseology">«Фразеология»</a>: радиообмен APP по АП РУз и вариант VATSIM.</span></li><li><b>Пройдите тест для самопроверки</b><span><a href="test/">Тест S3</a> показывает, что стоит повторить перед экзаменом. Экзамен он не заменяет.</span></li><li><b>Сдайте теоретический экзамен</b><span>Вкладка <a href="#exam">«К экзамену»</a>: чек-лист по 16 темам. Экзамен устный, в Discord; комиссия — минимум два инструктора, средний балл не ниже 4,0, без оценок «1» и «2».</span></li><li><b>Тренажёр, практика и соло-допуск</b><span>В Ташкенте ДПК и ДПП совмещены, поэтому подготовка идёт по совмещённому варианту (пп. 5.3, 5.5): вводный тренажёр на ДПП (п. 5.4), затем не менее четырёх практических сессий с инструктором общей продолжительностью не менее 4 часов (п. 5.5.1) и соло-допуск на ДПП (п. 5.5.4).</span></li><li><b>Проверка, зачётный тренажёр и экзамен S3</b><span>После 50 часов на ДПК и ДПП и двух месяцев с первого соло-допуска — проверка на рабочем месте, зачётный тренажёр и практический экзамен S3: не менее 2 часов, 10 вылетов и 10 прилётов, комиссия из двух инструкторов.</span></li></ol><p class="note">Без соло-допуска на UZTT_APP и UZTT_R_APP работайте только под контролем инструктора. Если что-то непонятно, спрашивайте инструктора или пишите в Discord. Удачи!</p><p class="note">После получения S3 пройдите консолидацию — 25 часов самостоятельной работы на позиции S3 (Старший инструктор может сократить её до 7 часов), затем переходите к <a href="../CTR/">Этапу 4: Control и рейтинг C1</a>.</p><p class="note">Свой прогресс по программе — этапы, часы, сроки, навыки и журнал сессий — ведите на странице <a href="../../progress/">«Мой прогресс»</a> и отправляйте файл инструктору.</p></section>
@@ -244,12 +244,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>1000 футов</td>
 </tr>
 <tr>
-<td>Радиолокационный горизонтальный</td>
-<td>5 NM</td>
+<td>Радиолокационный горизонтальный (AIP РУз ENR 1.6-2)</td>
+<td><strong>Подход:</strong> 20 км (10,8 NM), с АС УВД — <strong>10 км (5,4 NM)</strong>.<br><strong>Зона взлёта и посадки:</strong> 10 км (5,4 NM) за ВС массой ≥ 136 т; <strong>5 км (2,7 NM)</strong> в остальных случаях.</td>
 </tr>
 <tr>
-<td>На конечном этапе захода, по одной посадочной прямой</td>
-<td>3 NM, если это установлено местными процедурами; в Ташкенте — по указанию инструктора</td>
+<td>Радиолокационный (ICAO Doc 4444 / практика VATSIM)</td>
+<td><strong>5 NM</strong> (на конечном этапе захода — 3 NM только при разрешении местными процедурами / инструктором). Всегда применяется <strong>наибольший</strong> из действующих минимумов (включая турбулентность в следе).</td>
 </tr>
 <tr>
 <td>Турбулентность в следе на заходе (GM-ANS-002, п. 8.7.3.4)</td>
@@ -262,7 +262,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>QNH</strong> — давление, приведённое к уровню моря: высотомер показывает высоту над уровнем моря (altitude).</li>
 <li><strong>QFE</strong> — давление на уровне аэродрома: высотомер показывает высоту над аэродромом (height). На горных аэродромах экипаж может докладывать высоту по QFE (АП РУз, п. 176).</li>
-<li><strong>QNE</strong> — стандартное давление 1013,2 гПа (760 мм рт. ст.): полёт по эшелонам.</li>
+<li><strong>STD (1013,2 гПа / 760 мм рт. ст.)</strong> — стандартная установка давления для полёта по эшелонам (FL). <strong>QNE</strong> — барометрическая высота (показание высотомера) на аэродроме при установке стандартного давления 1013,2 гПа (применяется, когда QNH/QFE выходят за пределы шкалы высотомера).</li>
 </ul>
 <p>В Узбекистане едины высота перехода 13 000 футов и эшелон перехода FL150. <strong>При наборе</strong> экипаж переходит на стандартное давление на высоте перехода, <strong>при снижении</strong> — на QNH на эшелоне перехода. <strong>Переходный слой</strong> — пространство между ними; эшелонов в нём не назначают. Чем ниже QNH, тем тоньше слой: при QNH 1013 он около 2000 футов, при QNH 980 — около 1100 футов. Давая снижение ниже эшелона перехода, сообщите QNH, если его нет в ATIS (п. 175).</p>
 <h2 id="amat_ru-10">10. Полёты в зоне ожидания</h2>
@@ -336,7 +336,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="amat_ru-14">14. Аварийные ситуации</h2>
 <ul>
 <li><strong>Бедствие</strong> — MAYDAY, код 7700: угрожает непосредственная опасность. <strong>Срочность</strong> — PAN PAN: опасности нет, но нужна помощь.</li>
-<li>Коды: 7700 — бедствие, 7600 — отказ связи, 7500 — незаконное вмешательство.</li>
+<li><strong>Коды ответчика и ограничения VATSIM (Code of Conduct):</strong> <strong>7700</strong> — бедствие (MAYDAY), <strong>7600</strong> — отказ радиосвязи, <strong>7500</strong> — незаконное вмешательство (<strong>в сети VATSIM имитация захвата ВС и установка кода 7500 строго запрещены</strong>; при установке 7500 предупредите пилота текстом и при отказе сменить код вызовите супервайзера командой <code>.wallop</code>).<div class="tw"><table><thead><tr><th>Ситуация / код</th><th>Действия диспетчера в VATSIM</th></tr></thead><tbody><tr><td><code>7500</code></td><td>Запрещено правилами VATSIM (CoC). Попросить пилота сменить код; при отказе — <code>.wallop</code>.</td></tr><tr><td><code>7600</code></td><td>Отказ радиосвязи: продублировать указания текстом, обеспечить освобождение траектории и приоритет захода.</td></tr><tr><td><code>7700</code> / <code>MAYDAY</code></td><td>Бедствие: безусловный приоритет, минимальные указания, освобождение воздушного пространства и ВПП.</td></tr><tr><td><code>PAN PAN</code></td><td>Срочность: приоритет после бортов в бедствии, содействие по запросу экипажа.</td></tr><tr><td><code>TCAS RA</code></td><td>Не выдавать указаний, противоречащих RA; подтвердить <em>«Понял / Roger»</em> и восстановить контроль после доклада <em>«Clear of conflict»</em>.</td></tr><tr><td>Отключение пилота</td><td>Снять конфликтные ограничения с остальных ВС; при переподключении — заново опознать.</td></tr></tbody></table></div></li>
 <li>Порядок для диспетчера — <strong>ASSIST</strong>: Acknowledge (подтвердите), Separate (обеспечьте интервалы), Silence (требуйте радиомолчания, если нужно), Inform (сообщите TWR, РДЦ, супервайзеру), Support (помогите информацией: погода, ВПП, курс), Time (дайте экипажу время).</li>
 <li>Борт в бедствии имеет приоритет. Не меняйте ему частоту и код без необходимости.</li>
 <li>Аварийное снижение: дайте информацию о движении, разведите другие борта, сообщите минимальную безопасную высоту (АП РУз, § 54).</li>
@@ -454,12 +454,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>1000 fut</td>
 </tr>
 <tr>
-<td>Radiolokatsion gorizontal</td>
-<td>5 NM</td>
+<td>Radiolokatsion gorizontal (O‘zR AIP ENR 1.6-2)</td>
+<td><strong>Podxod (APP):</strong> 20 km (10,8 NM), АС УВД bilan — <strong>10 km (5,4 NM)</strong>.<br><strong>Uchish va qo‘nish zonasi:</strong> ≥ 136 t HK ortidan 10 km (5,4 NM); qolgan hollarda — <strong>5 km (2,7 NM)</strong>.</td>
 </tr>
 <tr>
-<td>Yaqinlashishning yakuniy bosqichida, bitta qo‘nish to‘g‘ri chizig‘ida</td>
-<td>mahalliy tartiblarda belgilangan bo‘lsa, 3 NM; Toshkentda — instruktor ko‘rsatmasi bo‘yicha</td>
+<td>Radiolokatsion (ICAO Doc 4444 / VATSIM amaliyoti)</td>
+<td><strong>5 NM</strong> (yakuniy bosqichda — 3 NM faqat mahalliy tartib / instruktor ruxsati bilan). Har doim amal qiluvchi minimumlardan <strong>eng kattasi</strong> qo‘llaniladi (iz turbulentligi bilan birga).</td>
 </tr>
 <tr>
 <td>Yaqinlashishda iz turbulentligi (GM-ANS-002, 8.7.3.4-band)</td>
@@ -472,7 +472,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>QNH</strong> — dengiz sathiga keltirilgan bosim: balandlik o‘lchagich dengiz sathidan balandlikni ko‘rsatadi (altitude).</li>
 <li><strong>QFE</strong> — aerodrom sathidagi bosim: balandlik o‘lchagich aerodrom ustidagi balandlikni ko‘rsatadi (height). Tog‘li aerodromlarda ekipaj balandlikni QFE bo‘yicha ma’lum qilishi mumkin (AP RUz, 176-band).</li>
-<li><strong>QNE</strong> — standart bosim 1013,2 gPa (760 mm sim. ust.): eshelonlar bo‘yicha parvoz.</li>
+<li><strong>STD (1013,2 gPa / 760 mm sim. ust.)</strong> — eshelonlar (FL) bo‘yicha parvoz uchun standart bosim o‘rnatmasi. <strong>QNE</strong> — standart bosim 1013,2 gPa o‘rnatilganda aerodromdagi balandlik o‘lchagich ko‘rsatkichi (QNH/QFE shkala chegarasidan chiqqanda qo‘llaniladi).</li>
 </ul>
 <p>O‘zbekistonda yagona o‘tish balandligi 13 000 fut va o‘tish esheloni FL150. <strong>Ko‘tarilishda</strong> ekipaj o‘tish balandligida standart bosimga o‘tadi, <strong>pasayishda</strong> — o‘tish eshelonida QNH ga. <strong>O‘tish qatlami</strong> — ular orasidagi bo‘shliq; unda eshelon belgilanmaydi. QNH qanchalik past bo‘lsa, qatlam shunchalik yupqa: QNH 1013 da u taxminan 2000 fut, QNH 980 da — taxminan 1100 fut. O‘tish eshelonidan pastga pasayishga ruxsat berishda, agar ATIS da bo‘lmasa, QNH ni ayting (175-band).</p>
 <h2 id="amat_uz-10">10. Kutish zonasida parvozlar</h2>
@@ -546,7 +546,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="amat_uz-14">14. Avariya holatlari</h2>
 <ul>
 <li><strong>Halokat</strong> — MAYDAY, 7700 kodi: bevosita xavf tahdid solmoqda. <strong>Shoshilinchlik</strong> — PAN PAN: xavf yo‘q, lekin yordam kerak.</li>
-<li>Kodlar: 7700 — halokat, 7600 — aloqa uzilishi, 7500 — noqonuniy aralashuv.</li>
+<li><strong>Javob qaytargich kodlari va VATSIM cheklovlari (Code of Conduct):</strong> <strong>7700</strong> — halokat (MAYDAY), <strong>7600</strong> — radioaloqa uzilishi, <strong>7500</strong> — noqonuniy aralashuv (<strong>VATSIM tarmog‘ida havo kemasini egallab olishni imitatsiya qilish va 7500 kodini o‘rnatish qat’iyan taqiqlanadi</strong>; 7500 o‘rnatilsa matnda ogohlantiring, rad etsa — <code>.wallop</code>).<div class="tw"><table><thead><tr><th>Vaziyat / kod</th><th>VATSIM da dispetcher harakatlari</th></tr></thead><tbody><tr><td><code>7500</code></td><td>VATSIM qoidalari (CoC) bilan taqiqlangan. Kodni o‘zgartirishni so‘rash; rad etsa — <code>.wallop</code>.</td></tr><tr><td><code>7600</code></td><td>Aloqa uzilishi: ko‘rsatmalarni matnda takrorlash, yo‘lni bo‘shatish va qo‘nish ustuvorligini berish.</td></tr><tr><td><code>7700</code> / <code>MAYDAY</code></td><td>Halokat: mutlaq ustuvorlik, havo hududi va UQYni bo‘shatish.</td></tr><tr><td><code>PAN PAN</code></td><td>Shoshilinchlik: halokatdagi bortlardan keyingi ustuvorlik.</td></tr><tr><td><code>TCAS RA</code></td><td>RA ga zid ko‘rsatma bermaslik; <em>«Roger»</em> deb tasdiqlash, <em>«Clear of conflict»</em> dan keyin boshqaruvni tiklash.</td></tr></tbody></table></div></li>
 <li>Dispetcher uchun tartib — <strong>ASSIST</strong>: Acknowledge (tasdiqlang), Separate (intervallarni ta’minlang), Silence (kerak bo‘lsa radio sukutini talab qiling), Inform (TWR, RDM, supervayzerga xabar bering), Support (ma’lumot bilan yordam bering: ob-havo, UQY, kurs), Time (ekipajga vaqt bering).</li>
 <li>Halokatdagi bort ustuvorlikka ega. Zarurat bo‘lmasa uning chastotasi va kodini o‘zgartirmang.</li>
 <li>Avariya pasayishi: harakat haqida ma’lumot bering, boshqa bortlarni ajrating, minimal xavfsiz balandlikni ayting (AP RUz, 54-§).</li>
@@ -664,12 +664,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td>1000 ft</td>
 </tr>
 <tr>
-<td>Radar horizontal</td>
-<td>5 NM</td>
+<td>Radar horizontal (Uzbekistan AIP ENR 1.6-2)</td>
+<td><strong>Approach:</strong> 20 km (10.8 NM), with automated ATC system — <strong>10 km (5.4 NM)</strong>.<br><strong>Take-off &amp; landing area:</strong> 10 km (5.4 NM) behind ≥ 136 t aircraft; <strong>5 km (2.7 NM)</strong> otherwise.</td>
 </tr>
 <tr>
-<td>On final, on the same final approach track</td>
-<td>3 NM, if local procedures allow it; at Tashkent — as the instructor says</td>
+<td>Radar (ICAO Doc 4444 / VATSIM practice)</td>
+<td><strong>5 NM</strong> (3 NM on final only if authorised by local procedures / instructor). Always apply the <strong>largest</strong> applicable minimum (including wake turbulence).</td>
 </tr>
 <tr>
 <td>Wake turbulence on approach (GM-ANS-002, para 8.7.3.4)</td>
@@ -682,7 +682,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <ul>
 <li><strong>QNH</strong> — pressure reduced to sea level: the altimeter reads height above sea level (altitude).</li>
 <li><strong>QFE</strong> — pressure at aerodrome level: the altimeter reads height above the aerodrome (height). At mountain aerodromes the crew may report height on QFE (AP RUz, item 176).</li>
-<li><strong>QNE</strong> — standard pressure 1013.2 hPa (760 mm Hg): flight on flight levels.</li>
+<li><strong>STD (1013.2 hPa / 760 mm Hg)</strong> — standard pressure setting for flying flight levels (FL). <strong>QNE</strong> — the altimeter reading (pressure altitude) at the aerodrome when 1013.2 hPa is set (used when QNH/QFE falls outside the altimeter subscale).</li>
 </ul>
 <p>Uzbekistan uses a single transition altitude of 13,000 ft and transition level FL150. <strong>On the climb</strong> the crew sets standard pressure at the transition altitude, <strong>on the descent</strong> — QNH at the transition level. The <strong>transition layer</strong> is the space between them; no levels are assigned in it. The lower the QNH, the thinner the layer: at QNH 1013 it is about 2000 ft, at QNH 980 about 1100 ft. When clearing a descent below the transition level, give the QNH if it is not in the ATIS (item 175).</p>
 <h2 id="amat_en-10">10. Holding</h2>
@@ -756,7 +756,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="amat_en-14">14. Emergencies</h2>
 <ul>
 <li><strong>Distress</strong> — MAYDAY, code 7700: grave and imminent danger. <strong>Urgency</strong> — PAN PAN: no immediate danger, but help is needed.</li>
-<li>Codes: 7700 — emergency, 7600 — radio failure, 7500 — unlawful interference.</li>
+<li><strong>Squawk codes and VATSIM rules (Code of Conduct):</strong> <strong>7700</strong> — emergency (MAYDAY), <strong>7600</strong> — radio failure, <strong>7500</strong> — unlawful interference (<strong>simulating hijacking or squawking 7500 is strictly prohibited on VATSIM</strong>; ask the pilot by text to change squawk, and use <code>.wallop</code> if they refuse).<div class="tw"><table><thead><tr><th>Situation / code</th><th>Controller actions on VATSIM</th></tr></thead><tbody><tr><td><code>7500</code></td><td>Prohibited by VATSIM CoC. Request squawk change; if refused, call a supervisor via <code>.wallop</code>.</td></tr><tr><td><code>7600</code></td><td>Radio failure: send clearances by text, keep the flight path clear, give landing priority.</td></tr><tr><td><code>7700</code> / <code>MAYDAY</code></td><td>Distress: unconditional priority, clear airspace and runway, minimal transmissions.</td></tr><tr><td><code>PAN PAN</code></td><td>Urgency: priority after distress traffic, assist as requested.</td></tr><tr><td><code>TCAS RA</code></td><td>Do not issue instructions contrary to the RA; acknowledge <em>«Roger»</em> and resume control after <em>«Clear of conflict»</em>.</td></tr></tbody></table></div></li>
 <li>The controller's sequence — <strong>ASSIST</strong>: Acknowledge, Separate, Silence (impose radio silence if needed), Inform (TWR, area control, a supervisor), Support (weather, runway, headings), Time (give the crew time).</li>
 <li>An aircraft in distress has priority. Do not change its frequency or code unless necessary.</li>
 <li>Emergency descent: give traffic information, move other aircraft clear, give the minimum safe altitude (AP RUz, § 54).</li>
@@ -843,7 +843,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Деление ДПК и ДПП.</strong> В пакете UZB оно не опубликовано, а в реальной работе задано ИПП (п. 5.1–5.2):</p>
 <ul>
 <li>APP-L (нижний сектор, на VATSIM — ДПК, UZTT_R_APP) — зона взлёта и посадки (CTR) от безопасной высоты до 9000 футов включительно;</li>
-<li>APP-U (верхний сектор, на VATSIM — ДПП, UZTT_APP) — район аэродрома от 6000 футов до FL150, кроме зоны APP-L; обычно он совмещает функции APP-L и разделяется, только когда превышена пропускная способность;</li>
+<li>APP-U (в реальной ИПП — верхний сектор от 6000 футов до FL150, кроме зоны APP-L); <strong>в сектор-пакете UZB (VATSIM)</strong> позиция <code>UZTT_APP</code> (<code>119.400</code>) объединяет TMA (5000–14 000 футов) и TCA(3) (14 000 футов – FL190), а <code>UZTT_R_APP</code> (<code>122.900</code> — в реальном AIP резервная частота Подхода) открывается отдельно как ДПК (Круг) при высоком трафике. В VATSIM приоритет имеют границы сектор-пакета UZB;</li>
 <li>передача APP-L ↔ APP-U — по границе CTR на высотах 6000–9000 футов, по вертикали — 9000/10 000 футов в пределах CTR.</li>
 </ul>
 <p>Когда в сети обе позиции, пользуйтесь этими рубежами, если инструктор не назначил иное. ДПП строит очередь и выводит борта к IAF, ДПК векторит на конечный этап и принимает вылетающих от TWR. Если ДПК нет в сети, всё это делает ДПП.</p>
@@ -913,7 +913,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
-<p>Безопасные для векторения направления — юг и запад. К северу и востоку от аэродрома горы, и векторение там идёт на больших высотах. Точные границы секторов — на карте.</p>
+<p>Безопасность векторения определяется строго по карте минимальных высот векторения (MVA, карта <code>10-1R</code>), рельефу и границам конкретного сектора: к северу и востоку от Ташкента расположены горные массивы с высокими минимумами (до 13 400 футов и выше), к югу и западу высоты ниже, но снижение ниже MVA своего сектора запрещено в любом направлении.</p>
 <h2 id="aloc_ru-3">3. Схемы прибытия (STAR)</h2>
 <p>Имя STAR состоит из точки начала, номера и буквы серии. Точки начала: DIBAD, DOSOR, KUFIM, LEPVO, MIKNO, NIMAG, OGRIP, TISIB, BAMGU.</p>
 <div class="tw"><table>
@@ -1127,7 +1127,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>ДПК va ДПП bo‘linishi.</strong> UZB paketida u e’lon qilinmagan, real ishda esa ИПП bilan belgilangan (5.1–5.2-bandlar):</p>
 <ul>
 <li>APP-L (quyi sektor, VATSIM da — ДПК, UZTT_R_APP) — xavfsiz balandlikdan 9000 futgacha (shu jumladan) uchish va qo‘nish zonasi (CTR);</li>
-<li>APP-U (yuqori sektor, VATSIM da — ДПП, UZTT_APP) — APP-L zonasidan tashqari, 6000 futdan FL150 gacha aerodrom hududi; odatda APP-L vazifalarini ham bajaradi va faqat o‘tkazish qobiliyati oshib ketganda ajratiladi;</li>
+<li>APP-U (real ИПП da — 6000 futdan FL150 gacha yuqori sektor, APP-L zonasidan tashqari); <strong>UZB sektor paketida (VATSIM)</strong> <code>UZTT_APP</code> (<code>119.400</code>) TMA (5000–14 000 fut) va TCA(3) (14 000 fut – FL190) ni birlashtiradi, <code>UZTT_R_APP</code> (<code>122.900</code> — real AIP da Podxod zaxira chastotasi) esa yuqori trafikda alohida ДПК (Aylana) sifatida ochiladi. VATSIM da UZB sektor paketi chegaralari ustuvor;</li>
 <li>APP-L ↔ APP-U topshirish — CTR chegarasi bo‘yicha 6000–9000 futda, vertikal bo‘yicha — CTR doirasida 9000/10 000 fut.</li>
 </ul>
 <p>Ikkala pozitsiya tarmoqda bo‘lsa, instruktor boshqacha belgilamagan bo‘lsa, shu chegaralardan foydalaning. ДПП navbat tuzadi va bortlarni IAF ga olib chiqadi, ДПК yakuniy bosqichga vektorlaydi va uchib ketayotganlarni TWR dan qabul qiladi. ДПК tarmoqda bo‘lmasa, bularning hammasini ДПП bajaradi.</p>
@@ -1197,7 +1197,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
-<p>Vektorlash uchun xavfsiz yo‘nalishlar — janub va g‘arb. Aerodromdan shimol va sharqda tog‘lar bor va u yerda vektorlash katta balandliklarda bo‘ladi. Sektorlarning aniq chegaralari — xaritada.</p>
+<p>Vektorlash xavfsizligi qat’iy ravishda minimal vektorlash balandliklari xaritasi (MVA, <code>10-1R</code>), relyef va muayyan sektor chegaralari bo‘yicha belgilanadi: Toshkentdan shimol va sharqda tog‘lar sababli minimumlar baland (13 400 futgacha va undan yuqori), janub va g‘arbda pastroq, ammo istalgan yo‘nalishda o‘z sektoringiz MVA dan pastga tushirish taqiqlanadi.</p>
 <h2 id="aloc_uz-3">3. Kelish sxemalari (STAR)</h2>
 <p>STAR nomi boshlanish nuqtasi, raqam va seriya harfidan iborat. Boshlanish nuqtalari: DIBAD, DOSOR, KUFIM, LEPVO, MIKNO, NIMAG, OGRIP, TISIB, BAMGU.</p>
 <div class="tw"><table>
@@ -1411,7 +1411,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>The Radar/Approach split.</strong> It is not published in the UZB package, but in real operations the ИПП defines it (paras 5.1–5.2):</p>
 <ul>
 <li>APP-L (lower sector, on VATSIM — Radar, UZTT_R_APP) — the control zone (CTR) from the safe altitude up to 9000 ft inclusive;</li>
-<li>APP-U (upper sector, on VATSIM — Approach, UZTT_APP) — the aerodrome area from 6000 ft to FL150, outside the APP-L zone; it normally also does APP-L's job and is split only when its capacity is exceeded;</li>
+<li>APP-U (in the real ИПП — upper sector from 6000 ft to FL150 outside APP-L); <strong>in the UZB sector package (VATSIM)</strong>, <code>UZTT_APP</code> (<code>119.400</code>) covers both TMA (5000–14,000 ft) and TCA(3) (14,000 ft – FL190), while <code>UZTT_R_APP</code> (<code>122.900</code> — standby APP frequency in the real AIP) opens separately as Radar when traffic requires splitting. On VATSIM, the UZB sector package boundaries take precedence;</li>
 <li>APP-L ↔ APP-U hand-off — at the CTR boundary at 6000–9000 ft, and vertically at 9000/10,000 ft within the CTR.</li>
 </ul>
 <p>When both are online, use these boundaries unless the instructor sets others. Approach builds the sequence and brings aircraft to the IAF; Radar vectors them onto final and takes departures from TWR. If Radar is offline, Approach does all of this.</p>
@@ -1481,7 +1481,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
-<p>The safe directions for vectoring are south and west. North and east of the aerodrome are mountains, and vectoring there is at much higher altitudes. The exact sector boundaries are on the chart.</p>
+<p>Vectoring safety is determined strictly by the Minimum Vectoring Altitude chart (MVA, chart <code>10-1R</code>), terrain and sector boundaries: north and east of Tashkent are mountains with high minima (up to 13,400 ft and above), while south and west have lower minima — descending below the active sector MVA is prohibited in any direction.</p>
 <h2 id="aloc_en-3">3. Arrival procedures (STAR)</h2>
 <p>A STAR name is made of the starting fix, a number and a series letter. Starting fixes: DIBAD, DOSOR, KUFIM, LEPVO, MIKNO, NIMAG, OGRIP, TISIB, BAMGU.</p>
 <div class="tw"><table>

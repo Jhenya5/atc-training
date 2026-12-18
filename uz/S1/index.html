@@ -714,7 +714,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Пилот обязан повторить разрешение. DEL внимательно слушает повторение и исправляет ошибки, особенно в SID, наборе и коде ответчика.</p>
 <p><strong>Разрешение с учётом правил полёта и навигации:</strong></p>
 <ul>
-<li>Борт с RNAV 1 (R в поле 10): «UZB123, … выход BAMUT 2C, ВПП 26R, набор по схеме, ответчик 2041».</li>
+<li>Борт с RNAV 1 (<code>R</code> в поле 10 и <code>PBN/D1–D4</code> в поле 18): «UZB123, … выход BAMUT 2C, ВПП 26R, набор по схеме, ответчик 2041».</li>
 <li>Борт без RNAV 1: тот же выход по DVOR/DME — «UZB456, … выход BAMUT 2H, ВПП 26R, набор по схеме, ответчик 2042».</li>
 <li>Полёт по ПВП: SID не назначается. Маршрут выхода, высоту и код DEL сначала согласует с подходом или районом и только потом передаёт пилоту.</li>
 </ul>
@@ -1425,7 +1425,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>Uchuvchi ruxsatni takrorlashi shart. DEL takrorlashni diqqat bilan tinglaydi va xatolarni, ayniqsa SID, balandlik olish va javob qaytargich kodidagi xatolarni tuzatadi.</p>
 <p><strong>Parvoz qoidalari va navigatsiyani hisobga olgan ruxsat:</strong></p>
 <ul>
-<li>RNAV 1 li bort (10-maydonda R): «UZB123, … выход BAMUT 2C, ВПП 26R, набор по схеме, ответчик 2041».</li>
+<li>RNAV 1 li bort (10-maydonda <code>R</code> va 18-maydonda <code>PBN/D1–D4</code>): «UZB123, … выход BAMUT 2C, ВПП 26R, набор по схеме, ответчик 2041».</li>
 <li>RNAV 1 siz bort: xuddi shu chiqish DVOR/DME bo‘yicha — «UZB456, … выход BAMUT 2H, ВПП 26R, набор по схеме, ответчик 2042».</li>
 <li>VFR bo‘yicha parvoz: SID tayinlanmaydi. DEL chiqish marshruti, balandlik va kodni avval yaqinlashish yoki hudud dispetcheri bilan kelishadi va shundan keyingina uchuvchiga uzatadi.</li>
 </ul>
@@ -2137,7 +2137,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p>The pilot must read the clearance back. DEL listens carefully to the readback and corrects errors, especially in the SID, climb and squawk.</p>
 <p><strong>Clearance depending on flight rules and navigation:</strong></p>
 <ul>
-<li>Aircraft with RNAV 1 (R in item 10): "UZB123, … BAMUT 2C departure, runway 26R, climb via SID, squawk 2041".</li>
+<li>Aircraft with RNAV 1 (<code>R</code> in item 10 and <code>PBN/D1–D4</code> in item 18): "UZB123, … BAMUT 2C departure, runway 26R, climb via SID, squawk 2041".</li>
 <li>Aircraft without RNAV 1: the same exit via DVOR/DME: "UZB456, … BAMUT 2H departure, runway 26R, climb via SID, squawk 2042".</li>
 <li>VFR flight: no SID is assigned. DEL first coordinates the departure route, altitude and code with approach or area control, and only then passes them to the pilot.</li>
 </ul>
@@ -2456,7 +2456,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>DEL выдаёт разрешение: пункт назначения, SID, ВПП, начальный набор, код. Начальный набор задаёт схема SID: 8000 футов, для TISIB 2E и TISIB 2F — FL150. Иной набор назначает диспетчер.</li>
 <li>После верного повторения DEL ставит отметку о разрешении в метке и передаёт борт на Ташкент-Руление 121,7.</li>
 </ol>
-<p><strong>Схемы вылета (SID).</strong> RNAV-схемы требуют допуска RNAV 1 (буква R в поле 10 плана полёта). Если допуска нет или отказал GNSS, назначается схема серии 2H по DVOR/DME.</p>
+<p><strong>Схемы вылета (SID).</strong> RNAV-схемы требуют допуска <strong>RNAV 1</strong>: буква <code>R</code> в поле 10 указывает лишь на наличие PBN, а конкретную спецификацию обязательно проверяют в <strong>поле 18</strong> (<code>PBN/D1</code> — все датчики, <code>D2</code> — GNSS, <code>D3</code> — DME/DME, <code>D4</code> — DME/DME/IRU; либо <code>O1</code>/<code>O2</code> для RNP 1). Пример: с <code>PBN/A1B1C1D1</code> назначают RNAV-SID (<code>2A/2C/2E/2F</code>); если указано только <code>PBN/A1B1C1</code>, нет группы <code>PBN/</code> при наличии <code>R</code> или отказал GNSS — назначается схема серии <code>2H</code> по DVOR/DME.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2768,7 +2768,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>DEL ruxsat beradi: manzil punkti, SID, UQY, dastlabki balandlik olish, kod. Dastlabki balandlik olishni SID sxemasi belgilaydi: 8000 fut, TISIB 2E va TISIB 2F uchun — FL150. Boshqa balandlikni dispetcher tayinlaydi.</li>
 <li>To‘g‘ri takrorlangandan keyin DEL metkada ruxsat belgisini qo‘yadi va bortni Toshkent-Ruleniye 121,7 ga topshiradi.</li>
 </ol>
-<p><strong>Uchib ketish sxemalari (SID).</strong> RNAV sxemalari RNAV 1 ruxsatini talab qiladi (parvoz rejasining 10-maydonida R harfi). Ruxsat bo‘lmasa yoki GNSS ishdan chiqsa, DVOR/DME bo‘yicha 2H seriyali sxema tayinlanadi.</p>
+<p><strong>Uchib ketish sxemalari (SID).</strong> RNAV sxemalari <strong>RNAV 1</strong> ruxsatini talab qiladi: 10-maydondagi <code>R</code> harfi faqat PBN borligini bildiradi, aniq spetsifikatsiya esa <strong>18-maydonda</strong> tekshiriladi (<code>PBN/D1</code> — barcha datchiklar, <code>D2</code> — GNSS, <code>D3</code> — DME/DME, <code>D4</code> — DME/DME/IRU; yoki RNP 1 uchun <code>O1</code>/<code>O2</code>). Masalan, <code>PBN/A1B1C1D1</code> bo‘lsa RNAV-SID (<code>2A/2C/2E/2F</code>), faqat <code>PBN/A1B1C1</code> bo‘lsa, <code>PBN/</code> ko‘rsatilmagan bo‘lsa yoki GNSS ishdan chiqsa — DVOR/DME bo‘yicha <code>2H</code> seriyali sxema tayinlanadi.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -3081,7 +3081,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>DEL issues the clearance: destination, SID, runway, initial climb, code. The initial climb is set by the SID: 8000 feet, and FL150 for TISIB 2E and TISIB 2F. A different climb is assigned by the controller.</li>
 <li>After a correct readback DEL sets the clearance flag in the tag and hands the aircraft over to Tashkent Ground 121.7.</li>
 </ol>
-<p><strong>Departure procedures (SID).</strong> RNAV procedures require RNAV 1 approval (letter R in item 10 of the flight plan). If there is no approval or GNSS has failed, a 2H series procedure via DVOR/DME is assigned.</p>
+<p><strong>Departure procedures (SID).</strong> RNAV procedures require <strong>RNAV 1</strong> approval: letter <code>R</code> in item 10 only indicates PBN capability; the actual specification must be verified in <strong>item 18</strong> (<code>PBN/D1</code> all sensors, <code>D2</code> GNSS, <code>D3</code> DME/DME, <code>D4</code> DME/DME/IRU; or <code>O1</code>/<code>O2</code> for RNP 1). For example, <code>PBN/A1B1C1D1</code> qualifies for RNAV SIDs (<code>2A/2C/2E/2F</code>); if only <code>PBN/A1B1C1</code> is filed, <code>PBN/</code> is missing, or GNSS has failed, assign a conventional <code>2H</code> series SID via DVOR/DME.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -4895,7 +4895,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_ru-13">13. Диспетчерское разрешение на вылет</h2>
 <ul>
 <li>☐  Назвать элементы разрешения по порядку: позывной, пункт назначения, SID или маршрут выхода и ВПП, начальный набор, код ответчика, при необходимости частота.</li>
-<li>☐  Выбрать SID с учётом навигационных возможностей: с RNAV 1 (R в поле 10) — серии 2A, 2C, 2E, 2F; без него — 2H по DVOR/DME.</li>
+<li>☐  Выбрать SID с учётом навигационных возможностей: с RNAV 1 (R в поле 10 и PBN/D1–D4 в поле 18) — серии 2A, 2C, 2E, 2F; без него — 2H по DVOR/DME.</li>
 <li>☐  Учесть правила полёта: для ПВП разрешение даётся без SID и согласуется с подходом или районом.</li>
 <li>☐  Проверить план полёта: аэродромы, первую точку маршрута, эшелон, оборудование (поле 10), PBN в поле 18.</li>
 </ul>
@@ -5018,7 +5018,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_uz-13">13. Uchib ketishga dispetcherlik ruxsati</h2>
 <ul>
 <li>☐  Ruxsat elementlarini tartib bilan ayting: chaqiruv belgisi, manzil punkti, SID yoki chiqish marshruti va UQY, dastlabki balandlik olish, javob qaytargich kodi, zarur bo‘lsa chastota.</li>
-<li>☐  Navigatsiya imkoniyatlarini hisobga olib SID tanlang: RNAV 1 bilan (10-maydonda R) — 2A, 2C, 2E, 2F seriyalari; usiz — DVOR/DME bo‘yicha 2H.</li>
+<li>☐  Navigatsiya imkoniyatlarini hisobga olib SID tanlang: RNAV 1 bilan (10-maydonda R va 18-maydonda PBN/D1–D4) — 2A, 2C, 2E, 2F seriyalari; usiz — DVOR/DME bo‘yicha 2H.</li>
 <li>☐  Parvoz qoidalarini hisobga oling: VFR uchun ruxsat SID siz beriladi va yaqinlashish yoki hudud bilan kelishiladi.</li>
 <li>☐  Parvoz rejasini tekshiring: aerodromlar, marshrutning birinchi nuqtasi, eshelon, jihozlar (10-maydon), 18-maydondagi PBN.</li>
 </ul>
@@ -5142,7 +5142,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h2 id="exam_en-13">13. Departure clearance</h2>
 <ul>
 <li>☐  Name the elements of the clearance in order: callsign, destination, SID or departure route and runway, initial climb, transponder code, frequency if needed.</li>
-<li>☐  Choose a SID taking navigation capability into account: with RNAV 1 (R in item 10) — series 2A, 2C, 2E, 2F; without it — 2H via DVOR/DME.</li>
+<li>☐  Choose a SID taking navigation capability into account: with RNAV 1 (R in item 10 and PBN/D1–D4 in item 18) — series 2A, 2C, 2E, 2F; without it — 2H via DVOR/DME.</li>
 <li>☐  Take the flight rules into account: for VFR the clearance is given without a SID and coordinated with approach or area control.</li>
 <li>☐  Check the flight plan: aerodromes, first route point, level, equipment (item 10), PBN in item 18.</li>
 </ul>
@@ -5328,7 +5328,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Вопрос или задание</th><th>Что ожидаем <span class="th-note">нажмите, чтобы открыть</span></th></tr></thead>
 <tbody>
 <tr><td class="n">16.1</td><td class="q">Откройте план полёта и назовите, что проверяете.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Тип и категория ВС, оборудование (R — RNAV, W — RVSM), правила полёта (I/V), аэродром назначения, первая точка маршрута (по ней выбирается SID), маршрут, эшелон.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
-<tr><td class="n">16.2</td><td class="q">В плане нет буквы R в поле 10. Какую SID дать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Серию 2H по DVOR/DME, например BAMUT 2H: RNAV-схемы 2A, 2C, 2E, 2F требуют допуска RNAV 1.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">В плане нет буквы R в поле 10 (или нет D1–D4 в поле 18 PBN/). Какую SID дать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Серию 2H по DVOR/DME, например BAMUT 2H: RNAV-схемы 2A, 2C, 2E, 2F требуют допуска RNAV 1.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">16.3</td><td class="q">Маршрут в плане начинается с точки, которой нет среди точек выхода SID. Ваши действия?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Предложить пилоту исправленный маршрут через подходящую точку выхода и внести изменение в план (или попросить пилота переподать план); при нестандартном варианте — согласовать с подходом.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 <tr><td class="n">16.4</td><td class="q">Пилот изменил маршрут после получения разрешения. Что делать?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Проверить новый план, при смене точки выхода выдать новое разрешение с другой SID и получить повторение.</span><span class="ans-hint">Показать ответ</span></button></td></tr>
 </tbody>
@@ -5556,7 +5556,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Savol yoki topshiriq</th><th>Kutilgan javob <span class="th-note">ochish uchun bosing</span></th></tr></thead>
 <tbody>
 <tr><td class="n">16.1</td><td class="q">Parvoz rejasini oching va nimani tekshirishingizni ayting.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">HK turi va toifasi, jihozlar (R — RNAV, W — RVSM), parvoz qoidalari (I/V), borish aerodromi, marshrutning birinchi nuqtasi (SID shu bo‘yicha tanlanadi), marshrut, eshelon.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
-<tr><td class="n">16.2</td><td class="q">Rejaning 10-maydonida R harfi yo‘q. Qaysi SID ni berasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DVOR/DME bo‘yicha 2H seriyasi, masalan BAMUT 2H: 2A, 2C, 2E, 2F RNAV sxemalari RNAV 1 ruxsatini talab qiladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">Rejaning 10-maydonida R harfi yo‘q (yoki 18-maydonda PBN/D1–D4 yo‘q). Qaysi SID ni berasiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">DVOR/DME bo‘yicha 2H seriyasi, masalan BAMUT 2H: 2A, 2C, 2E, 2F RNAV sxemalari RNAV 1 ruxsatini talab qiladi.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
 <tr><td class="n">16.3</td><td class="q">Rejadagi marshrut SID chiqish nuqtalari orasida yo‘q nuqtadan boshlanadi. Harakatlaringiz?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Uchuvchiga mos chiqish nuqtasi orqali tuzatilgan marshrutni taklif qilish va rejaga o‘zgartirish kiritish (yoki uchuvchidan rejani qayta topshirishni so‘rash); nostandart variantda — yaqinlashish dispetcheri bilan kelishish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
 <tr><td class="n">16.4</td><td class="q">Uchuvchi ruxsat olgandan keyin marshrutni o‘zgartirdi. Nima qilish kerak?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Yangi rejani tekshirish, chiqish nuqtasi o‘zgargan bo‘lsa boshqa SID bilan yangi ruxsat berish va takrorlashni olish.</span><span class="ans-hint">Javobni ko‘rsatish</span></button></td></tr>
 </tbody>
@@ -5784,7 +5784,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <thead><tr><th class="n">№</th><th>Question or task</th><th>What we expect <span class="th-note">tap to reveal</span></th></tr></thead>
 <tbody>
 <tr><td class="n">16.1</td><td class="q">Open a flight plan and say what you check.</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Aircraft type and category, equipment (R — RNAV, W — RVSM), flight rules (I/V), destination, the first point of the route (it selects the SID), the route, the level.</span><span class="ans-hint">Show answer</span></button></td></tr>
-<tr><td class="n">16.2</td><td class="q">There is no R in field 10 of the plan. Which SID do you give?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The 2H series via DVOR/DME, for example BAMUT 2H: the RNAV procedures 2A, 2C, 2E, 2F require RNAV 1 approval.</span><span class="ans-hint">Show answer</span></button></td></tr>
+<tr><td class="n">16.2</td><td class="q">There is no R in field 10 (or no D1–D4 in field 18 PBN/). Which SID do you give?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">The 2H series via DVOR/DME, for example BAMUT 2H: the RNAV procedures 2A, 2C, 2E, 2F require RNAV 1 approval.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">16.3</td><td class="q">The route in the plan starts at a point that is not a SID exit point. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Offer the pilot a corrected route via a suitable exit point and amend the plan (or ask the pilot to refile); for a non-standard option — coordinate with approach.</span><span class="ans-hint">Show answer</span></button></td></tr>
 <tr><td class="n">16.4</td><td class="q">The pilot changed the route after receiving the clearance. What do you do?</td><td class="a"><button type="button" class="ans" aria-expanded="false"><span class="ans-t">Check the new plan; if the exit point changed, issue a new clearance with another SID and get a readback.</span><span class="ans-hint">Show answer</span></button></td></tr>
 </tbody>
