@@ -469,6 +469,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Заполните текст ATIS своей позиции в EuroScope: название позиции и частоту ATIS (в пакете UAAA он заполнен в профилях входа).</li>
 <li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Алматы-Деливери закрывается, работайте с Алматы-Руление 121,7»), и только потом отключайтесь.</li>
 </ul>
+<div class="callout"><strong>Алгоритм проверки FPL и работы в EuroScope (S1):</strong>
+<ol>
+<li>Проверьте позывной, тип ВС и категорию турбулентности (WTC), правила полёта (<code>I/V</code>).</li>
+<li>Проверьте оборудование в поле 10 и допуск <code>PBN/</code> в поле 18 (при отсутствии допуска RNAV 1 нельзя выдавать RNAV SID — назначьте конвенциональный выход или согласуйте векторение).</li>
+<li>Сверьте маршрут, первую точку и соответствие выбранного <strong>SID</strong>, запрошенный эшелон (<strong>RFL</strong>) и первоначальный набор.</li>
+<li>Назначьте код SSR, выдайте разрешение, проверьте полный <strong>readback</strong>, отметьте <em>Clearance Received</em> в Departure List и передайте борт на <code>GND</code>.</li>
+</ol></div>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
 <p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
 <div class="tw"><table>
@@ -591,6 +598,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Пример проверки эшелона.</strong> В таблице ИКАО для магнитных путевых углов 000–179° используются нечётные эшелоны (FL290, FL310, FL330…), для 180–359° — чётные (FL300, FL320, FL340…). Рейс UAAA → UUEE уходит на северо-запад, значит ему нужен чётный эшелон; FL330 в плане — ошибка, DEL предлагает FL320 или FL340. Рейс на восток, например в Алматы, — наоборот, нечётный. Направление определяйте по первому участку маршрута после выхода, а действующую таблицу Казахстана сверяйте в ENR 1.7.</p>
 <p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане действуют высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
 <p>На земле DEL и GND интервалы в воздухе не обеспечивают, но GND не допускает конфликтов на РД и перроне.</p>
+<p><strong>Уточнение по эшелонированию:</strong> чётность эшелона определяется по <strong>магнитному путевому углу (МПУ) конкретного участка трассы</strong> (по полукруговой системе ИКАО), а не просто по направлению на аэродром назначения. При развороте маршрута, ограничениях трассы или различии между запрошенным (<strong>RFL</strong>) и разрешённым (<strong>CFL</strong>) эшелоном ориентируйтесь на направление текущего сегмента и ограничения AIRAC.</p>
 <h2 id="mat_ru-7">7. План полёта и разрешение на вылет</h2>
 <p>Пилот подаёт план полёта по форме ИКАО. DEL видит его в клиенте и проверяет до выдачи разрешения.</p>
 <div class="tw"><table>
@@ -1180,6 +1188,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Заполните текст ATIS своей позиции в EuroScope: название позиции и частоту ATIS (в пакете UAAA он заполнен в профилях входа).</li>
 <li>Сдавая позицию, передайте сменщику обстановку по тем же пунктам. Если смены нет, заранее предупредите вышестоящую позицию, сообщите пилотам на частоте, с кем работать дальше («Алматы-Деливери закрывается, работайте с Алматы-Руление 121,7»), и только потом отключайтесь.</li>
 </ul>
+<div class="callout"><strong>Алгоритм проверки FPL и работы в EuroScope (S1):</strong>
+<ol>
+<li>Проверьте позывной, тип ВС и категорию турбулентности (WTC), правила полёта (<code>I/V</code>).</li>
+<li>Проверьте оборудование в поле 10 и допуск <code>PBN/</code> в поле 18 (при отсутствии допуска RNAV 1 нельзя выдавать RNAV SID — назначьте конвенциональный выход или согласуйте векторение).</li>
+<li>Сверьте маршрут, первую точку и соответствие выбранного <strong>SID</strong>, запрошенный эшелон (<strong>RFL</strong>) и первоначальный набор.</li>
+<li>Назначьте код SSR, выдайте разрешение, проверьте полный <strong>readback</strong>, отметьте <em>Clearance Received</em> в Departure List и передайте борт на <code>GND</code>.</li>
+</ol></div>
 <h2 id="mat_ru-5">5. Чтение AIP и аэродромных схем</h2>
 <p>AIP (сборник аэронавигационной информации) Казахстана опубликован на сайте <a href="https://ans.kz/" target="_blank" rel="noopener">Казаэронавигации</a> и состоит из трёх частей.</p>
 <div class="tw"><table>
@@ -1302,6 +1317,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Пример проверки эшелона.</strong> В таблице ИКАО для магнитных путевых углов 000–179° используются нечётные эшелоны (FL290, FL310, FL330…), для 180–359° — чётные (FL300, FL320, FL340…). Рейс UAAA → UUEE уходит на северо-запад, значит ему нужен чётный эшелон; FL330 в плане — ошибка, DEL предлагает FL320 или FL340. Рейс на восток, например в Алматы, — наоборот, нечётный. Направление определяйте по первому участку маршрута после выхода, а действующую таблицу Казахстана сверяйте в ENR 1.7.</p>
 <p><strong>Высота и эшелон перехода.</strong> Ниже высоты перехода набор и снижение выполняются по давлению QNH (высоты), выше — по стандартному давлению 1013 гПа (эшелоны). В Казахстане действуют высота перехода 10 000 футов и эшелон перехода FL120 (раньше были 6000 футов и FL080).</p>
 <p>На земле DEL и GND интервалы в воздухе не обеспечивают, но GND не допускает конфликтов на РД и перроне.</p>
+<p><strong>Уточнение по эшелонированию:</strong> чётность эшелона определяется по <strong>магнитному путевому углу (МПУ) конкретного участка трассы</strong> (по полукруговой системе ИКАО), а не просто по направлению на аэродром назначения. При развороте маршрута, ограничениях трассы или различии между запрошенным (<strong>RFL</strong>) и разрешённым (<strong>CFL</strong>) эшелоном ориентируйтесь на направление текущего сегмента и ограничения AIRAC.</p>
 <h2 id="mat_ru-7">7. План полёта и разрешение на вылет</h2>
 <p>Пилот подаёт план полёта по форме ИКАО. DEL видит его в клиенте и проверяет до выдачи разрешения.</p>
 <div class="tw"><table>
@@ -1891,6 +1907,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Fill in your position's ATIS text in EuroScope: the position name and the ATIS frequency (in the KZR package these are already in the login profiles).</li>
 <li>When handing over, brief your relief on the same points. If nobody relieves you, warn the position above you in advance, tell the pilots on frequency whom to contact next ("Almaty Delivery closing, contact Almaty Ground 121.7"), and only then disconnect.</li>
 </ul>
+<div class="callout"><strong>FPL verification &amp; EuroScope workflow (S1):</strong>
+<ol>
+<li>Check the callsign, aircraft type / WTC, and flight rules (<code>I/V</code>).</li>
+<li>Verify item 10 equipment and item 18 <code>PBN/</code> (without RNAV 1 capability do not issue an RNAV SID — assign a conventional SID or coordinate radar vectors).</li>
+<li>Check the route, first fix and matching <strong>SID</strong>, requested flight level (<strong>RFL</strong>) and initial climb.</li>
+<li>Assign the SSR code, issue the clearance, verify full <strong>readback</strong>, toggle <em>Clearance Received</em> in the Departure List, and hand off to <code>GND</code>.</li>
+</ol></div>
 <h2 id="mat_en-5">5. Reading the AIP and aerodrome charts</h2>
 <p>The AIP (Aeronautical Information Publication) of Kazakhstan is published on the <a href="https://ans.kz/" target="_blank" rel="noopener">Kazaeronavigation</a> website and has three parts.</p>
 <div class="tw"><table>
@@ -2013,6 +2036,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Level check example.</strong> In the ICAO table, magnetic tracks 000–179° use odd levels (FL290, FL310, FL330…), and 180–359° use even levels (FL300, FL320, FL340…). A flight UAAA → UUEE heads north-west, so it needs an even level; FL330 in the plan is wrong, and DEL offers FL320 or FL340. A flight east, for example to Almaty, is the opposite: an odd level. Judge the direction by the first route segment after departure, and check the current table for Kazakhstan in ENR 1.7.</p>
 <p><strong>Transition altitude and level.</strong> Below the transition altitude, climb and descent are flown on QNH (altitudes); above it, on standard pressure 1013 hPa (flight levels). At this aerodrome the transition altitude of 13,000 feet and transition level FL120 (previously 6000 feet and FL080).</p>
 <p>On the ground DEL and GND do not separate aircraft in the air, but GND prevents conflicts on taxiways and the apron.</p>
+<p><strong>Flight level note:</strong> level parity is determined by the <strong>magnetic track of the specific airway segment</strong> (ICAO semicircular rule), not merely by the destination bearing. Account for route turns, airway restrictions, and the difference between requested (<strong>RFL</strong>) and cleared (<strong>CFL</strong>) levels.</p>
 <h2 id="mat_en-7">7. Flight plan and departure clearance</h2>
 <p>The pilot files a flight plan in ICAO format. DEL sees it in the client and checks it before issuing a clearance.</p>
 <div class="tw"><table>
@@ -2355,7 +2379,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Буксировка и запуск:</strong> разрешаются только после получения диспетчерского разрешения (DEL) и подтверждения индекса ATIS.</li>
 <li><strong>Руление:</strong> выдача маршрута до предварительного старта рабочей ВПП <strong>05R / 23L и 05L / 23R</strong>; любое пересечение ВПП согласуется с <code>UAAA_TWR</code> (119.400).</li>
 </ul>
-<div class="tw"><table><thead><tr><th>ВПП</th><th>Примеры действительных SID Алматы (eAIP UAAA AD 2.24.7-10)</th><th>Примечание</th></tr></thead><tbody><tr><td>23L / 23R</td><td>DESOK 1E, DOTAL 1F, GOGDO 1A</td><td>Сверяйте актуальный AIRAC на ans.kz перед выдачей разрешения</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>ВПП</th><th>Примеры действительных SID (UAAA AD 2.24.7-10)</th><th>Примеры действительных STAR</th><th>Примечание</th></tr></thead><tbody><tr><td>05L/23R, 05R/23L</td><td>DESOK 1E, DOTAL 1F, GOGDO 1A</td><td>DESOK 1M, DOTAL 1M, GOGDO 1M</td><td>Перед выдачей сверяйте актуальный AIRAC на ans.kz</td></tr></tbody></table></div>
 <h2 id="loc-src">Источники</h2>
 <ul>
 <li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — AD 2.UAAA</li>
@@ -2379,6 +2403,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Буксировка и запуск:</strong> разрешаются только после получения диспетчерского разрешения (DEL) и подтверждения индекса ATIS.</li>
 <li><strong>Руление:</strong> выдача маршрута до предварительного старта рабочей ВПП <strong>05R / 23L и 05L / 23R</strong>; любое пересечение ВПП согласуется с <code>UAAA_TWR</code> (119.400).</li>
 </ul>
+<div class="tw"><table><thead><tr><th>ВПП</th><th>Примеры действительных SID (UAAA AD 2.24.7-10)</th><th>Примеры действительных STAR</th><th>Примечание</th></tr></thead><tbody><tr><td>05L/23R, 05R/23L</td><td>DESOK 1E, DOTAL 1F, GOGDO 1A</td><td>DESOK 1M, DOTAL 1M, GOGDO 1M</td><td>Перед выдачей сверяйте актуальный AIRAC на ans.kz</td></tr></tbody></table></div>
 <h2 id="loc-src">Источники</h2>
 <ul>
 <li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Республики Казахстан (ans.kz)</a> — AD 2.UAAA</li>
@@ -2402,6 +2427,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Pushback &amp; Start-up:</strong> Issued only with valid ATC clearance and confirmed ATIS letter.</li>
 <li><strong>Taxiing:</strong> Clear aircraft to the active holding point of RWY <strong>05R / 23L и 05L / 23R</strong>; coordinate any runway crossing with <code>UAAA_TWR</code> (119.400).</li>
 </ul>
+<div class="tw"><table><thead><tr><th>RWY</th><th>Sample published SIDs (UAAA AD 2.24.7-10)</th><th>Sample published STARs</th><th>Note</th></tr></thead><tbody><tr><td>05L/23R, 05R/23L</td><td>DESOK 1E, DOTAL 1F, GOGDO 1A</td><td>DESOK 1M, DOTAL 1M, GOGDO 1M</td><td>Verify current AIRAC at ans.kz before issuing</td></tr></tbody></table></div>
 <h2 id="loc-src">Sources</h2>
 <ul>
 <li><a href="https://ans.kz/" target="_blank" rel="noopener">eAIP Republic of Kazakhstan (ans.kz)</a> — AD 2.UAAA</li>

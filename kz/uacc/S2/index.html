@@ -275,6 +275,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>ВПП 04/22 и пересечения с расстоянием между осями менее 760 м для целей эшелонирования по турбулентности в следе считаются одной ВПП. В Астане оси 04 / 22 и 04 / 22 расположены близко (см. <a class="xref" href="#local" data-x="tloc">местные процедуры TWR</a>), поэтому независимые параллельные заходы не выполняются.</p>
+<div class="callout"><strong>Алгоритм выбора рабочей ВПП:</strong> оценивайте направление и скорость ветра (включая порывы, попутную и боковую составляющие), состояние покрытия ВПП и код <strong>RWYCC</strong>, доступность средств захода, видимость/RVR (условия LVP) и интенсивность движения. При смене рабочего курса заранее координируйте передачу с APP/GND и завершите обслуживание уже заходящих/выруливших бортов.</div>
 <h2 id="tmat_ru-5">5. Разрешения на взлёт и посадку</h2>
 <p><strong>Разрешение на взлёт</strong> (Правила полётов ГА РК, п. 138): ветер у поверхности, номер ВПП, изменения погоды и оперативной информации, не вошедшие в ATIS, изменения условий выхода, если они отличаются от выданного разрешения. Слово «взлёт» звучит только в разрешении на взлёт и его отмене (п. 71).</p>
 <p><strong>Разрешение на посадку</strong> (п. 154): ветер у земли, изменения погоды, не вошедшие в ATIS, разрешение, номер ВПП.</p>
@@ -469,6 +470,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>Эти минимумы применяются, когда (eAIP RK, п. 8.7.3.6): ВС летит непосредственно за другим на той же высоте или менее чем на 1000 фут (300 м) ниже; оба ВС используют одну ВПП или параллельные ВПП ближе 760 м (обе ВПП Астаны); либо ВС пересекает след другого на той же высоте или менее чем на 1000 фут (300 м) ниже. За интервал между заходами отвечает APP, но TWR контролирует его на прямой и учитывает при выпуске взлётов между посадками.</p>
 <p>При применении минимума по турбулентности можно дать предупреждение: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<div class="tw"><table>
+<thead><tr><th>Ситуация занятости ВПП</th><th>Правило для диспетчера вышки</th></tr></thead>
+<tbody>
+<tr><td>Взлёт за взлётом / Посадка за посадкой</td><td>Разрешение выдаётся только после освобождения ВПП предыдущим ВС или пролёта торца (с учётом интервалов wake turbulence)</td></tr>
+<tr><td>Пересечение ВПП / Backtrack</td><td>При нахождении ВС на ВПП или перед стоп-линией при LVP разрешение на посадку или взлёт не выдаётся</td></tr>
+<tr><td>Уход на второй круг (Go-around)</td><td>Немедленно прекратите конфликтные взлёты/пересечения, дайте набор по схеме ухода и передайте на APP/R_APP</td></tr>
+<tr><td>Нестандартные ситуации (RTO, отказ связи, закрытие ВПП)</td><td>Сохраняйте ВПП свободной, уточните состояние ВС и необходимость служб, координируйте с APP прекращение заходов</td></tr>
+</tbody></table></div>
 <h2 id="tmat_ru-7">7. Классификация ВС</h2>
 <ul>
 <li><strong>По турбулентности в следе</strong> — J, H, M, L (раздел <a class="xref" href="#materials" data-x="tmat:6">6</a>). Категория указана в плане полёта после типа: A320/M.</li>
@@ -670,6 +679,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>ВПП 04/22 и пересечения с расстоянием между осями менее 760 м для целей эшелонирования по турбулентности в следе считаются одной ВПП. В Астане оси 04 / 22 и 04 / 22 расположены близко (см. <a class="xref" href="#local" data-x="tloc">местные процедуры TWR</a>), поэтому независимые параллельные заходы не выполняются.</p>
+<div class="callout"><strong>Алгоритм выбора рабочей ВПП:</strong> оценивайте направление и скорость ветра (включая порывы, попутную и боковую составляющие), состояние покрытия ВПП и код <strong>RWYCC</strong>, доступность средств захода, видимость/RVR (условия LVP) и интенсивность движения. При смене рабочего курса заранее координируйте передачу с APP/GND и завершите обслуживание уже заходящих/выруливших бортов.</div>
 <h2 id="tmat_ru-5">5. Разрешения на взлёт и посадку</h2>
 <p><strong>Разрешение на взлёт</strong> (Правила полётов ГА РК, п. 138): ветер у поверхности, номер ВПП, изменения погоды и оперативной информации, не вошедшие в ATIS, изменения условий выхода, если они отличаются от выданного разрешения. Слово «взлёт» звучит только в разрешении на взлёт и его отмене (п. 71).</p>
 <p><strong>Разрешение на посадку</strong> (п. 154): ветер у земли, изменения погоды, не вошедшие в ATIS, разрешение, номер ВПП.</p>
@@ -864,6 +874,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>Эти минимумы применяются, когда (eAIP RK, п. 8.7.3.6): ВС летит непосредственно за другим на той же высоте или менее чем на 1000 фут (300 м) ниже; оба ВС используют одну ВПП или параллельные ВПП ближе 760 м (обе ВПП Астаны); либо ВС пересекает след другого на той же высоте или менее чем на 1000 фут (300 м) ниже. За интервал между заходами отвечает APP, но TWR контролирует его на прямой и учитывает при выпуске взлётов между посадками.</p>
 <p>При применении минимума по турбулентности можно дать предупреждение: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<div class="tw"><table>
+<thead><tr><th>Ситуация занятости ВПП</th><th>Правило для диспетчера вышки</th></tr></thead>
+<tbody>
+<tr><td>Взлёт за взлётом / Посадка за посадкой</td><td>Разрешение выдаётся только после освобождения ВПП предыдущим ВС или пролёта торца (с учётом интервалов wake turbulence)</td></tr>
+<tr><td>Пересечение ВПП / Backtrack</td><td>При нахождении ВС на ВПП или перед стоп-линией при LVP разрешение на посадку или взлёт не выдаётся</td></tr>
+<tr><td>Уход на второй круг (Go-around)</td><td>Немедленно прекратите конфликтные взлёты/пересечения, дайте набор по схеме ухода и передайте на APP/R_APP</td></tr>
+<tr><td>Нестандартные ситуации (RTO, отказ связи, закрытие ВПП)</td><td>Сохраняйте ВПП свободной, уточните состояние ВС и необходимость служб, координируйте с APP прекращение заходов</td></tr>
+</tbody></table></div>
 <h2 id="tmat_ru-7">7. Классификация ВС</h2>
 <ul>
 <li><strong>По турбулентности в следе</strong> — J, H, M, L (раздел <a class="xref" href="#materials" data-x="tmat:6">6</a>). Категория указана в плане полёта после типа: A320/M.</li>
@@ -1065,6 +1083,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>RWY 04/22 and intersections less than 760 m apart count as one runway for wake turbulence separation. In Astana the 04 / 22 and 04 / 22 centrelines are close together (see the <a class="xref" href="#local" data-x="tloc">TWR local procedures</a>), so independent parallel approaches are not flown.</p>
+<div class="callout"><strong>Runway-in-use selection:</strong> evaluate wind direction/speed (gusts, tailwind and crosswind components), runway surface condition / <strong>RWYCC</strong>, available approach aids, visibility/RVR (LVP), and traffic flow. Coordinate runway changes early with APP/GND and sequence already cleared arrivals/departures safely.</div>
 <h2 id="tmat_en-5">5. Take-off and landing clearances</h2>
 <p><strong>Take-off clearance</strong> (Aviation Rules of RK, item 138): surface wind, runway, changes in weather and operational information not in the ATIS, changes to the departure conditions if they differ from the clearance issued. The word «take-off» is used only in the take-off clearance and its cancellation (item 71).</p>
 <p><strong>Landing clearance</strong> (item 154): surface wind, weather changes not in the ATIS, the clearance, the runway.</p>
@@ -1259,6 +1278,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>These minima apply when (eAIP RK, para 8.7.3.6): an aircraft flies directly behind another at the same altitude or less than 1000 ft (300 m) below; both aircraft use the same runway or single RWY 04/22 (both Astana runways); or an aircraft crosses behind another at the same altitude or less than 1000 ft (300 m) below. APP is responsible for the spacing between approaches, but TWR watches it on final and allows for it when releasing departures between landings.</p>
 <p>When a wake turbulence minimum applies, a warning may be given: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<div class="tw"><table>
+<thead><tr><th>Runway occupancy scenario</th><th>Tower rule</th></tr></thead>
+<tbody>
+<tr><td>Departure after departure / Arrival after arrival</td><td>Issue clearance only after the preceding aircraft vacates the runway (or meets reduced separation / wake turbulence minima)</td></tr>
+<tr><td>Runway crossing / Backtrack</td><td>While an aircraft occupies the runway or holds at an LVP stop-bar, do not clear another aircraft to land or take off</td></tr>
+<tr><td>Go-around</td><td>Stop conflicting take-offs/crossings immediately, instruct published missed approach climb, and transfer to APP/R_APP</td></tr>
+<tr><td>Abnormal ops (RTO, radio failure, runway closure)</td><td>Keep the runway clear, check aircraft status/assistance needed, and coordinate holding/diversion with APP</td></tr>
+</tbody></table></div>
 <h2 id="tmat_en-7">7. Aircraft classification</h2>
 <ul>
 <li><strong>By wake turbulence</strong> — J, H, M, L (section <a class="xref" href="#materials" data-x="tmat:6">6</a>). The category follows the type in the flight plan: A320/M.</li>

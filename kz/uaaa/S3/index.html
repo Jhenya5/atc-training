@@ -306,6 +306,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Окончание векторения: «следуйте на точку…», «возвращайтесь на STAR над…» (п. 1182) или «resume own navigation» с указанием места.</li>
 <li>Векторение для создания интервала — разворот, курс отворота, «следуйте прежним курсом» или разворот на 360° (п. 117–118).</li>
 </ul>
+<div class="tw"><table>
+<thead><tr><th>Минимальная высота</th><th>Назначение и кто применяет</th></tr></thead>
+<tbody>
+<tr><td><strong>MSA</strong></td><td>Безопасная высота в радиусе 25 NM от средства навигации (для экипажа, ориентир в районе аэродрома)</td></tr>
+<tr><td><strong>MVA / MRVA</strong></td><td>Минимальная высота радиолокационного векторения (используется диспетчером при векторении вне схем; особенно критична южнее Алматы из-за горного рельефа)</td></tr>
+<tr><td><strong>MORA / MEA / MOCA</strong></td><td>Минимальные высоты на маршрутах и вне трасс (обеспечение запаса над препятствиями и приёма РТС)</td></tr>
+<tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
+</tbody></table></div>
+<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения $V_{\text{сбл}} = GS_2 - GS_1$, а сокращение интервала за $t$ минут: $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Пример:</em> если первый борт летит с $GS_1 = 160$ kt, а второй догоняет с $GS_2 = 220$ kt, за 4 минуты интервал сократится на $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
 <h2 id="amat_ru-12">12. Управление скоростью</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
@@ -315,6 +324,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Когда ограничение больше не нужно, отмените его: «восстановите нормальную скорость» или «ограничения по скорости отсутствуют» (п. 1188).</li>
 <li>В Алматы ниже 10 000 футов — не более 250 узлов; на STAR серии W — 230 узлов на дуге (см. <a class="xref" href="#local" data-x="aloc">местные процедуры</a>).</li>
 </ul>
+<p><strong>IAS, TAS, GS и Mach:</strong> диспетчер задаёт ограничения по приборной скорости (<strong>IAS</strong>) на малых и средних высотах и по числу <strong>Mach</strong> на эшелонах; при этом для расчёта интервалов на экране радара используется путевая скорость (<strong>GS</strong>), зависящая от ветра и высоты (<strong>TAS</strong>). При назначении скорости учитывайте ограничения по <strong>STAR</strong> и начинайте торможение заблаговременно до входа в глиссаду.</p>
 <h2 id="amat_ru-13">13. Структура воздушного пространства</h2>
 <div class="tw"><table>
 <thead>
@@ -517,6 +527,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Окончание векторения: «следуйте на точку…», «возвращайтесь на STAR над…» (п. 1182) или «resume own navigation» с указанием места.</li>
 <li>Векторение для создания интервала — разворот, курс отворота, «следуйте прежним курсом» или разворот на 360° (п. 117–118).</li>
 </ul>
+<div class="tw"><table>
+<thead><tr><th>Минимальная высота</th><th>Назначение и кто применяет</th></tr></thead>
+<tbody>
+<tr><td><strong>MSA</strong></td><td>Безопасная высота в радиусе 25 NM от средства навигации (для экипажа, ориентир в районе аэродрома)</td></tr>
+<tr><td><strong>MVA / MRVA</strong></td><td>Минимальная высота радиолокационного векторения (используется диспетчером при векторении вне схем; особенно критична южнее Алматы из-за горного рельефа)</td></tr>
+<tr><td><strong>MORA / MEA / MOCA</strong></td><td>Минимальные высоты на маршрутах и вне трасс (обеспечение запаса над препятствиями и приёма РТС)</td></tr>
+<tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
+</tbody></table></div>
+<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения $V_{\text{сбл}} = GS_2 - GS_1$, а сокращение интервала за $t$ минут: $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Пример:</em> если первый борт летит с $GS_1 = 160$ kt, а второй догоняет с $GS_2 = 220$ kt, за 4 минуты интервал сократится на $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
 <h2 id="amat_ru-12">12. Управление скоростью</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
@@ -526,6 +545,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Когда ограничение больше не нужно, отмените его: «восстановите нормальную скорость» или «ограничения по скорости отсутствуют» (п. 1188).</li>
 <li>В Алматы ниже 10 000 футов — не более 250 узлов; на STAR серии W — 230 узлов на дуге (см. <a class="xref" href="#local" data-x="aloc">местные процедуры</a>).</li>
 </ul>
+<p><strong>IAS, TAS, GS и Mach:</strong> диспетчер задаёт ограничения по приборной скорости (<strong>IAS</strong>) на малых и средних высотах и по числу <strong>Mach</strong> на эшелонах; при этом для расчёта интервалов на экране радара используется путевая скорость (<strong>GS</strong>), зависящая от ветра и высоты (<strong>TAS</strong>). При назначении скорости учитывайте ограничения по <strong>STAR</strong> и начинайте торможение заблаговременно до входа в глиссаду.</p>
 <h2 id="amat_ru-13">13. Структура воздушного пространства</h2>
 <div class="tw"><table>
 <thead>
@@ -728,6 +748,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>Ending vectoring: «proceed direct…», «rejoin STAR at…» (item 1182) or «resume own navigation» with a position.</li>
 <li>Vectoring for spacing: a turn, an offset heading, «continue present heading» or a 360° orbit (items 117–118).</li>
 </ul>
+<div class="tw"><table>
+<thead><tr><th>Minimum altitude</th><th>Meaning and usage</th></tr></thead>
+<tbody>
+<tr><td><strong>MSA</strong></td><td>Minimum Sector Altitude within 25 NM of a navaid (pilot reference around the aerodrome)</td></tr>
+<tr><td><strong>MVA / MRVA</strong></td><td>Minimum Vectoring / Radar Vectoring Altitude (used by ATC when vectoring off published routes; critical south of Almaty due to high terrain)</td></tr>
+<tr><td><strong>MORA / MEA / MOCA</strong></td><td>Minimum off-route and enroute altitudes (obstacle clearance and navaid reception)</td></tr>
+<tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Obstacle clearance and decision/minimum descent altitudes on final approach (used by flight crew per IAC)</td></tr>
+</tbody></table></div>
+<p><strong>Closing speed calculation:</strong> for same-track traffic, $V_{\text{close}} = GS_2 - GS_1$, and spacing reduction over $t$ minutes is $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Example:</em> if the lead aircraft has $GS_1 = 160$ kt and the trailing aircraft has $GS_2 = 220$ kt, over 4 minutes spacing decreases by $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
 <h2 id="amat_en-12">12. Speed control</h2>
 <ul>
 <li>Speeds are given in knots of indicated airspeed (IAS), at high levels as a Mach number; in steps of 10 kt or Mach 0.01 (eAIP RK, 4.6).</li>
@@ -737,6 +766,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>When a restriction is no longer needed, cancel it: «resume normal speed» or «no ATC speed restrictions» (item 1188).</li>
 <li>At Almaty: no more than 250 kt below 10,000 ft; 230 kt on the arc of the W-series STARs (see <a class="xref" href="#local" data-x="aloc">local procedures</a>).</li>
 </ul>
+<p><strong>IAS, TAS, GS and Mach:</strong> ATC assigns indicated airspeed (<strong>IAS</strong>) at low/medium altitudes and <strong>Mach</strong> at high flight levels, while radar spacing depends on ground speed (<strong>GS</strong>), which varies with wind and true airspeed (<strong>TAS</strong>). Always respect published <strong>STAR</strong> speed constraints and begin speed reduction early before glideslope intercept.</p>
 <h2 id="amat_en-13">13. Airspace structure</h2>
 <div class="tw"><table>
 <thead>
