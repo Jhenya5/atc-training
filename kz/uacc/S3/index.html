@@ -314,7 +314,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>MORA / MEA / MOCA</strong></td><td>Минимальные высоты на маршрутах и вне трасс (обеспечение запаса над препятствиями и приёма РТС)</td></tr>
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
 </tbody></table></div>
-<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения $V_{\text{сбл}} = GS_2 - GS_1$, а сокращение интервала за $t$ минут: $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Пример:</em> если первый борт летит с $GS_1 = 160$ kt, а второй догоняет с $GS_2 = 220$ kt, за 4 минуты интервал сократится на $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
+<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения <code>V<sub>сбл</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, а сокращение интервала за <code>t</code> минут: <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Пример:</em> если первый борт летит с <code>GS<sub>1</sub> = 160 kt</code>, а второй догоняет с <code>GS<sub>2</sub> = 220 kt</code>, за 4 минуты интервал сократится на <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
 <h2 id="amat_ru-12">12. Управление скоростью</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
@@ -535,7 +535,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>MORA / MEA / MOCA</strong></td><td>Минимальные высоты на маршрутах и вне трасс (обеспечение запаса над препятствиями и приёма РТС)</td></tr>
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Высоты пролёта препятствий и принятия решения на конечном этапе захода (применяются экипажем по карте захода)</td></tr>
 </tbody></table></div>
-<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения $V_{\text{сбл}} = GS_2 - GS_1$, а сокращение интервала за $t$ минут: $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Пример:</em> если первый борт летит с $GS_1 = 160$ kt, а второй догоняет с $GS_2 = 220$ kt, за 4 минуты интервал сократится на $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
+<p><strong>Расчёт сближения при очерёдности:</strong> при попутном движении скорость сближения <code>V<sub>сбл</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, а сокращение интервала за <code>t</code> минут: <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Пример:</em> если первый борт летит с <code>GS<sub>1</sub> = 160 kt</code>, а второй догоняет с <code>GS<sub>2</sub> = 220 kt</code>, за 4 минуты интервал сократится на <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
 <h2 id="amat_ru-12">12. Управление скоростью</h2>
 <ul>
 <li>Скорость задают в узлах приборной скорости (IAS), на больших эшелонах — числом Маха; шагами, кратными 10 узлам или 0,01 Маха (eAIP RK, 4.6).</li>
@@ -756,7 +756,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <tr><td><strong>MORA / MEA / MOCA</strong></td><td>Minimum off-route and enroute altitudes (obstacle clearance and navaid reception)</td></tr>
 <tr><td><strong>OCA/OCH, DA/DH, MDA/MDH</strong></td><td>Obstacle clearance and decision/minimum descent altitudes on final approach (used by flight crew per IAC)</td></tr>
 </tbody></table></div>
-<p><strong>Closing speed calculation:</strong> for same-track traffic, $V_{\text{close}} = GS_2 - GS_1$, and spacing reduction over $t$ minutes is $\Delta S = \frac{(GS_2 - GS_1)\cdot t}{60}$. <em>Example:</em> if the lead aircraft has $GS_1 = 160$ kt and the trailing aircraft has $GS_2 = 220$ kt, over 4 minutes spacing decreases by $\frac{(220 - 160)\cdot 4}{60} = 4\text{ NM}$.</p>
+<p><strong>Closing speed calculation:</strong> for same-track traffic, <code>V<sub>close</sub> = GS<sub>2</sub> − GS<sub>1</sub></code>, and spacing reduction over <code>t</code> minutes is <code>ΔS = (GS<sub>2</sub> − GS<sub>1</sub>) × t / 60</code>. <em>Example:</em> if the lead aircraft has <code>GS<sub>1</sub> = 160 kt</code> and the trailing aircraft has <code>GS<sub>2</sub> = 220 kt</code>, over 4 minutes spacing decreases by <code>(220 − 160) × 4 / 60 = 4 NM</code>.</p>
 <h2 id="amat_en-12">12. Speed control</h2>
 <ul>
 <li>Speeds are given in knots of indicated airspeed (IAS), at high levels as a Mach number; in steps of 10 kt or Mach 0.01 (eAIP RK, 4.6).</li>
