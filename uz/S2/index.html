@@ -115,6 +115,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
+.task{margin:14px 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.task summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.task[open] summary{margin-bottom:8px;color:var(--accent)}
+.task p{margin:6px 0}
+.airspace-svg{display:block;width:100%;max-width:720px;height:auto;margin:16px 0;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
 </style>
 </head>
 <body>
@@ -444,6 +449,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>Эти минимумы применяются, когда (GM-ANS-002, п. 8.7.3.6): ВС летит непосредственно за другим на той же высоте или менее чем на 1000 фут (300 м) ниже; оба ВС используют одну ВПП или параллельные ВПП ближе 760 м (обе ВПП Ташкента); либо ВС пересекает след другого на той же высоте или менее чем на 1000 фут (300 м) ниже. За интервал между заходами отвечает APP, но TWR контролирует его на прямой и учитывает при выпуске взлётов между посадками.</p>
 <p>При применении минимума по турбулентности можно дать предупреждение: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<h3>Практические задачи по расчёту интервалов (TWR)</h3>
+<details class="task"><summary>Задача 1. Окно на взлёт перед заходящим A320 на 6 NM (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> Прибывающий A320 (M) на прямой на удалении <strong>6 NM</strong> от порога ВПП 08L, путевая скорость <code>GS = 150 kt</code>. На предварительном старте готов к вылету B738 (M). Успеет ли он взлететь?</p>
+<p><strong>Разбор:</strong> Время до порога: <code>t = (6 / 150) × 3600 = 144 с</code> (2 мин 24 с). Среднее время занятия исполнительного и разбега до отрыва — около 60–75 с. В момент отрыва заходящий борт будет примерно на <strong>3 NM</strong> (&gt; 2,2 NM по РОВД п. 8.3.20), а между отрывом и посадкой останется ~70 с (&gt; 45 с по РОВД п. 9.6). <strong>Решение:</strong> выпуск возможен при немедленном занятии ВПП и взлёте. Если к удалению <strong>2,2 NM</strong> вылетающий ещё не начал разбег — запретить взлёт и отправить заходящего на второй круг.</p>
+</details>
+<details class="task"><summary>Задача 2. Взлёт от пересечения РД на параллельных ВПП Ташкента (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> B777 (H) взлетел с ВПП 08L от торца. A320 (M) запрашивает взлёт с ВПП 08R от промежуточной РД. Какой минимальный временной интервал нужен?</p>
+<p><strong>Разбор:</strong> Оси ВПП 08L и 08R в Ташкенте разнесены примерно на <strong>210 м</strong> (&lt; 760 м), поэтому по турбулентности в следе они считаются <strong>одной ВПП</strong>. Для пары <code>H → M</code> при взлёте от промежуточного пересечения минимум по РОВД п. 9.4.1 / GM-ANS-002 п. 5.8.2 — <strong>3 минуты</strong> (а не 2 минуты, как от торца).</p>
+</details>
 <h2 id="tmat_ru-7">7. Классификация ВС</h2>
 <ul>
 <li><strong>По турбулентности в следе</strong> — J, H, M, L (раздел <a class="xref" href="#materials" data-x="tmat:6">6</a>). Категория указана в плане полёта после типа: A320/M.</li>
@@ -839,6 +853,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>Ushbu minimumlar quyidagi hollarda qo‘llaniladi (GM-ANS-002, 8.7.3.6-band): HK boshqa HK ortidan bevosita shu balandlikda yoki undan 1000 fut (300 m) dan kam pastda uchayotganda; ikkala HK bitta UQY yoki 760 m dan yaqin parallel UQYlardan (Toshkentning ikkala UQYsi) foydalanayotganda; yoki HK boshqa HK izini shu balandlikda yo 1000 fut (300 m) dan kam pastda kesib o‘tayotganda. Yaqinlashishlar orasidagi interval uchun APP javob beradi, lekin TWR uni to‘g‘ri chiziqda nazorat qiladi va qo‘nishlar orasida uchishlarni chiqarishda hisobga oladi.</p>
 <p>Turbulentlik minimumini qo‘llaganda ogohlantirish berish mumkin: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<h3>Intervallarni hisoblash bo‘yicha amaliy masalalar (TWR)</h3>
+<details class="task"><summary>1-masala. 6 NM dagi A320 oldidan uchish oynasi (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> Yaqinlashayotgan A320 (M) 08L UQY bo‘sag‘asidan <strong>6 NM</strong> da, <code>GS = 150 kt</code>. Dastlabki startda B738 (M) uchishga tayyor. Ulguradimi?</p>
+<p><strong>Yechim:</strong> Bo‘sag‘agacha vaqt: <code>t = (6 / 150) × 3600 = 144 s</code>. UQYni egallash va uchib ko‘tarilishga ~60–75 s ketadi: uzilish paytida kelayotgan bort ~3 NM da (&gt; 2,2 NM, РОВД 8.3.20) va uchish–qo‘nish oralig‘i ~70 s (&gt; 45 s, РОВД 9.6). Darhol bajarilsa ruxsat berish mumkin; <strong>2,2 NM</strong> gacha yugurish boshlanmasa — uchishni taqiqlab, qo‘nayotganni ikkinchi aylanaga yuboring.</p>
+</details>
+<details class="task"><summary>2-masala. Toshkent parallel UQYlarida oraliq RYdan uchish (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> B777 (H) 08L toretsidan uchdi. A320 (M) 08R da oraliq RYdan uchish so‘raydi. Minimal interval qancha?</p>
+<p><strong>Yechim:</strong> Toshkent UQYlari orasidagi masofa ~<strong>210 m</strong> (&lt; 760 m), shuning uchun iz turbulentligi bo‘yicha ular bitta UQY hisoblanadi. Oraliq kesishmadan <code>H → M</code> uchun minimum — <strong>3 daqiqa</strong> (РОВД 9.4.1).</p>
+</details>
 <h2 id="tmat_uz-7">7. Havo kemalarining tasnifi</h2>
 <ul>
 <li><strong>Iz turbulentligi bo‘yicha</strong> — J, H, M, L (<a class="xref" href="#materials" data-x="tmat:6">6</a>-bo‘lim). Toifa parvoz rejasida turdan keyin ko‘rsatiladi: A320/M.</li>
@@ -1235,6 +1258,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </table></div>
 <p>These minima apply when (GM-ANS-002, para 8.7.3.6): an aircraft flies directly behind another at the same altitude or less than 1000 ft (300 m) below; both aircraft use the same runway or parallel runways less than 760 m apart (both Tashkent runways); or an aircraft crosses behind another at the same altitude or less than 1000 ft (300 m) below. APP is responsible for the spacing between approaches, but TWR watches it on final and allows for it when releasing departures between landings.</p>
 <p>When a wake turbulence minimum applies, a warning may be given: «осторожно, турбулентность в следе» / «caution wake turbulence».</p>
+<h3>Practical Spacing Calculation Tasks (TWR)</h3>
+<details class="task"><summary>Task 1. Departure window ahead of an A320 on 6 NM final (click for solution)</summary>
+<p><strong>Scenario:</strong> An arriving A320 (M) is at <strong>6 NM</strong> final for RWY 08L, <code>GS = 150 kt</code>. A B738 (M) is ready at the holding point. Can it depart?</p>
+<p><strong>Solution:</strong> Time to threshold: <code>t = (6 / 150) × 3600 = 144 s</code>. Line-up and take-off roll take ~60–75 s, leaving the arrival at ~3 NM (&gt; 2.2 NM per РОВД 8.3.20) and ~70 s between take-off and landing (&gt; 45 s per РОВД 9.6). Feasible with immediate take-off; if the departure has not started rolling by <strong>2.2 NM</strong>, cancel take-off and send the arrival around.</p>
+</details>
+<details class="task"><summary>Task 2. Intersection departure on Tashkent parallel runways (click for solution)</summary>
+<p><strong>Scenario:</strong> A B777 (H) departed full-length RWY 08L. An A320 (M) requests an intersection departure from RWY 08R. What minimum time spacing applies?</p>
+<p><strong>Solution:</strong> Tashkent runways are ~<strong>210 m</strong> apart (&lt; 760 m), so they are treated as a <strong>single runway</strong> for wake turbulence. For <code>H → M</code> from an intermediate intersection, the minimum is <strong>3 minutes</strong> (РОВД 9.4.1 / GM-ANS-002 5.8.2).</p>
+</details>
 <h2 id="tmat_en-7">7. Aircraft classification</h2>
 <ul>
 <li><strong>By wake turbulence</strong> — J, H, M, L (section <a class="xref" href="#materials" data-x="tmat:6">6</a>). The category follows the type in the flight plan: A320/M.</li>

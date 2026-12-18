@@ -115,6 +115,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
+.task{margin:14px 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.task summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.task[open] summary{margin-bottom:8px;color:var(--accent)}
+.task p{margin:6px 0}
+.airspace-svg{display:block;width:100%;max-width:720px;height:auto;margin:16px 0;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
 </style>
 </head>
 <body>
@@ -267,6 +272,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>вектором увести один борт с линии пути другого на время пересечения.</li>
 </ul>
 <p>После указания следите, что борт действительно начал манёвр и выдерживает вертикальную скорость; если нет — вмешивайтесь сразу.</p>
+<h3>Расчётные задачи для Районного контроля (CTR)</h3>
+<details class="task"><summary>Задача 1. Обгон на одной трассе и одном эшелоне (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> На FL350 по одной трассе идут два борта: впереди <code>GS₁ = 420 kt</code>, сзади <code>GS₂ = 480 kt</code>. Текущая дистанция <strong>25 NM</strong>. Через сколько минут будет нарушен национальный минимум АС УВД <strong>20 км (10,8 NM)</strong>?</p>
+<p><strong>Разбор:</strong> Скорость сближения <code>ΔV = 480 − 420 = 60 kt = 1 NM/мин</code>. Запас до минимума: <code>25 − 10,8 = 14,2 NM</code> → нарушение наступит примерно через <strong>14 минут</strong>. <strong>Решение:</strong> заранее ограничить число Маха заднему борту, перевести один из бортов на другой эшелон (например, FL370/FL330) или применить боковое уклонение (offset / векторение).</p>
+</details>
+<details class="task"><summary>Задача 2. Пересечение встречного эшелона на 30 NM (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> Встречные борта на FL340 и FL330, <code>GS₁ = 460 kt</code>, <code>GS₂ = 440 kt</code>, расстояние между ними <strong>30 NM</strong>. Можно ли начать снижение с FL340 до FL320 с вертикальной скоростью 2000 ft/min по национальному минимуму AIP ENR 1.6-2?</p>
+<p><strong>Разбор:</strong> Сближение <code>900 kt = 15 NM/мин</code>. За 1 мин (0,5 мин реакции + 0,5 мин до FL330) борта сблизятся на 15 NM, и в момент пересечения FL330 останется <code>30 − 15 = 15 NM &lt; 16,2 NM (30 км)</code>. <strong>Решение:</strong> на 30 NM уже поздно снижать «в лоб» — нужно либо задать отворот для бокового разведения, либо дождаться расхождения.</p>
+</details>
 <h2 id="cmat_ru-10">Источники</h2>
 <ul>
 <li>Типовая программа обучения в УТЦ ПД ВАТРУС (Приложение № 1), раздел 6; Приложение № 2, п. 2.7</li>
@@ -386,6 +400,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>kesib o‘tish vaqtiga bir bortni vektor bilan boshqasining yo‘l chizig‘idan olib ketish.</li>
 </ul>
 <p>Ko‘rsatmadan keyin bort haqiqatan manyovrni boshlaganini va vertikal tezlikni ushlab turganini kuzating; agar yo‘q bo‘lsa — darhol aralashing.</p>
+<h3>Hududiy nazorat (CTR) uchun hisoblash masalalari</h3>
+<details class="task"><summary>1-masala. Bitta trassada quvib o‘tish (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> FL350 da bitta trassada: oldinda <code>GS₁ = 420 kt</code>, orqada <code>GS₂ = 480 kt</code>, masofa <strong>25 NM</strong>. <strong>20 km (10,8 NM)</strong> minimumi necha daqiqada buziladi?</p>
+<p><strong>Yechim:</strong> Yaqinlashish <code>60 kt = 1 NM/daq</code>, zaxira <code>25 − 10,8 = 14,2 NM</code> → ~<strong>14 daqiqada</strong>. Oldindan Max sonini cheklang, eshelonni o‘zgartiring yoki yonlama burilish bering.</p>
+</details>
+<details class="task"><summary>2-masala. 30 NM da qarama-qarshi eshelonni kesib o‘tish (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> FL340 va FL330 da qarama-qarshi bortlar (460 + 440 kt = 900 kt), masofa <strong>30 NM</strong>. 2000 ft/min bilan FL320 ga pasayish mumkinmi?</p>
+<p><strong>Yechim:</strong> 1 daqiqada 15 NM yaqinlashadi → FL330 kesib o‘tishda <code>30 − 15 = 15 NM &lt; 16,2 NM (30 km)</code>. Kech: yonlama ajratish (burish) qo‘llang yoki ajralishni kuting.</p>
+</details>
 <h2 id="cmat_uz-10">Manbalar</h2>
 <ul>
 <li>VATRUS O‘TM PD Namunaviy o‘qitish dasturi (1-ilova), 6-bo‘lim; 2-ilova, 2.7-band</li>
@@ -505,6 +528,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li>vector one aircraft off the other's track for the time of crossing.</li>
 </ul>
 <p>After the instruction, check that the aircraft has really started the manoeuvre and holds the vertical rate; if not — step in at once.</p>
+<h3>Area Control (CTR) Calculation Tasks</h3>
+<details class="task"><summary>Task 1. Overtaking on the same airway and level (click for solution)</summary>
+<p><strong>Scenario:</strong> Two aircraft at FL350 on the same airway: leading <code>GS₁ = 420 kt</code>, trailing <code>GS₂ = 480 kt</code>, spacing <strong>25 NM</strong>. How many minutes until the <strong>20 km (10.8 NM)</strong> automated ACC minimum is breached?</p>
+<p><strong>Solution:</strong> Closing speed <code>60 kt = 1 NM/min</code>; margin <code>25 − 10.8 = 14.2 NM</code> → ~<strong>14 minutes</strong>. Apply Mach speed control early, assign a different flight level, or vector/offset laterally.</p>
+</details>
+<details class="task"><summary>Task 2. Opposite-level crossing at 30 NM (click for solution)</summary>
+<p><strong>Scenario:</strong> Opposite traffic at FL340 and FL330 (<code>460 + 440 = 900 kt</code>), currently <strong>30 NM</strong> apart. Can you clear FL340 to FL320 at 2000 ft/min under AIP ENR 1.6-2?</p>
+<p><strong>Solution:</strong> In 1 min (0.5 min reaction + 0.5 min to FL330), closure is 15 NM, leaving <code>30 − 15 = 15 NM &lt; 16.2 NM (30 km)</code>. Too late for a straight-ahead descent — vector laterally or wait until passed.</p>
+</details>
 <h2 id="cmat_en-10">Sources</h2>
 <ul>
 <li>VATRUS standard training programme (Annex 1), section 6; Annex 2, item 2.7</li>
@@ -626,6 +658,51 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Аэродромы с TWR в районе: Ташкент UZTT, Ташкент-Восточный UZTP, Чирчик UZTC, Заамин UZTZ, Наманган UZFN, Андижан UZFA, Фергана UZFF, Коканд UZFK, Нукус UZNN, Ургенч UZNU, Муйнак UZNM. Когда их позиций нет в сети, пилоты на этих аэродромах — ваши (разрешение на вылет, информация о ВПП и погоде).</p>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Вертикальный разрез воздушного пространства Ташкента (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Вертикальный разрез воздушного пространства Ташкента (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">Сектор-пакет UZB (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Реальная ИПП (справочно)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Ташкент-Контроль 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Ташкент-Подход 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">Эшелон перехода FL150 / Высота перехода 13 000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Ташкент-Подход 119.400 / Круг 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Ташкент-Тауэр 120.400 · Класс D</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">РДЦ (сектор 3UL): выше FL150</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
+<h3>Аэродромы Узбекистана при работе top-down (UZTR_CTR)</h3><p>Если локальные позиции ниже не в сети, <code>UZTR_CTR</code> обслуживает вылеты, руление, заходы и посадки на всех аэродромах РПИ (единая высота перехода по всему Узбекистану — <strong>13 000 ft</strong>, эшелон перехода — <strong>FL150</strong>):</p>
+<div class="tw"><table><thead><tr><th>ICAO</th><th>Аэродром</th><th>ВПП</th><th>Локальные позиции (UZB пакет)</th></tr></thead><tbody><tr><td><code>UZTT</code></td><td>Ташкент / Toshkent / Tashkent</td><td>08L/26R, 08R/26L</td><td>DEL 129.4 · GND 121.7 · TWR 120.4 · R_APP 122.9 · APP 119.4</td></tr><tr><td><code>UZSS</code></td><td>Самарканд / Samarqand / Samarkand</td><td>09/27</td><td>TWR 118.7 · APP 123.7 · ATIS 127.8</td></tr><tr><td><code>UZSB</code></td><td>Бухара / Buxoro / Bukhara</td><td>01/19</td><td>TWR 120.1 · APP 124.6</td></tr><tr><td><code>UZSA</code></td><td>Навои / Navoiy / Navoi</td><td>07/25</td><td>TWR 132.0</td></tr><tr><td><code>UZNU</code></td><td>Ургенч / Urganch / Urgench</td><td>13/31</td><td>TWR 118.3 · APP 126.0</td></tr><tr><td><code>UZNN</code></td><td>Нукус / Nukus</td><td>15/33</td><td>TWR 121.3 · APP 129.3</td></tr><tr><td><code>UZFN</code></td><td>Наманган / Namangan</td><td>10/28</td><td>TWR 120.7 · APP 125.6</td></tr><tr><td><code>UZFF</code></td><td>Фергана / Farg‘ona / Fergana</td><td>18/36</td><td>TWR 129.5</td></tr><tr><td><code>UZFA</code></td><td>Андижан / Andijon / Andijan</td><td>04/22</td><td>TWR 128.0</td></tr><tr><td><code>UZFK</code></td><td>Коканд / Qo‘qon / Kokand</td><td>06/24</td><td>TWR 134.5</td></tr><tr><td><code>UZSK</code></td><td>Карши / Qarshi / Karshi</td><td>16/34</td><td>TWR 124.4</td></tr><tr><td><code>UZST</code></td><td>Термез / Termiz / Termez</td><td>07/25</td><td>TWR 118.6</td></tr></tbody></table></div>
+
 <h2 id="cloc_ru-3">3. Общие данные</h2>
 <div class="tw"><table>
 <thead>
@@ -882,6 +959,51 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Hududdagi TWR li aerodromlar: Toshkent UZTT, Toshkent-Sharqiy UZTP, Chirchiq UZTC, Zomin UZTZ, Namangan UZFN, Andijon UZFA, Farg‘ona UZFF, Qo‘qon UZFK, Nukus UZNN, Urganch UZNU, Mo‘ynoq UZNM. Ularning pozitsiyalari tarmoqda bo‘lmaganda, bu aerodromlardagi uchuvchilar — sizniki (uchishga ruxsat, UQY va ob-havo haqida axborot).</p>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Toshkent havo hududining vertikal kesimi (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Toshkent havo hududining vertikal kesimi (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">UZB sektor paketi (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Real ИПП (ma’lumot uchun)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Toshkent-Kontrol 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Toshkent-Podxod 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">O‘tish esheloni FL150 / O‘tish balandligi 13 000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Toshkent-Podxod 119.400 / Krug 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Toshkent-Tauer 120.400 · D sinf</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">RDM (3UL sektori): FL150 dan yuqori</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
+<h3>Top-down rejimida O‘zbekiston aerodromlari (UZTR_CTR)</h3><p>Mahalliy pozitsiyalar tarmoqda bo‘lmasa, <code>UZTR_CTR</code> barcha FIR aerodromlarida uchish, rulda yurish va qo‘nishlarga xizmat ko‘rsatadi (butun O‘zbekiston bo‘yicha yagona o‘tish balandligi — <strong>13 000 ft</strong>, o‘tish esheloni — <strong>FL150</strong>):</p>
+<div class="tw"><table><thead><tr><th>ICAO</th><th>Aerodrom</th><th>UQY</th><th>Mahalliy pozitsiyalar (UZB paketi)</th></tr></thead><tbody><tr><td><code>UZTT</code></td><td>Ташкент / Toshkent / Tashkent</td><td>08L/26R, 08R/26L</td><td>DEL 129.4 · GND 121.7 · TWR 120.4 · R_APP 122.9 · APP 119.4</td></tr><tr><td><code>UZSS</code></td><td>Самарканд / Samarqand / Samarkand</td><td>09/27</td><td>TWR 118.7 · APP 123.7 · ATIS 127.8</td></tr><tr><td><code>UZSB</code></td><td>Бухара / Buxoro / Bukhara</td><td>01/19</td><td>TWR 120.1 · APP 124.6</td></tr><tr><td><code>UZSA</code></td><td>Навои / Navoiy / Navoi</td><td>07/25</td><td>TWR 132.0</td></tr><tr><td><code>UZNU</code></td><td>Ургенч / Urganch / Urgench</td><td>13/31</td><td>TWR 118.3 · APP 126.0</td></tr><tr><td><code>UZNN</code></td><td>Нукус / Nukus</td><td>15/33</td><td>TWR 121.3 · APP 129.3</td></tr><tr><td><code>UZFN</code></td><td>Наманган / Namangan</td><td>10/28</td><td>TWR 120.7 · APP 125.6</td></tr><tr><td><code>UZFF</code></td><td>Фергана / Farg‘ona / Fergana</td><td>18/36</td><td>TWR 129.5</td></tr><tr><td><code>UZFA</code></td><td>Андижан / Andijon / Andijan</td><td>04/22</td><td>TWR 128.0</td></tr><tr><td><code>UZFK</code></td><td>Коканд / Qo‘qon / Kokand</td><td>06/24</td><td>TWR 134.5</td></tr><tr><td><code>UZSK</code></td><td>Карши / Qarshi / Karshi</td><td>16/34</td><td>TWR 124.4</td></tr><tr><td><code>UZST</code></td><td>Термез / Termiz / Termez</td><td>07/25</td><td>TWR 118.6</td></tr></tbody></table></div>
+
 <h2 id="cloc_uz-3">3. Umumiy ma’lumotlar</h2>
 <div class="tw"><table>
 <thead>
@@ -1138,6 +1260,51 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Aerodromes with TWR in the area: Tashkent UZTT, Tashkent East UZTP, Chirchik UZTC, Zaamin UZTZ, Namangan UZFN, Andizhan UZFA, Fergana UZFF, Kokand UZFK, Nukus UZNN, Urgench UZNU, Muynak UZNM. When their positions are offline, pilots at these aerodromes are yours (departure clearance, runway and weather information).</p>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Tashkent Vertical Airspace Profile (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Tashkent Vertical Airspace Profile (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">UZB Sector Package (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Real ИПП (reference)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Tashkent Control 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Tashkent Approach 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">Transition Level FL150 / Transition Altitude 13,000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Tashkent Approach 119.400 / Radar 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Tashkent Tower 120.400 · Class D</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">ACC (sector 3UL): above FL150</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
+<h3>Uzbekistan Aerodromes under Top-Down Control (UZTR_CTR)</h3><p>When local positions are offline, <code>UZTR_CTR</code> provides full top-down service at all aerodromes in the FIR (uniform Transition Altitude across Uzbekistan — <strong>13,000 ft</strong>, Transition Level — <strong>FL150</strong>):</p>
+<div class="tw"><table><thead><tr><th>ICAO</th><th>Aerodrome</th><th>Runways</th><th>Local positions (UZB package)</th></tr></thead><tbody><tr><td><code>UZTT</code></td><td>Ташкент / Toshkent / Tashkent</td><td>08L/26R, 08R/26L</td><td>DEL 129.4 · GND 121.7 · TWR 120.4 · R_APP 122.9 · APP 119.4</td></tr><tr><td><code>UZSS</code></td><td>Самарканд / Samarqand / Samarkand</td><td>09/27</td><td>TWR 118.7 · APP 123.7 · ATIS 127.8</td></tr><tr><td><code>UZSB</code></td><td>Бухара / Buxoro / Bukhara</td><td>01/19</td><td>TWR 120.1 · APP 124.6</td></tr><tr><td><code>UZSA</code></td><td>Навои / Navoiy / Navoi</td><td>07/25</td><td>TWR 132.0</td></tr><tr><td><code>UZNU</code></td><td>Ургенч / Urganch / Urgench</td><td>13/31</td><td>TWR 118.3 · APP 126.0</td></tr><tr><td><code>UZNN</code></td><td>Нукус / Nukus</td><td>15/33</td><td>TWR 121.3 · APP 129.3</td></tr><tr><td><code>UZFN</code></td><td>Наманган / Namangan</td><td>10/28</td><td>TWR 120.7 · APP 125.6</td></tr><tr><td><code>UZFF</code></td><td>Фергана / Farg‘ona / Fergana</td><td>18/36</td><td>TWR 129.5</td></tr><tr><td><code>UZFA</code></td><td>Андижан / Andijon / Andijan</td><td>04/22</td><td>TWR 128.0</td></tr><tr><td><code>UZFK</code></td><td>Коканд / Qo‘qon / Kokand</td><td>06/24</td><td>TWR 134.5</td></tr><tr><td><code>UZSK</code></td><td>Карши / Qarshi / Karshi</td><td>16/34</td><td>TWR 124.4</td></tr><tr><td><code>UZST</code></td><td>Термез / Termiz / Termez</td><td>07/25</td><td>TWR 118.6</td></tr></tbody></table></div>
+
 <h2 id="cloc_en-3">3. General data</h2>
 <div class="tw"><table>
 <thead>

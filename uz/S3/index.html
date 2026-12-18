@@ -115,6 +115,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 [data-theme="dark"] body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{background-image:url("../../docs/img/chart-uzb-dark.svg");opacity:.10}}
 @media print{body::after{display:none}}
+.task{margin:14px 0;padding:12px 16px;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.task summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.task[open] summary{margin-bottom:8px;color:var(--accent)}
+.task p{margin:6px 0}
+.airspace-svg{display:block;width:100%;max-width:720px;height:auto;margin:16px 0;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
 </style>
 </head>
 <body>
@@ -258,6 +263,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Интервал должен быть установлен до того, как борта сойдутся, а не восстановлен после. Пересечение эшелона другого ВС разрешайте, только если горизонтальный интервал будет сохраняться до конца пересечения (см. <a class="xref" href="../CTR/#x=cmat:9">раздел 9</a> <a class="xref" href="../CTR/#x=cmat">Учебных материалов CTR</a>).</p>
+<h3>Расчётные задачи для Подхода (APP)</h3>
+<details class="task"><summary>Задача 1. Схождение скоростей на заходе (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> Два борта категории M идут друг за другом на прямой. Впереди <code>GS₁ = 140 kt</code>, сзади <code>GS₂ = 180 kt</code>. Текущий интервал <strong>8 NM</strong>. Что произойдёт через 6 минут без ограничения скорости?</p>
+<p><strong>Разбор:</strong> Разница скоростей <code>ΔV = 180 − 140 = 40 kt</code>. За 6 минут (0,1 ч) интервал сократится на <code>ΔS = 40 × 6 / 60 = 4 NM</code> и составит <code>8 − 4 = 4 NM</code> — это меньше минимума <strong>10 км (5,4 NM)</strong> по AIP ENR 1.6-2 и меньше 5 NM. <strong>Решение:</strong> заранее ограничить скорость второго борта (например, до 160 kt, затем 140 kt) либо удлинить ему траекторию векторением.</p>
+</details>
+<details class="task"><summary>Задача 2. Расчёт снижения по траектории 3° (нажмите, чтобы открыть разбор)</summary>
+<p><strong>Условие:</strong> Борт входит в TMA на <code>FL190</code> (≈ 19 000 ft), <code>GS = 250 kt</code>. Нужно снизить его до <code>5000 ft</code> к точке входа в схему. За сколько миль начать снижение и какая вертикальная скорость нужна для профиля 3°?</p>
+<p><strong>Разбор:</strong> Потеря высоты <code>ΔH = 19 000 − 5000 = 14 000 ft</code>. По правилу 3°: дистанция <code>D ≈ (14 000 / 1000) × 3 = 42 NM</code> (при попутном ветре или необходимости гашения скорости добавляют 5–10 NM). Вертикальная скорость для 3°: <code>Vy ≈ GS × 5,3 = 250 × 5,3 ≈ 1325 ft/min</code>.</p>
+</details>
 <h2 id="amat_ru-9">9. QNH, QFE, QNE. Высота и эшелон перехода</h2>
 <ul>
 <li><strong>QNH</strong> — давление, приведённое к уровню моря: высотомер показывает высоту над уровнем моря (altitude).</li>
@@ -468,6 +482,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Interval bortlar yaqinlashgandan keyin tiklanmasligi, balki undan oldin o‘rnatilishi kerak. Boshqa HK eshelonini kesib o‘tishga faqat gorizontal interval kesib o‘tish oxirigacha saqlansa ruxsat bering (<a class="xref" href="../CTR/#x=cmat">CTR o‘quv materiallari</a>, <a class="xref" href="../CTR/#x=cmat:9">9</a>-bo‘limga qarang).</p>
+<h3>Yaqinlashish (APP) uchun hisoblash masalalari</h3>
+<details class="task"><summary>1-masala. Yaqinlashishda tezliklar yaqinlashuvi (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> Ikkita M toifali bort ketma-ket kelmoqda: oldinda <code>GS₁ = 140 kt</code>, orqada <code>GS₂ = 180 kt</code>, interval <strong>8 NM</strong>. 6 daqiqadan keyin nima bo‘ladi?</p>
+<p><strong>Yechim:</strong> <code>ΔV = 40 kt</code>, 6 daqiqada interval <code>ΔS = 40 × 6 / 60 = 4 NM</code> ga qisqaradi va <code>4 NM</code> qoladi (AIP ENR 1.6-2 bo‘yicha 5,4 NM / 5 NM dan kam). Orqadagi bort tezligini oldindan cheklang yoki vektorlash bilan yo‘lni uzaytiring.</p>
+</details>
+<details class="task"><summary>2-masala. 3° trayektoriya bo‘yicha pasayishni hisoblash (yechimni ochish uchun bosing)</summary>
+<p><strong>Shart:</strong> Bort <code>FL190</code> da, <code>GS = 250 kt</code>, <code>5000 ft</code> gacha pasayish kerak. Qancha masofa oldin boshlash kerak?</p>
+<p><strong>Yechim:</strong> <code>ΔH = 14 000 ft</code> → <code>D ≈ (14 000 / 1000) × 3 = 42 NM</code> (tormozlash va shamol uchun +5–10 NM zaxira); <code>Vy ≈ 250 × 5,3 ≈ 1325 ft/min</code>.</p>
+</details>
 <h2 id="amat_uz-9">9. QNH, QFE, QNE. O‘tish balandligi va eshelon</h2>
 <ul>
 <li><strong>QNH</strong> — dengiz sathiga keltirilgan bosim: balandlik o‘lchagich dengiz sathidan balandlikni ko‘rsatadi (altitude).</li>
@@ -678,6 +701,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tbody>
 </table></div>
 <p>Separation must be established before aircraft converge, not restored afterwards. Clear an aircraft through another's level only if the horizontal separation will hold until the crossing is complete (see the <a class="xref" href="../CTR/#x=cmat">CTR training materials</a>, section <a class="xref" href="../CTR/#x=cmat:9">9</a>).</p>
+<h3>Approach (APP) Calculation Tasks</h3>
+<details class="task"><summary>Task 1. Speed convergence on approach (click for solution)</summary>
+<p><strong>Scenario:</strong> Two Medium aircraft on the same track: leading <code>GS₁ = 140 kt</code>, trailing <code>GS₂ = 180 kt</code>, current spacing <strong>8 NM</strong>. What happens in 6 minutes with no speed control?</p>
+<p><strong>Solution:</strong> <code>ΔV = 40 kt</code> → closure in 6 min is <code>40 × 6 / 60 = 4 NM</code>, leaving <strong>4 NM</strong> — below both the <strong>10 km (5.4 NM)</strong> AIP ENR 1.6-2 minimum and 5 NM. Apply speed control early or extend the trailing aircraft's track with vectors.</p>
+</details>
+<details class="task"><summary>Task 2. 3° descent profile calculation (click for solution)</summary>
+<p><strong>Scenario:</strong> An aircraft enters at <code>FL190</code>, <code>GS = 250 kt</code>, and must reach <code>5000 ft</code>. How many NM out should descent begin and what vertical speed maintains 3°?</p>
+<p><strong>Solution:</strong> <code>ΔH = 14,000 ft</code> → <code>D ≈ 14 × 3 = 42 NM</code> (add 5–10 NM for deceleration / tailwind); <code>Vy ≈ 250 × 5.3 ≈ 1325 ft/min</code>.</p>
+</details>
 <h2 id="amat_en-9">9. QNH, QFE, QNE. Transition altitude and level</h2>
 <ul>
 <li><strong>QNH</strong> — pressure reduced to sea level: the altimeter reads height above sea level (altitude).</li>
@@ -877,6 +909,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Вертикальный разрез воздушного пространства Ташкента (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Вертикальный разрез воздушного пространства Ташкента (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">Сектор-пакет UZB (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Реальная ИПП (справочно)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Ташкент-Контроль 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Ташкент-Подход 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">Эшелон перехода FL150 / Высота перехода 13 000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Ташкент-Подход 119.400 / Круг 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Ташкент-Тауэр 120.400 · Класс D</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">РДЦ (сектор 3UL): выше FL150</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
 <h2 id="aloc_ru-2">2. Минимальные высоты векторения (10-1R)</h2>
 <p>Карта 10-1R делит район в радиусе 50 NM от TKT на сектора. Векторить ниже высоты сектора нельзя.</p>
 <div class="tw"><table>
@@ -1161,6 +1235,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Toshkent havo hududining vertikal kesimi (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Toshkent havo hududining vertikal kesimi (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">UZB sektor paketi (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Real ИПП (ma’lumot uchun)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Toshkent-Kontrol 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Toshkent-Podxod 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">O‘tish esheloni FL150 / O‘tish balandligi 13 000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Toshkent-Podxod 119.400 / Krug 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Toshkent-Tauer 120.400 · D sinf</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">RDM (3UL sektori): FL150 dan yuqori</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
 <h2 id="aloc_uz-2">2. Minimal vektorlash balandliklari (10-1R)</h2>
 <p>10-1R xaritasi TKT dan 50 NM radiusdagi hududni sektorlarga bo‘ladi. Sektor balandligidan past vektorlash mumkin emas.</p>
 <div class="tw"><table>
@@ -1445,6 +1561,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </tr>
 </tbody>
 </table></div>
+<figure style="margin:18px 0">
+<svg class="airspace-svg" viewBox="0 0 720 320" role="img" aria-label="Tashkent Vertical Airspace Profile (UZTT / UZTR)">
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--ink)">Tashkent Vertical Airspace Profile (UZTT / UZTR)</text>
+  <text x="16" y="44" font-size="11" font-weight="600" fill="var(--accent)">UZB Sector Package (VATSIM)</text>
+  <text x="488" y="44" font-size="11" font-weight="600" fill="var(--muted)">Real ИПП (reference)</text>
+
+  <!-- CTA FL190-FL510 -->
+  <rect x="16" y="54" width="452" height="58" rx="4" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="26" y="76" font-size="12" font-weight="700" fill="var(--ink)">UZTR CTA · Tashkent Control 132.400 / 128.400</text>
+  <text x="26" y="96" font-size="11" fill="var(--muted)" font-family="var(--mono)">FL190 — FL510</text>
+
+  <!-- TCA(3) 14000-FL190 -->
+  <rect x="46" y="114" width="392" height="50" rx="4" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="56" y="135" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TCA(3) · Tashkent Approach 119.400</text>
+  <text x="56" y="153" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">14 000 ft — FL190</text>
+
+  <!-- Transition layer dashed line -->
+  <line x1="16" y1="169" x2="468" y2="169" stroke="#d97706" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="242" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#d97706">Transition Level FL150 / Transition Altitude 13,000 ft</text>
+
+  <!-- TMA 5000-14000 -->
+  <rect x="76" y="188" width="332" height="54" rx="4" fill="var(--accent)" fill-opacity=".06" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="86" y="210" font-size="11.5" font-weight="600" fill="var(--ink)">UZTT TMA · Tashkent Approach 119.400 / Radar 122.900</text>
+  <text x="86" y="229" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">5000 ft — 14 000 ft</text>
+
+  <!-- CTR SFC-5000 -->
+  <rect x="136" y="244" width="212" height="48" rx="4" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="1.4"/>
+  <text x="242" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">UZTT CTR · Tashkent Tower 120.400 · Class D</text>
+  <text x="242" y="282" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">SFC — 5000 ft · UZTT</text>
+
+  <!-- Ground line -->
+  <line x1="16" y1="296" x2="704" y2="296" stroke="var(--rule)" stroke-width="2"/>
+
+  <!-- Real IPP reference column -->
+  <rect x="488" y="54" width="216" height="106" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="108" font-size="11" fill="var(--muted)">ACC (sector 3UL): above FL150</text>
+  <rect x="488" y="164" width="216" height="78" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="206" font-size="11" fill="var(--muted)">APP-U: 6000 ft – FL150</text>
+  <rect x="488" y="244" width="216" height="48" rx="4" fill="none" stroke="var(--rule)" stroke-dasharray="4 3"/>
+  <text x="498" y="272" font-size="11" fill="var(--muted)">CTR: SFC – 5000 ft (ELEV 1417 ft)</text>
+</svg>
+</figure>
 <h2 id="aloc_en-2">2. Radar minimum altitudes (10-1R)</h2>
 <p>Chart 10-1R divides the area within 50 NM of TKT into sectors. Vectoring below a sector's altitude is not allowed.</p>
 <div class="tw"><table>
