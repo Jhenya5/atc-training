@@ -253,8 +253,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td><strong>Подход:</strong> 20 км (10,8 NM), с АС УВД — <strong>10 км (5,4 NM)</strong>.<br><strong>Зона взлёта и посадки:</strong> 10 км (5,4 NM) за ВС массой ≥ 136 т; <strong>5 км (2,7 NM)</strong> в остальных случаях.</td>
 </tr>
 <tr>
-<td>Радиолокационный (ICAO Doc 4444 / практика VATSIM)</td>
-<td><strong>5 NM</strong> (на конечном этапе захода — 3 NM только при разрешении местными процедурами / инструктором). Всегда применяется <strong>наибольший</strong> из действующих минимумов (включая турбулентность в следе).</td>
+<td>Применение в сети VATSIM и плагин <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a></td>
+<td>В сети VATSIM применяются <strong>национальные правила той страны, над которой сейчас находится ВС</strong> (в Узбекистане — минимумы AIP ENR 1.6-2 выше). Всегда применяется <strong>наибольший</strong> из действующих минимумов (включая турбулентность в следе). Для наглядного контроля в EuroScope используйте плагин <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> — он рисует вокруг метки ВС кружок радиусом ½ интервала по стране, зоне и высоте и подсвечивает конфликт красным.</td>
 </tr>
 <tr>
 <td>Турбулентность в следе на заходе (GM-ANS-002, п. 8.7.3.4)</td>
@@ -266,7 +266,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h3>Расчётные задачи для Подхода (APP)</h3>
 <details class="task"><summary>Задача 1. Схождение скоростей на заходе (нажмите, чтобы открыть разбор)</summary>
 <p><strong>Условие:</strong> Два борта категории M идут друг за другом на прямой. Впереди <code>GS₁ = 140 kt</code>, сзади <code>GS₂ = 180 kt</code>. Текущий интервал <strong>8 NM</strong>. Что произойдёт через 6 минут без ограничения скорости?</p>
-<p><strong>Разбор:</strong> Разница скоростей <code>ΔV = 180 − 140 = 40 kt</code>. За 6 минут (0,1 ч) интервал сократится на <code>ΔS = 40 × 6 / 60 = 4 NM</code> и составит <code>8 − 4 = 4 NM</code> — это меньше минимума <strong>10 км (5,4 NM)</strong> по AIP ENR 1.6-2 и меньше 5 NM. <strong>Решение:</strong> заранее ограничить скорость второго борта (например, до 160 kt, затем 140 kt) либо удлинить ему траекторию векторением.</p>
+<p><strong>Разбор:</strong> Разница скоростей <code>ΔV = 180 − 140 = 40 kt</code>. За 6 минут (0,1 ч) интервал сократится на <code>ΔS = 40 × 6 / 60 = 4 NM</code> и составит <code>8 − 4 = 4 NM</code> — это меньше минимума <strong>10 км (5,4 NM)</strong> по AIP ENR 1.6-2. <strong>Решение:</strong> заранее ограничить скорость второго борта (например, до 160 kt, затем 140 kt) либо удлинить ему траекторию векторением.</p>
 </details>
 <details class="task"><summary>Задача 2. Расчёт снижения по траектории 3° (нажмите, чтобы открыть разбор)</summary>
 <p><strong>Условие:</strong> Борт входит в TMA на <code>FL190</code> (≈ 19 000 ft), <code>GS = 250 kt</code>. Нужно снизить его до <code>5000 ft</code> к точке входа в схему. За сколько миль начать снижение и какая вертикальная скорость нужна для профиля 3°?</p>
@@ -472,8 +472,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td><strong>Podxod (APP):</strong> 20 km (10,8 NM), АС УВД bilan — <strong>10 km (5,4 NM)</strong>.<br><strong>Uchish va qo‘nish zonasi:</strong> ≥ 136 t HK ortidan 10 km (5,4 NM); qolgan hollarda — <strong>5 km (2,7 NM)</strong>.</td>
 </tr>
 <tr>
-<td>Radiolokatsion (ICAO Doc 4444 / VATSIM amaliyoti)</td>
-<td><strong>5 NM</strong> (yakuniy bosqichda — 3 NM faqat mahalliy tartib / instruktor ruxsati bilan). Har doim amal qiluvchi minimumlardan <strong>eng kattasi</strong> qo‘llaniladi (iz turbulentligi bilan birga).</td>
+<td>VATSIM tarmog‘ida qo‘llash va <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> plagini</td>
+<td>VATSIM tarmog‘ida <strong>HK ayni paytda ustidan uchayotgan davlatning milliy qoidalari</strong> qo‘llaniladi (O‘zbekistonda — yuqoridagi AIP ENR 1.6-2 minimumlari). Har doim amal qiluvchi minimumlardan <strong>eng kattasi</strong> olinadi (iz turbulentligi bilan birga). EuroScope’da nazorat uchun <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> plaginidan foydalaning — u davlat, zona va balandlikka qarab HK belgisi atrofida ½ interval radiusli aylana chizadi va to‘qnashuv xavfini qizil rangda ajratadi.</td>
 </tr>
 <tr>
 <td>Yaqinlashishda iz turbulentligi (GM-ANS-002, 8.7.3.4-band)</td>
@@ -485,7 +485,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h3>Yaqinlashish (APP) uchun hisoblash masalalari</h3>
 <details class="task"><summary>1-masala. Yaqinlashishda tezliklar yaqinlashuvi (yechimni ochish uchun bosing)</summary>
 <p><strong>Shart:</strong> Ikkita M toifali bort ketma-ket kelmoqda: oldinda <code>GS₁ = 140 kt</code>, orqada <code>GS₂ = 180 kt</code>, interval <strong>8 NM</strong>. 6 daqiqadan keyin nima bo‘ladi?</p>
-<p><strong>Yechim:</strong> <code>ΔV = 40 kt</code>, 6 daqiqada interval <code>ΔS = 40 × 6 / 60 = 4 NM</code> ga qisqaradi va <code>4 NM</code> qoladi (AIP ENR 1.6-2 bo‘yicha 5,4 NM / 5 NM dan kam). Orqadagi bort tezligini oldindan cheklang yoki vektorlash bilan yo‘lni uzaytiring.</p>
+<p><strong>Yechim:</strong> <code>ΔV = 40 kt</code>, 6 daqiqada interval <code>ΔS = 40 × 6 / 60 = 4 NM</code> ga qisqaradi va <code>4 NM</code> qoladi (AIP ENR 1.6-2 bo‘yicha 10 km / 5,4 NM minimumidan kam). Orqadagi bort tezligini oldindan cheklang yoki vektorlash bilan yo‘lni uzaytiring.</p>
 </details>
 <details class="task"><summary>2-masala. 3° trayektoriya bo‘yicha pasayishni hisoblash (yechimni ochish uchun bosing)</summary>
 <p><strong>Shart:</strong> Bort <code>FL190</code> da, <code>GS = 250 kt</code>, <code>5000 ft</code> gacha pasayish kerak. Qancha masofa oldin boshlash kerak?</p>
@@ -691,8 +691,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <td><strong>Approach:</strong> 20 km (10.8 NM), with automated ATC system — <strong>10 km (5.4 NM)</strong>.<br><strong>Take-off &amp; landing area:</strong> 10 km (5.4 NM) behind ≥ 136 t aircraft; <strong>5 km (2.7 NM)</strong> otherwise.</td>
 </tr>
 <tr>
-<td>Radar (ICAO Doc 4444 / VATSIM practice)</td>
-<td><strong>5 NM</strong> (3 NM on final only if authorised by local procedures / instructor). Always apply the <strong>largest</strong> applicable minimum (including wake turbulence).</td>
+<td>VATSIM rule &amp; <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> plugin</td>
+<td>On VATSIM, <strong>the national rules of the country the aircraft is currently flying over</strong> apply (in Uzbekistan — the AIP ENR 1.6-2 minima above). Always apply the <strong>largest</strong> applicable minimum (including wake turbulence). For visual separation monitoring in EuroScope, use the <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> plugin — it draws a ½-minimum circle around each track based on country, zone, and altitude, and highlights vertical/horizontal conflicts in red.</td>
 </tr>
 <tr>
 <td>Wake turbulence on approach (GM-ANS-002, para 8.7.3.4)</td>
@@ -704,7 +704,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <h3>Approach (APP) Calculation Tasks</h3>
 <details class="task"><summary>Task 1. Speed convergence on approach (click for solution)</summary>
 <p><strong>Scenario:</strong> Two Medium aircraft on the same track: leading <code>GS₁ = 140 kt</code>, trailing <code>GS₂ = 180 kt</code>, current spacing <strong>8 NM</strong>. What happens in 6 minutes with no speed control?</p>
-<p><strong>Solution:</strong> <code>ΔV = 40 kt</code> → closure in 6 min is <code>40 × 6 / 60 = 4 NM</code>, leaving <strong>4 NM</strong> — below both the <strong>10 km (5.4 NM)</strong> AIP ENR 1.6-2 minimum and 5 NM. Apply speed control early or extend the trailing aircraft's track with vectors.</p>
+<p><strong>Solution:</strong> <code>ΔV = 40 kt</code> → closure in 6 min is <code>40 × 6 / 60 = 4 NM</code>, leaving <strong>4 NM</strong> — below the <strong>10 km (5.4 NM)</strong> AIP ENR 1.6-2 minimum. Apply speed control early or extend the trailing aircraft's track with vectors.</p>
 </details>
 <details class="task"><summary>Task 2. 3° descent profile calculation (click for solution)</summary>
 <p><strong>Scenario:</strong> An aircraft enters at <code>FL190</code>, <code>GS = 250 kt</code>, and must reach <code>5000 ft</code>. How many NM out should descent begin and what vertical speed maintains 3°?</p>
@@ -820,7 +820,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article></section>
 <section class="pane" data-doc="aloc" data-lang="ru" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Содержание</p><ol><li><a href="#aloc_ru-1">1. Позиции и зоны</a></li><li><a href="#aloc_ru-2">2. Минимальные высоты векторения (10-1R)</a></li><li><a href="#aloc_ru-3">3. Схемы прибытия (STAR)</a></li><li><a href="#aloc_ru-4">4. Заходы на посадку</a></li><li><a href="#aloc_ru-5">5. Зоны ожидания</a></li><li><a href="#aloc_ru-6">6. Вылет</a></li><li><a href="#aloc_ru-7">7. Отказ связи на прилёте (10-1P, 1.3)</a></li><li><a href="#aloc_ru-8">8. Взаимодействие</a></li><li><a href="#aloc_ru-9">9. Запретные зоны</a></li><li><a href="#aloc_ru-10">Источники</a></li></ol></nav>
-<article class="prose"><p>Документ описывает работу на UZTT_APP и UZTT_R_APP. Данные взяты из карт Jeppesen UZTT (цикл 23-2026), пакета секторов UZB (AIRAC 2611), АП РУз AR-ANS-016, ИПП аэродрома Ташкент (поправка 4) и РОВД «Узаэронавигации». ВПП, частоты, стоянки — в местных процедурах S1, уходы на второй круг и LVP — в местных процедурах S2.</p>
+<article class="prose"><p>Документ описывает работу на UZTT_APP и UZTT_R_APP. Данные взяты из карт Jeppesen UZTT (цикл 23-2026), пакета секторов UZB (AIRAC 2612), АП РУз AR-ANS-016, ИПП аэродрома Ташкент (поправка 4) и РОВД «Узаэронавигации». ВПП, частоты, стоянки — в местных процедурах S1, уходы на второй круг и LVP — в местных процедурах S2.</p>
 <h2 id="aloc_ru-1">1. Позиции и зоны</h2>
 <div class="tw"><table>
 <thead>
@@ -1146,7 +1146,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article></section>
 <section class="pane" data-doc="aloc" data-lang="uz" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Mundarija</p><ol><li><a href="#aloc_uz-1">1. Pozitsiyalar va zonalar</a></li><li><a href="#aloc_uz-2">2. Minimal vektorlash balandliklari (10-1R)</a></li><li><a href="#aloc_uz-3">3. Kelish sxemalari (STAR)</a></li><li><a href="#aloc_uz-4">4. Qo‘nishga yaqinlashishlar</a></li><li><a href="#aloc_uz-5">5. Kutish zonalari</a></li><li><a href="#aloc_uz-6">6. Uchib ketish</a></li><li><a href="#aloc_uz-7">7. Kelishda aloqa uzilishi (10-1P, 1.3)</a></li><li><a href="#aloc_uz-8">8. O‘zaro hamkorlik</a></li><li><a href="#aloc_uz-9">9. Taqiqlangan zonalar</a></li><li><a href="#aloc_uz-10">Manbalar</a></li></ol></nav>
-<article class="prose"><p>Hujjat UZTT_APP va UZTT_R_APP dagi ishni tavsiflaydi. Ma’lumotlar Jeppesen UZTT xaritalaridan (23-2026 sikli), UZB sektorlar paketidan (AIRAC 2611), AP RUz AR-ANS-016 dan, Toshkent aerodromi ИПП dan (4-tuzatish) va «O‘zaeronavigatsiya» РОВД dan olingan. UQY, chastotalar, turar joylar — S1 mahalliy tartiblarida, ikkinchi aylanaga ketishlar va LVP — S2 mahalliy tartiblarida.</p>
+<article class="prose"><p>Hujjat UZTT_APP va UZTT_R_APP dagi ishni tavsiflaydi. Ma’lumotlar Jeppesen UZTT xaritalaridan (23-2026 sikli), UZB sektorlar paketidan (AIRAC 2612), AP RUz AR-ANS-016 dan, Toshkent aerodromi ИПП dan (4-tuzatish) va «O‘zaeronavigatsiya» РОВД dan olingan. UQY, chastotalar, turar joylar — S1 mahalliy tartiblarida, ikkinchi aylanaga ketishlar va LVP — S2 mahalliy tartiblarida.</p>
 <h2 id="aloc_uz-1">1. Pozitsiyalar va zonalar</h2>
 <div class="tw"><table>
 <thead>
@@ -1472,7 +1472,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </ul></article></section>
 <section class="pane" data-doc="aloc" data-lang="en" hidden>
 <nav class="toc" aria-label="contents"><p class="toc-h">Contents</p><ol><li><a href="#aloc_en-1">1. Positions and zones</a></li><li><a href="#aloc_en-2">2. Radar minimum altitudes (10-1R)</a></li><li><a href="#aloc_en-3">3. Arrival procedures (STAR)</a></li><li><a href="#aloc_en-4">4. Approaches</a></li><li><a href="#aloc_en-5">5. Holdings</a></li><li><a href="#aloc_en-6">6. Departures</a></li><li><a href="#aloc_en-7">7. Radio failure on arrival (10-1P, 1.3)</a></li><li><a href="#aloc_en-8">8. Coordination</a></li><li><a href="#aloc_en-9">9. Prohibited areas</a></li><li><a href="#aloc_en-10">Sources</a></li></ol></nav>
-<article class="prose"><p>This document describes work on UZTT_APP and UZTT_R_APP. The data come from the Jeppesen UZTT charts (cycle 23-2026), the UZB sector package (AIRAC 2611), AP RUz AR-ANS-016, the Tashkent aerodrome ИПП (amendment 4) and the Uzaeronavigation РОВД. Runways, frequencies and stands are in the S1 local procedures; missed approaches and LVP in the S2 local procedures.</p>
+<article class="prose"><p>This document describes work on UZTT_APP and UZTT_R_APP. The data come from the Jeppesen UZTT charts (cycle 23-2026), the UZB sector package (AIRAC 2612), AP RUz AR-ANS-016, the Tashkent aerodrome ИПП (amendment 4) and the Uzaeronavigation РОВД. Runways, frequencies and stands are in the S1 local procedures; missed approaches and LVP in the S2 local procedures.</p>
 <h2 id="aloc_en-1">1. Positions and zones</h2>
 <div class="tw"><table>
 <thead>
