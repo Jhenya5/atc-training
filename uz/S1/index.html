@@ -780,6 +780,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Как определяется рабочая ВПП.</strong> Самолёты взлетают и садятся против ветра. Выбирается направление с встречной составляющей; при слабом ветре может оставаться предпочтительная ВПП по местным правилам. Учитываются также наличие ILS, состояние ВПП и NOTAM. Рабочую ВПП определяет вышка (вместе с подходом), а если их нет — старшая позиция в сети. DEL и GND при работе в одиночку выбирают её сами.</p>
 <p><strong>Пример.</strong> В Ташкенте ВПП 08/26 (магнитные курсы 076° и 256°). При ветре 290° 10 узлов встречная составляющая есть у направления 26, поэтому рабочие ВПП — 26L и 26R. Помните: ветер в METAR истинный, а курсы ВПП магнитные.</p>
 <p>Подробнее о кодах METAR/TAF, опасных явлениях и метеообеспечении — в <a href="../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Руководство по авиационной метеорологии (9-е изд., 2011, PDF)</a>, а также в <a href="../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Справочнике по авиационным метеорологическим кодам (METAR, TAF, SIGMET, AIREP, AIRMET, PDF)</a>.</p>
+<h3>Ключевые метеоявления и действия диспетчера</h3>
+<div class="tw"><table><thead><tr><th>Код / явление</th><th>Значение</th><th>На что влияет в работе ОВД</th></tr></thead><tbody>
+<tr><td><strong>SPECI</strong></td><td>Внеочередная сводка при резком ухудшении/улучшении погоды</td><td>Немедленно обновить ATIS и сообщить критические изменения бортам на заходе/вылете.</td></tr>
+<tr><td><strong>CAVOK</strong></td><td>Видимость ≥ 10 км, нет облачности ниже 5000 ft (или МБВ), нет CB/TCU и значимых явлений</td><td>Оптимальные условия для ПВП и визуальных заходов.</td></tr>
+<tr><td><strong>RVR</strong> (<code>R08L/0450N</code>)</td><td>Дальность видимости на ВПП (в метрах)</td><td>Обязательно передаётся экипажам при видимости &lt; 1500 м; при RVR &lt; 550 м вводятся процедуры ограниченной видимости (LVP).</td></tr>
+<tr><td><strong>WS</strong> (<code>WS R08L</code>)</td><td>Сдвиг ветра (wind shear) на взлёте/заходе</td><td>Обязательно включается в ATIS и доводится до каждого вылетающего/прилетающего борта.</td></tr>
+<tr><td><strong>TS / CB / GR</strong></td><td>Гроза, кучево-дождевая облачность, град</td><td>Ожидать запросы на обход засветок (отклонение от SID/STAR), смены ВПП и уходы на второй круг.</td></tr>
+<tr><td><strong>FZFG / FZRA / SN</strong></td><td>Переохлаждённый туман/дождь, снег</td><td>Противообледенительная обработка (de-icing) на стоянке/площадке, ухудшение коэффициента сцепления ВПП.</td></tr>
+</tbody></table></div>
 <h2 id="mat_ru-9">9. Фразеология, метки и листы</h2>
 <p>Радиообмен ведётся на русском и английском языках, диспетчер отвечает на языке пилота. В примерах SID, набор и РД условные; действующие значения даны в <a class="xref" href="#local" data-x="loc">местных процедурах</a> и AIP.</p>
 <div class="tw"><table>
@@ -1491,6 +1500,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>Ishchi UQY qanday aniqlanadi.</strong> Samolyotlar shamolga qarshi uchadi va qo‘nadi. Qarshi tashkil etuvchiga ega yo‘nalish tanlanadi; kuchsiz shamolda mahalliy qoidalar bo‘yicha afzal UQY qolishi mumkin. ILS mavjudligi, UQY holati va NOTAM ham hisobga olinadi. Ishchi UQYni minora (yaqinlashish bilan birga) belgilaydi, ular bo‘lmasa — tarmoqdagi katta pozitsiya. DEL va GND yolg‘iz ishlaganda uni o‘zlari tanlaydi.</p>
 <p><strong>Misol.</strong> Toshkentda UQY 08/26 (magnit kurslari 076° va 256°). 290° 10 uzel shamolda qarshi tashkil etuvchi 26 yo‘nalishida bor, shuning uchun ishchi UQYlar — 26L va 26R. Esda tuting: METAR dagi shamol haqiqiy, UQY kurslari esa magnit.</p>
 <p>METAR/TAF kodlari, xavfli ob-havo hodisalari va meteorologik ta’minot haqida batafsil — <a href="../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Aviatsiya meteorologiyasi bo‘yicha qo‘llanma (9-nashr, 2011, PDF, rus tilida)</a>, shuningdek <a href="../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Aviatsiya meteorologik kodlari bo‘yicha ma’lumotnomada (METAR, TAF, SIGMET, AIREP, AIRMET, PDF, rus tilida)</a>.</p>
+<h3>Asosiy ob-havo hodisalari va dispetcher harakatlari</h3>
+<div class="tw"><table><thead><tr><th>Kod / hodisa</th><th>Ma’nosi</th><th>HHTB ishiga ta’siri</th></tr></thead><tbody>
+<tr><td><strong>SPECI</strong></td><td>Ob-havo keskin o‘zgarganda navbatdan tashqari ma’lumot</td><td>ATISni darhol yangilang va muhim o‘zgarishlarni qo‘nayotgan/uchayotgan bortlarga yetkazing.</td></tr>
+<tr><td><strong>CAVOK</strong></td><td>Ko‘rinish ≥ 10 km, 5000 ft dan pastda bulut va CB/TCU yo‘q, muhim hodisalar yo‘q</td><td>PVP va vizual yaqinlashishlar uchun qulay sharoit.</td></tr>
+<tr><td><strong>RVR</strong> (<code>R08L/0450N</code>)</td><td>UQYdagi ko‘rinish masofasi (metrda)</td><td>Ko‘rinish &lt; 1500 m bo‘lganda ekipajlarga majburiy aytiladi; RVR &lt; 550 m da cheklangan ko‘rinish tartibi (LVP) kiritiladi.</td></tr>
+<tr><td><strong>WS</strong> (<code>WS R08L</code>)</td><td>Shamol siljishi (wind shear)</td><td>ATISga kiritiladi va har bir uchayotgan/qo‘nayotgan bortga xabar qilinadi.</td></tr>
+<tr><td><strong>TS / CB / GR</strong></td><td>Momaqaldiroq, to‘p-yomg‘irli bulut, do‘l</td><td>SID/STAR dan chetlanish (aylanib o‘tish), UQY almashtirish va ikkinchi aylanaga ketish so‘rovlariga tayyor turing.</td></tr>
+<tr><td><strong>FZFG / FZRA / SN</strong></td><td>Muzlaydigan tuman/yomg‘ir, qor</td><td>Muzlashga qarshi ishlov (de-icing) va UQY tishlashish koeffitsiyentining pasayishi.</td></tr>
+</tbody></table></div>
 <h2 id="mat_uz-9">9. Frazeologiya, metkalar va varaqlar</h2>
 <p>Radioalmashuv rus va ingliz tillarida olib boriladi, dispetcher uchuvchining tilida javob beradi. Misollarda SID, balandlik olish va RY shartli; amaldagi qiymatlar <a class="xref" href="#local" data-x="loc">mahalliy tartiblar</a> va AIP da berilgan.</p>
 <div class="tw"><table>
@@ -2203,6 +2221,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <p><strong>How the runway in use is chosen.</strong> Aircraft take off and land into the wind. The direction with a headwind component is chosen; in light wind a preferred runway set by local rules may stay in use. ILS availability, runway condition and NOTAMs also count. The runway in use is set by the tower (together with approach), or, if they are offline, by the senior position online. DEL and GND working alone choose it themselves.</p>
 <p><strong>Example.</strong> Tashkent has runways 08/26 (magnetic headings 076° and 256°). With wind 290° at 10 knots, direction 26 has the headwind component, so the runways in use are 26L and 26R. Remember: the METAR wind is true, runway headings are magnetic.</p>
 <p>For full details on METAR/TAF coding, hazardous weather and meteorological service, see <a href="../../docs/ICAO_Doc_8896_Aviation_Meteorology_ru.pdf" target="_blank" rel="noopener">ICAO Doc 8896 — Manual of Aeronautical Meteorological Practice (9th ed., 2011, PDF, in Russian)</a>, and in the <a href="../../docs/Aviation_Meteorological_Codes_Guide_ru.pdf" target="_blank" rel="noopener">Aviation Meteorological Codes Guide (METAR, TAF, SIGMET, AIREP, AIRMET, PDF, in Russian)</a>.</p>
+<h3>Key weather phenomena &amp; ATC actions</h3>
+<div class="tw"><table><thead><tr><th>Code / phenomenon</th><th>Meaning</th><th>Operational impact</th></tr></thead><tbody>
+<tr><td><strong>SPECI</strong></td><td>Special weather report on significant change</td><td>Update ATIS immediately and pass critical changes to arriving/departing crews.</td></tr>
+<tr><td><strong>CAVOK</strong></td><td>Visibility ≥ 10 km, no cloud below 5000 ft (or MSA), no CB/TCU or significant weather</td><td>Optimal conditions for VFR and visual approaches.</td></tr>
+<tr><td><strong>RVR</strong> (<code>R08L/0450N</code>)</td><td>Runway visual range (in metres)</td><td>Must be passed when visibility &lt; 1500 m; RVR &lt; 550 m triggers Low Visibility Procedures (LVP).</td></tr>
+<tr><td><strong>WS</strong> (<code>WS R08L</code>)</td><td>Wind shear on departure/approach</td><td>Must be included in ATIS and reported to every arriving/departing aircraft.</td></tr>
+<tr><td><strong>TS / CB / GR</strong></td><td>Thunderstorm, cumulonimbus, hail</td><td>Expect weather deviation requests off SID/STAR, runway changes, and go-arounds.</td></tr>
+<tr><td><strong>FZFG / FZRA / SN</strong></td><td>Freezing fog/rain, snow</td><td>De-icing delays before departure and reduced runway braking action.</td></tr>
+</tbody></table></div>
 <h2 id="mat_en-9">9. Phraseology, tags and lists</h2>
 <p>Radiotelephony is in Russian and English; the controller answers in the pilot's language. In the examples the SID, climb and taxiways are illustrative; the current values are in the <a class="xref" href="#local" data-x="loc">local procedures</a> and the AIP.</p>
 <div class="tw"><table>
@@ -4325,6 +4352,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Погода.</strong> Убедитесь, что в окне METAR показана погода UZTT. Если нет, добавьте станцию UZTT.</li>
 </ol>
 <p>Текстовые сообщения на свою частоту отправляйте клавишей PRIM FREQ — звёздочка <code>*</code> на цифровом блоке клавиатуры. Enter отправляет сообщение в текущее окно чата, и пилоты его не увидят.</p>
+<h3>Рабочие функции EuroScope / TopSky по рейтингам</h3>
+<div class="tw"><table><thead><tr><th>Рейтинг</th><th>Основные инструменты на экране</th></tr></thead><tbody>
+<tr><td><strong>S1 (DEL/GND)</strong></td><td>Departure List, проверка FPL/PBN, назначение SID и сквока (F9), флаг разрешения (CL), Ground Radar (GRplugin) для контроля стоянок и РД.</td></tr>
+<tr><td><strong>S2 (TWR)</strong></td><td>Runway Setup (активные ВПП на вылет/прилёт), Arrival/Departure List, статусы Ground State (PUSH/TAXI/LINEUP/DEPA), таймер/дистанция турбулентности в следе.</td></tr>
+<tr><td><strong>S3 (APP)</strong></td><td>TopSky: векторные линии (SEP/QDM), назначение курса/высоты/скорости в метке (CFL/ASP/HDG), отображение MVA и карт захода, плагин <strong>CASepCircles</strong>.</td></tr>
+<tr><td><strong>C1 (CTR)</strong></td><td>TopSky: прогноз конфликтов (MTCD/STCA), трассы и границы смежных РПИ, координация и передача (Transfer), плагин <strong>CASepCircles</strong>.</td></tr>
+</tbody></table></div>
+<h3>Плагин кружков интервалов CASepCircles (для S3 и CTR)</h3>
+<p>Для визуального контроля национальных минимумов эшелонирования по странам Центральной Азии установите плагин <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a>:</p>
+<ol>
+<li>Скачайте <code>bin/CASepCircles.dll</code> и <code>CASepCircles.ini</code> и положите их в одну папку (например, <code>Plugins\CASepCircles\</code> внутри папки сектора).</li>
+<li>В EuroScope откройте <strong>OTHER SET → Plug-ins → Load</strong> и выберите <code>CASepCircles.dll</code>.</li>
+<li>В списке плагинов выберите <code>CASepCircles</code> → <strong>Allowed to draw on types</strong> → отметьте <strong>Standard ES radar screen</strong>.</li>
+<li>На экране появится кнопка <strong>SEP</strong>: ЛКМ — вкл/выкл кружки радиусом ½ интервала, ПКМ — меню зон и правил стран (также работают команды <code>.sep</code>, <code>.sep labels</code>, <code>.sep reload</code>).</li>
+</ol>
 <h2 id="set_ru-5">5. Голосовой клиент Audio for VATSIM</h2>
 <p>EuroScope не передаёт голос: для радиообмена нужен отдельный клиент системы Audio for VATSIM. Подойдёт любой из двух клиентов: Audio for VATSIM (этот раздел) или TrackAudio (раздел <a class="xref" href="#setup" data-x="set:6">6</a>). Выберите один и не запускайте их одновременно.</p>
 <p>Audio for VATSIM (AFV Standalone) — официальный голосовой клиент VATSIM. Он больше не обновляется, но работает.</p>
@@ -4530,6 +4572,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Ob-havo.</strong> METAR oynasida UZTT ob-havosi ko‘rsatilganiga ishonch hosil qiling. Bo‘lmasa, UZTT stansiyasini qo‘shing.</li>
 </ol>
 <p>O‘z chastotangizga matnli xabarlarni PRIM FREQ tugmasi bilan yuboring — klaviaturaning raqamli blokidagi yulduzcha <code>*</code>. Enter xabarni joriy chat oynasiga yuboradi va uchuvchilar uni ko‘rmaydi.</p>
+<h3>Reytinglar bo‘yicha EuroScope / TopSky ishchi funksiyalari</h3>
+<div class="tw"><table><thead><tr><th>Reyting</th><th>Ekrandagi asosiy vositalar</th></tr></thead><tbody>
+<tr><td><strong>S1 (DEL/GND)</strong></td><td>Departure List, FPL/PBN tekshiruvi, SID va skvok (F9) tayinlash, ruxsat belgisi (CL), turar joy va RY nazorati uchun Ground Radar (GRplugin).</td></tr>
+<tr><td><strong>S2 (TWR)</strong></td><td>Runway Setup (ishchi UQYlar), Arrival/Departure List, Ground State holatlari (PUSH/TAXI/LINEUP/DEPA), iz turbulentligi nazorati.</td></tr>
+<tr><td><strong>S3 (APP)</strong></td><td>TopSky: vektor chiziqlari (SEP/QDM), metkada kurs/balandlik/tezlik (CFL/ASP/HDG), MVA va yaqinlashish xaritalari, <strong>CASepCircles</strong> plagini.</td></tr>
+<tr><td><strong>C1 (CTR)</strong></td><td>TopSky: nizo prognozi (MTCD/STCA), trassalar va qo‘shni FIR chegaralari, koordinatsiya va uzatish (Transfer), <strong>CASepCircles</strong> plagini.</td></tr>
+</tbody></table></div>
+<h3>CASepCircles interval aylanalari plagini (S3 va CTR uchun)</h3>
+<p>Markaziy Osiyo davlatlarining milliy eshelonlash minimumlarini vizual nazorat qilish uchun <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a> plaginini o‘rnating:</p>
+<ol>
+<li><code>bin/CASepCircles.dll</code> va <code>CASepCircles.ini</code> fayllarini bitta papkaga (masalan, sektor papkasi ichidagi <code>Plugins\CASepCircles\</code>) joylashtiring.</li>
+<li>EuroScope’da <strong>OTHER SET → Plug-ins → Load</strong> orqali <code>CASepCircles.dll</code> ni yuklang.</li>
+<li>Plaginlar ro‘yxatida <code>CASepCircles</code> → <strong>Allowed to draw on types</strong> → <strong>Standard ES radar screen</strong> ni belgilang.</li>
+<li>Ekranda <strong>SEP</strong> tugmasi paydo bo‘ladi: chap tugma — ½ interval aylanalarini yoqish/o‘chirish, o‘ng tugma — davlat va zona qoidalari menyusi (shuningdek <code>.sep</code>, <code>.sep labels</code>, <code>.sep reload</code> buyruqlari ishlaydi).</li>
+</ol>
 <h2 id="set_uz-5">5. Audio for VATSIM ovozli klienti</h2>
 <p>EuroScope ovozni uzatmaydi: radioalmashuv uchun Audio for VATSIM tizimining alohida klienti kerak. Ikki klientdan istalgani mos keladi: Audio for VATSIM (shu bo‘lim) yoki TrackAudio (<a class="xref" href="#setup" data-x="set:6">6</a>-bo‘lim). Bittasini tanlang va ularni bir vaqtda ishga tushirmang.</p>
 <p>Audio for VATSIM (AFV Standalone) — VATSIM ning rasmiy ovozli klienti. U endi yangilanmaydi, lekin ishlaydi.</p>
@@ -4736,6 +4793,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <li><strong>Weather.</strong> Make sure the METAR window shows UZTT weather. If not, add the UZTT station.</li>
 </ol>
 <p>Send text messages on your frequency with the PRIM FREQ key — the asterisk <code>*</code> on the numeric keypad. Enter sends the message to the current chat window, and pilots will not see it.</p>
+<h3>EuroScope / TopSky tools by rating</h3>
+<div class="tw"><table><thead><tr><th>Rating</th><th>Core screen tools</th></tr></thead><tbody>
+<tr><td><strong>S1 (DEL/GND)</strong></td><td>Departure List, FPL/PBN check, SID and squawk assignment (F9), clearance flag (CL), Ground Radar (GRplugin) for stands and taxiways.</td></tr>
+<tr><td><strong>S2 (TWR)</strong></td><td>Runway Setup (active dep/arr runways), Arrival/Departure Lists, Ground States (PUSH/TAXI/LINEUP/DEPA), wake turbulence spacing monitor.</td></tr>
+<tr><td><strong>S3 (APP)</strong></td><td>TopSky: separation/QDM vector tools, tag CFL/ASP/HDG assignments, MVA &amp; approach overlays, <strong>CASepCircles</strong> plugin.</td></tr>
+<tr><td><strong>C1 (CTR)</strong></td><td>TopSky: conflict prediction (MTCD/STCA), airways &amp; adjacent FIR boundaries, coordination and handoff (Transfer), <strong>CASepCircles</strong> plugin.</td></tr>
+</tbody></table></div>
+<h3>CASepCircles separation rings plugin (for S3 &amp; CTR)</h3>
+<p>To visually monitor national separation minima across Central Asian FIRs, install <a href="https://github.com/Jhenya5/CASepCircles" target="_blank" rel="noopener">CASepCircles</a>:</p>
+<ol>
+<li>Place <code>bin/CASepCircles.dll</code> and <code>CASepCircles.ini</code> in the same folder (e.g. <code>Plugins\CASepCircles\</code> inside your sector folder).</li>
+<li>In EuroScope, open <strong>OTHER SET → Plug-ins → Load</strong> and select <code>CASepCircles.dll</code>.</li>
+<li>Select <code>CASepCircles</code> → <strong>Allowed to draw on types</strong> → tick <strong>Standard ES radar screen</strong>.</li>
+<li>Click the on-screen <strong>SEP</strong> button: left-click toggles ½-minimum rings, right-click opens the country/zone rules menu (commands <code>.sep</code>, <code>.sep labels</code>, <code>.sep reload</code> also work).</li>
+</ol>
 <h2 id="set_en-5">5. Audio for VATSIM voice client</h2>
 <p>EuroScope does not carry voice: radio communication needs a separate client of the Audio for VATSIM system. Either of two clients will do: Audio for VATSIM (this section) or TrackAudio (section <a class="xref" href="#setup" data-x="set:6">6</a>). Choose one and do not run both at the same time.</p>
 <p>Audio for VATSIM (AFV Standalone) is the official VATSIM voice client. It is no longer updated, but it works.</p>
